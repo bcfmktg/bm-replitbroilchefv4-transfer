@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "yS3F7SZJmpHpJVM-5CJio"
+uri = "file://artifacts/broilchef/src/assets/hero-bg.png"
+type = "image"
+title = "Luxury outdoor kitchen golden hour"
+
+[[generated]]
+id = "yDNdzAht0Qs2LWBi0swJM"
+uri = "file://artifacts/broilchef/src/assets/product-1.png"
+type = "image"
+title = "Premium built-in grill angled"
+
+[[generated]]
+id = "xuXGWdo7y9YJ2zxaqbryS"
+uri = "file://artifacts/broilchef/src/assets/product-2.png"
+type = "image"
+title = "Premium freestanding grill"
+
+[[generated]]
+id = "w3hIrUNfOBB-pRjpHkpVN"
+uri = "file://artifacts/broilchef/src/assets/product-3.png"
+type = "image"
+title = "Compact premium grill"
+
+[[generated]]
+id = "eVYC_KrUQoJtJOu7uLbYW"
+uri = "file://artifacts/broilchef/src/assets/story-bg.png"
+type = "image"
+title = "Craftsmanship detail shot"

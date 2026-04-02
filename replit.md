@@ -4,6 +4,17 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## Artifacts
+
+### BroilChef (`artifacts/broilchef`)
+Premium outdoor grill brand website. Single-page luxury landing page with:
+- Deep teal near-black (#002b2b) dominant color scheme with mint (#9ed9cf) accents
+- Typography: Cormorant Garamond (serif headlines) + DM Sans (body/UI)
+- Sections: Hero, credential bar, product collection, spec comparison table, heritage story, testimonials, dealer enquiry form, footer
+- No backend — purely frontend presentation site
+- AI-generated product and lifestyle imagery
+- Framer Motion scroll animations
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces
@@ -15,6 +26,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
+- **Frontend**: React + Vite + Tailwind CSS v4
+- **Fonts**: Google Fonts (Cormorant Garamond, DM Sans)
 
 ## Key Commands
 
