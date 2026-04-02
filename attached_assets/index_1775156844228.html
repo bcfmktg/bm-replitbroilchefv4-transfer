@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BroilChef — Built for a Lifetime of Gatherings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f4f2ee;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── TOKENS ── */
+    :root {
+      --dark:     #002b2b;
+      --dark-2:   #003535;
+      --dark-3:   #001e1e;
+      --teal:     #008080;
+      --mint:     #9ed9cf;
+      --aqua:     #bae5e6;
+      --white:    #ffffff;
+      --cream:    #f4f2ee;
+      --pad-x:    clamp(24px, 5vw, 72px);
+      --pad-y:    clamp(48px, 8vw, 96px);
+    }
+
+    /* ── TYPOGRAPHY HELPERS ── */
+    .serif { font-family: 'Cormorant Garamond', serif; }
+    .eyebrow {
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--mint);
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: ''; display: block;
+      width: 24px; height: 1px;
+      background: var(--mint); opacity: 0.5;
+    }
+    .eyebrow.dark { color: var(--teal); }
+    .eyebrow.dark::before { background: var(--teal); }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 var(--pad-x); height: 64px;
+      border-bottom: 1px solid rgba(158,217,207,0.1);
+    }
+    .nav-logo {
+      font-size: 15px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--white); white-space: nowrap;
+    }
+    .nav-logo span { color: var(--mint); }
+    .nav-links {
+      display: flex; gap: clamp(20px, 3vw, 40px);
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 11px; font-weight: 400;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(158,217,207,0.5);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--mint); }
+    .nav-links a.special { color: rgba(186,229,230,0.75); }
+    .nav-links a.special:hover { color: var(--aqua); }
+    .nav-right {
+      display: flex; align-items: center;
+      gap: clamp(14px, 2vw, 28px);
+    }
+    .nav-right a {
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      transition: color 0.2s;
+    }
+    .nav-right a:hover { color: rgba(255,255,255,0.6); }
+    .btn-mint {
+      font-size: 10px !important; font-weight: 500 !important;
+      letter-spacing: 0.14em !important; text-transform: uppercase;
+      background: var(--mint); color: var(--dark) !important;
+      padding: 9px 20px; border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .btn-mint:hover { background: var(--aqua); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--dark);
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+      border-bottom: 1px solid rgba(158,217,207,0.07);
+    }
+    .hero-left {
+      padding: clamp(48px,8vw,96px) clamp(32px,5vw,64px);
+      display: flex; flex-direction: column; justify-content: center;
+      border-right: 1px solid rgba(158,217,207,0.06);
+    }
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 6vw, 72px);
+      font-weight: 400; font-style: italic;
+      line-height: 1.0; color: var(--white);
+      margin-bottom: 16px;
+    }
+    .hero-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 400; font-style: normal;
+      line-height: 1.3; color: rgba(158,217,207,0.7);
+      margin-bottom: 44px;
+    }
+    .hero-ctas { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .cta-primary {
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      background: var(--mint); color: var(--dark);
+      padding: 14px 30px; border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .cta-primary:hover { background: var(--aqua); }
+    .cta-secondary {
+      font-size: 10px; font-weight: 400;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .cta-secondary:hover { color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.4); }
+    .hero-right {
+      background: var(--dark-3);
+      display: flex; align-items: center; justify-content: center;
+      padding: 40px;
+      min-height: 400px;
+    }
+    .photo-placeholder {
+      width: 100%; max-width: 360px;
+      border: 1px dashed rgba(158,217,207,0.2);
+      border-radius: 2px;
+      padding: 48px 32px; text-align: center;
+    }
+    .photo-placeholder p {
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(158,217,207,0.3); line-height: 2.0;
+    }
+    .photo-placeholder strong {
+      display: block; font-size: 10px; font-weight: 500;
+      color: rgba(158,217,207,0.5); margin-bottom: 16px;
+      letter-spacing: 0.16em;
+    }
+
+    /* ── CRED BAR ── */
+    .cred-bar {
+      background: var(--dark-3);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid rgba(158,217,207,0.07);
+    }
+    .cred-item {
+      padding: 28px 20px; text-align: center;
+      border-right: 1px solid rgba(158,217,207,0.06);
+    }
+    .cred-item:last-child { border-right: none; }
+    .cred-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 500;
+      color: var(--mint); display: block;
+      line-height: 1; margin-bottom: 7px;
+    }
+    .cred-val.sm { font-size: 20px; letter-spacing: 0.02em; padding-top: 6px; }
+    .cred-lbl {
+      font-size: 10px; font-weight: 400;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(158,217,207,0.38);
+    }
+
+    /* ── SECTION BASE ── */
+    .section { padding: var(--pad-y) var(--pad-x); }
+    .section.on-dark { background: var(--dark); }
+    .section.on-darker { background: var(--dark-3); }
+    .section.on-cream { background: var(--cream); }
+    .sec-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 400; line-height: 1.1;
+      color: var(--white); margin-bottom: 48px;
+    }
+    .sec-headline em { font-style: italic; color: rgba(158,217,207,0.75); }
+    .sec-headline.dark-text { color: var(--dark); }
+    .sec-headline.dark-text em { color: var(--teal); }
+
+    /* ── LINEUP ── */
+    .lineup-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 2px;
+    }
+    .lineup-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(158,217,207,0.07);
+    }
+    .lc-image {
+      background: var(--dark-3);
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid rgba(158,217,207,0.06);
+      overflow: hidden;
+    }
+    .lineup-card.featured .lc-image { height: 280px; }
+    .lc-image span {
+      font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(158,217,207,0.18);
+    }
+    .lc-info { padding: 20px 22px; }
+    .lc-series {
+      font-size: 9px; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--mint); margin-bottom: 5px;
+    }
+    .lc-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 500; color: var(--white); margin-bottom: 6px;
+    }
+    .lc-spec {
+      font-size: 11px; color: rgba(255,255,255,0.32);
+      margin-bottom: 10px; line-height: 1.6;
+    }
+    .lc-price { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.5); margin-bottom: 12px; }
+    .lc-link {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--mint); border-bottom: 1px solid rgba(158,217,207,0.3);
+      padding-bottom: 1px; transition: color 0.2s;
+    }
+    .lc-link:hover { color: var(--aqua); }
+
+    /* ── SPEC COMPARE ── */
+    .spec-table {
+      width: 100%; border-collapse: collapse;
+      margin-top: 40px; table-layout: fixed;
+    }
+    .spec-table th {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 14px 18px; text-align: left;
+      border-bottom: 1px solid rgba(158,217,207,0.15);
+      color: rgba(158,217,207,0.3);
+    }
+    .spec-table th.bc-col { color: var(--mint); background: rgba(158,217,207,0.05); }
+    .spec-table td {
+      font-size: 13px; padding: 14px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.38); vertical-align: middle;
+    }
+    .spec-table td.row-lbl {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.2);
+    }
+    .spec-table td.bc-col { background: rgba(158,217,207,0.05); color: var(--white); }
+    .win { color: var(--mint); display: flex; align-items: center; gap: 8px; }
+    .win-dot { width: 5px; height: 5px; background: var(--mint); border-radius: 50%; flex-shrink: 0; }
+
+    /* ── BRAND STORY SPLIT ── */
+    .story-split {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 460px;
+    }
+    .story-img {
+      background: var(--dark-3);
+      display: flex; align-items: center; justify-content: center;
+      padding: 48px; border-right: 1px solid rgba(158,217,207,0.06);
+      overflow: hidden; min-height: 400px;
+    }
+    .story-copy {
+      background: var(--dark);
+      padding: clamp(48px,7vw,80px) clamp(32px,5vw,64px);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .story-body {
+      font-size: 15px; font-weight: 300; line-height: 1.85;
+      color: rgba(255,255,255,0.52); margin-bottom: 32px;
+    }
+    .link-arrow {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--mint); border-bottom: 1px solid rgba(158,217,207,0.3);
+      padding-bottom: 2px; display: inline-block;
+      transition: color 0.2s;
+    }
+    .link-arrow:hover { color: var(--aqua); }
+
+    /* ── PROOF ── */
+    .proof-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2px; margin-top: 40px;
+    }
+    .proof-card {
+      background: var(--white);
+      border: 1px solid rgba(0,43,43,0.08);
+      padding: 36px;
+    }
+    .proof-stars { font-size: 13px; color: var(--teal); letter-spacing: 3px; margin-bottom: 16px; }
+    .proof-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-style: italic; font-weight: 400;
+      color: var(--dark); line-height: 1.55; margin-bottom: 22px;
+    }
+    .proof-byline {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(0,43,43,0.35);
+    }
+
+    /* ── DEALER STRIP ── */
+    .dealer-strip {
+      background: var(--dark-2);
+      padding: 40px var(--pad-x);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap;
+      border-top: 1px solid rgba(158,217,207,0.08);
+    }
+    .dealer-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 400; color: var(--white);
+    }
+    .dealer-sub {
+      font-size: 13px; font-weight: 300;
+      color: rgba(158,217,207,0.42); margin-top: 5px;
+    }
+    .btn-outline {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid rgba(158,217,207,0.3); color: var(--mint);
+      padding: 12px 24px; border-radius: 2px; flex-shrink: 0;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--mint); color: var(--aqua); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark-3);
+      padding: 56px var(--pad-x) 32px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: clamp(24px, 4vw, 48px);
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(158,217,207,0.07);
+      margin-bottom: 24px;
+    }
+    .footer-logo {
+      font-size: 14px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--mint); }
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px; font-style: italic; font-weight: 400;
+      color: rgba(158,217,207,0.3); line-height: 1.6;
+    }
+    .footer-col-title {
+      font-size: 9px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(158,217,207,0.22); margin-bottom: 16px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 13px; font-weight: 300;
+      color: rgba(255,255,255,0.38);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.7); }
+    .footer-links a.highlight { color: var(--mint); font-weight: 400; }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 11px; color: rgba(255,255,255,0.18);
+    }
+    .footer-bottom a { color: rgba(255,255,255,0.18); transition: color 0.2s; }
+    .footer-bottom a:hover { color: rgba(255,255,255,0.4); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">Broil<span>Chef</span></div>
+    <ul class="nav-links">
+      <li><a href="#lineup" class="active">Grills</a></li>
+      <li><a href="#lineup">Outdoor Kitchens</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#" class="special">Star Wars Grill</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#">Dealers</a>
+      <a href="#">Contact</a>
+      <a href="#" class="btn-mint">Find a Dealer</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="eyebrow">Precision-Engineered · European-Inspired</div>
+      <h1 class="hero-h1">The fire is where<br>it starts.</h1>
+      <p class="hero-h2">The people are why<br>you keep coming back.</p>
+      <div class="hero-ctas">
+        <a href="#lineup" class="cta-primary">Explore the Lineup</a>
+        <a href="#" class="cta-secondary">Find a Dealer →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <!--
+        PHOTO GOES HERE
+        Replace the .photo-placeholder div below with:
+        <img src="your-photo.jpg" alt="BroilChef outdoor kitchen at golden hour" />
+        Ideal: golden-hour outdoor kitchen, grill lit, people just out of frame, warm light
+      -->
+      <div class="photo-placeholder">
+        <strong>Photo Placeholder</strong>
+        <p>
+          Golden-hour lifestyle photography<br>
+          Grill lit · outdoor kitchen setting<br>
+          People just out of frame<br>
+          Warm ambient dusk light<br><br>
+          Replace with real asset from<br>BroilChef / Grill Town raw files
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIAL BAR -->
+  <div class="cred-bar">
+    <div class="cred-item">
+      <span class="cred-val">304</span>
+      <span class="cred-lbl">Commercial-Grade Stainless Steel</span>
+    </div>
+    <div class="cred-item">
+      <span class="cred-val">82,000</span>
+      <span class="cred-lbl">BTU Output · Paramount 540</span>
+    </div>
+    <div class="cred-item">
+      <span class="cred-val">40+</span>
+      <span class="cred-lbl">Years Manufacturing Mastery</span>
+    </div>
+    <div class="cred-item">
+      <span class="cred-val sm serif">European</span>
+      <span class="cred-lbl">Design Tradition</span>
+    </div>
+  </div>
+
+  <!-- LINEUP -->
+  <section class="section on-dark" id="lineup">
+    <div class="eyebrow">The Lineup</div>
+    <h2 class="sec-headline">Built without compromise.<br><em>Designed to be admired.</em></h2>
+    <div class="lineup-grid">
+      <div class="lineup-card featured">
+        <div class="lc-image">
+          <!--
+            PHOTO GOES HERE
+            <img src="paramount-540.jpg" alt="BroilChef Paramount 540" />
+          -->
+          <span>Paramount 540 · Product Photography</span>
+        </div>
+        <div class="lc-info">
+          <div class="lc-series">Flagship</div>
+          <div class="lc-name">Paramount 540</div>
+          <div class="lc-spec">82,000 BTU · 304-grade stainless throughout · 540 sq in cooking surface</div>
+          <div class="lc-price">From $2,999</div>
+          <a href="#" class="lc-link">View Grill →</a>
+        </div>
+      </div>
+      <div class="lineup-card">
+        <div class="lc-image">
+          <!-- <img src="modular-kitchen.jpg" alt="BroilChef Modular Outdoor Kitchen" /> -->
+          <span>Modular Kitchen</span>
+        </div>
+        <div class="lc-info">
+          <div class="lc-series">Outdoor Kitchen</div>
+          <div class="lc-name">Modular Series</div>
+          <div class="lc-spec">Complete outdoor kitchen systems</div>
+          <div class="lc-price">Custom Pricing</div>
+          <a href="#" class="lc-link">Explore →</a>
+        </div>
+      </div>
+      <div class="lineup-card">
+        <div class="lc-image">
+          <!-- <img src="built-in.jpg" alt="BroilChef Built-In Series" /> -->
+          <span>Built-In Series</span>
+        </div>
+        <div class="lc-info">
+          <div class="lc-series">Built-In Series</div>
+          <div class="lc-name">Built-In &amp; Accessories</div>
+          <div class="lc-spec">For the permanent outdoor kitchen</div>
+          <div class="lc-price">From $2,499</div>
+          <a href="#" class="lc-link">Explore →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC COMPARE -->
+  <section class="section on-darker">
+    <div class="eyebrow">How We Compare</div>
+    <h2 class="sec-headline" style="margin-bottom:0;">The numbers speak.</h2>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th style="width:160px;"></th>
+          <th class="bc-col">BroilChef Paramount 540</th>
+          <th>Weber Summit S-670</th>
+          <th>Napoleon Prestige Pro 665</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-lbl">BTU Output</td>
+          <td class="bc-col"><span class="win"><span class="win-dot"></span>82,000 BTU</span></td>
+          <td>48,800 BTU</td>
+          <td>48,000 BTU</td>
+        </tr>
+        <tr>
+          <td class="row-lbl">Surface Steel</td>
+          <td class="bc-col"><span class="win"><span class="win-dot"></span>304 Commercial-Grade</span></td>
+          <td>430 Stainless</td>
+          <td>430 Stainless</td>
+        </tr>
+        <tr>
+          <td class="row-lbl">Built-In Body</td>
+          <td class="bc-col"><span class="win"><span class="win-dot"></span>304 Throughout</span></td>
+          <td>Partial</td>
+          <td>Partial</td>
+        </tr>
+        <tr>
+          <td class="row-lbl">Manufacturing</td>
+          <td class="bc-col"><span class="win"><span class="win-dot"></span>40+ Yrs Factory-Direct</span></td>
+          <td>Outsourced</td>
+          <td>Outsourced</td>
+        </tr>
+        <tr>
+          <td class="row-lbl">Design Origin</td>
+          <td class="bc-col"><span class="win"><span class="win-dot"></span>European-Inspired</span></td>
+          <td>American Industrial</td>
+          <td>Canadian Industrial</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- BRAND STORY -->
+  <section class="story-split" id="story">
+    <div class="story-img">
+      <!--
+        PHOTO GOES HERE
+        <img src="gathering-golden-hour.jpg" alt="Gathering around BroilChef at golden hour" />
+      -->
+      <div class="photo-placeholder">
+        <strong>Photo Placeholder</strong>
+        <p>
+          Golden-hour gathering<br>
+          Fire lit · people around grill<br>
+          Warm ambient dusk light<br><br>
+          Real photography only —<br>no AI-generated backdrops
+        </p>
+      </div>
+    </div>
+    <div class="story-copy">
+      <div class="eyebrow">The BroilChef Story</div>
+      <h2 class="sec-headline" style="font-size:clamp(28px,3.5vw,42px); margin-bottom:20px;">
+        Some things are<br>worth doing right.
+      </h2>
+      <p class="story-body">
+        Forty years of manufacturing mastery. Commercial-grade 304 stainless steel on every cooking surface. European design that treats a grill like what it actually is — the centrepiece of your outdoor life.<br><br>
+        Built to outlast everything except the moments you create around it.
+      </p>
+      <a href="#" class="link-arrow">Our Story →</a>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="section on-cream">
+    <div class="eyebrow dark">What Owners Say</div>
+    <h2 class="sec-headline dark-text" style="font-size:clamp(28px,3.5vw,40px); margin-bottom:0;">
+      The grill your guests<br><em>will ask about.</em>
+    </h2>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-quote">"The 82,000 BTUs hits differently. Preheated in under 8 minutes — the sear on a ribeye is better than restaurants I've paid $60 for. The 304 stainless still looks brand new after two seasons."</p>
+        <div class="proof-byline">— Tina W. · Scottsdale, AZ</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-quote">"I compared this to Napoleon and Weber for three weeks. The build quality at this price point is not close. The stainless is noticeably heavier gauge. It doesn't feel like a consumer grill."</p>
+        <div class="proof-byline">— Marcus T. · Austin, TX</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEALER STRIP -->
+  <div class="dealer-strip">
+    <div>
+      <div class="dealer-headline">Carry BroilChef in your showroom.</div>
+      <div class="dealer-sub">Industry-leading margins. A product your customers will ask for by name.</div>
+    </div>
+    <a href="#" class="btn-outline">Dealer Enquiries →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Broil<span>Chef</span></div>
+        <div class="footer-tagline">Built for a lifetime<br>of gatherings.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Grills</div>
+        <ul class="footer-links">
+          <li><a href="#">Paramount 540</a></li>
+          <li><a href="#">Freestanding Series</a></li>
+          <li><a href="#">Built-In Series</a></li>
+          <li><a href="#">Modular Kitchens</a></li>
+          <li><a href="#" class="highlight">Star Wars Grill</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Manufacturing</a></li>
+          <li><a href="#">Find a Dealer</a></li>
+          <li><a href="#">Dealer Portal</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">Product Catalogue</a></li>
+          <li><a href="#">International Dealers</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BroilChef Grills — All Rights Reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
