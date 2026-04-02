@@ -30,6 +30,7 @@
       --aqua:     #bae5e6;
       --white:    #ffffff;
       --cream:    #f4f2ee;
+      --stone:    #c0b5a8;
       --pad-x:    clamp(24px, 5vw, 72px);
       --pad-y:    clamp(48px, 8vw, 96px);
     }
@@ -73,7 +74,7 @@
     .nav-links a {
       font-size: 13px; font-weight: 400;
       letter-spacing: 0.1em; text-transform: uppercase;
-      color: rgba(158,217,207,0.5);
+      color: rgba(158,217,207,0.72);
       transition: color 0.2s;
     }
     .nav-links a:hover,
@@ -86,10 +87,10 @@
     }
     .nav-right a {
       font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
-      color: rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.52);
       transition: color 0.2s;
     }
-    .nav-right a:hover { color: rgba(255,255,255,0.6); }
+    .nav-right a:hover { color: rgba(255,255,255,0.8); }
     .btn-mint {
       font-size: 13px !important; font-weight: 500 !important;
       letter-spacing: 0.1em !important; text-transform: uppercase;
@@ -137,8 +138,8 @@
     .cta-secondary {
       font-size: 13px; font-weight: 400;
       letter-spacing: 0.14em; text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
-      border-bottom: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.6);
+      border-bottom: 1px solid rgba(255,255,255,0.3);
       padding-bottom: 2px;
       transition: color 0.2s, border-color 0.2s;
     }
@@ -186,7 +187,7 @@
     .cred-lbl {
       font-size: 15px; font-weight: 400;
       letter-spacing: 0.12em; text-transform: uppercase;
-      color: rgba(158,217,207,0.38);
+      color: rgba(158,217,207,0.62);
     }
 
     /* ── SECTION BASE ── */
@@ -236,10 +237,10 @@
       font-size: 28px; font-weight: 500; line-height: 1.0; color: var(--white); margin-bottom: 6px;
     }
     .lc-spec {
-      font-size: 16px; color: rgba(255,255,255,0.32);
+      font-size: 16px; color: rgba(255,255,255,0.58);
       margin-bottom: 10px; line-height: 1.6;
     }
-    .lc-price { font-size: 17px; font-weight: 500; color: rgba(255,255,255,0.5); margin-bottom: 12px; }
+    .lc-price { font-size: 17px; font-weight: 500; color: rgba(255,255,255,0.68); margin-bottom: 12px; }
     .lc-link {
       font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
       color: var(--mint); border-bottom: 1px solid rgba(158,217,207,0.3);
@@ -256,17 +257,17 @@
       font-size: 15px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
       padding: 14px 18px; text-align: left;
       border-bottom: 1px solid rgba(158,217,207,0.15);
-      color: rgba(158,217,207,0.3);
+      color: rgba(158,217,207,0.6);
     }
     .spec-table th.bc-col { color: var(--mint); background: rgba(158,217,207,0.05); }
     .spec-table td {
       font-size: 18px; padding: 14px 18px;
       border-bottom: 1px solid rgba(255,255,255,0.04);
-      color: rgba(255,255,255,0.38); vertical-align: middle;
+      color: rgba(255,255,255,0.62); vertical-align: middle;
     }
     .spec-table td.row-lbl {
       font-size: 15px; font-weight: 500; letter-spacing: 0.1em;
-      text-transform: uppercase; color: rgba(255,255,255,0.2);
+      text-transform: uppercase; color: var(--stone);
     }
     .spec-table td.bc-col { background: rgba(158,217,207,0.05); color: var(--white); }
     .win { color: var(--mint); display: flex; align-items: center; gap: 8px; }
@@ -276,7 +277,7 @@
     .table-note {
       font-size: 12px; font-weight: 400;
       letter-spacing: 0.06em; line-height: 1.8;
-      color: rgba(158,217,207,0.25);
+      color: rgba(158,217,207,0.4);
       margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid rgba(158,217,207,0.08);
@@ -313,7 +314,7 @@
     }
     .story-body {
       font-size: 20px; font-weight: 300; line-height: 1.85;
-      color: rgba(255,255,255,0.52); margin-bottom: 32px;
+      color: rgba(255,255,255,0.68); margin-bottom: 32px;
     }
     .link-arrow {
       font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
@@ -358,7 +359,7 @@
     }
     .dealer-sub {
       font-size: 18px; font-weight: 300;
-      color: rgba(158,217,207,0.42); margin-top: 5px;
+      color: rgba(158,217,207,0.65); margin-top: 5px;
     }
     .btn-outline {
       font-size: 15px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
@@ -392,15 +393,15 @@
     }
     .footer-col-title {
       font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
-      color: rgba(158,217,207,0.22); margin-bottom: 16px;
+      color: rgba(158,217,207,0.5); margin-bottom: 16px;
     }
     .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .footer-links a {
       font-size: 15px; font-weight: 300;
-      color: rgba(255,255,255,0.38);
+      color: rgba(255,255,255,0.6);
       transition: color 0.2s;
     }
-    .footer-links a:hover { color: rgba(255,255,255,0.7); }
+    .footer-links a:hover { color: rgba(255,255,255,0.85); }
     .footer-links a.highlight { color: var(--mint); font-weight: 400; }
     .footer-bottom {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
