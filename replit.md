@@ -37,4 +37,30 @@ Premium outdoor grill brand website. Single-page luxury landing page with:
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
+### BroilChef V2 (`artifacts/broilchef-v2`)
+Primary deliverable — pure HTML/CSS single-file site (`index.html`). No framework.
+- Same brand tokens as V1 (teal `#002b2b`, mint `#9ed9cf`, Cormorant Garamond + DM Sans)
+- Hero carousel (vanilla JS, touch swipe, dot nav, slide counter)
+- Full semantic text color token system (8 CSS vars, hard rule: nothing below 0.4 opacity)
+- Viewport fit: nav (76px) + hero + cred-bar = exactly 100vh via CSS calc + JS measurement
+- SEO: meta/OG/Twitter tags, two JSON-LD schema blocks (Organization + Product), all in `<head>`
+
+#### SEO Pattern — "Fake H1" (apply to every new page/section)
+BroilChef uses poetic brand headlines that have zero keyword value ("The fire is where it starts").
+The solution: **the real `<h1>` is the eyebrow label**, styled visually small. The big brand line is a `<p>` that looks like an H1.
+
+```html
+<!-- CORRECT pattern — Google reads the H1, user sees the big line -->
+<h1 class="eyebrow">BroilChef — Premium Outdoor Grills, Precision-Engineered</h1>
+<p class="hero-h1">The fire is where<br>it starts.</p>
+
+<!-- WRONG — keyword-free H1 -->
+<h1 class="hero-h1">The fire is where it starts.</h1>
+
+<!-- ALSO WRONG — hidden span hack (discarded) -->
+<h1 class="hero-h1"><span style="...sr-only...">keywords</span>brand line</h1>
+```
+
+**Rule:** Every page/sub-section gets one `<h1 class="eyebrow">` with keyword-rich text as the first heading. Brand headlines and section titles that are purely poetic use `<p>` or `<h2>`–`<h6>` with matching visual classes. Flag any new page section where the dominant headline contains no searchable keywords — it needs this treatment.
+
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
