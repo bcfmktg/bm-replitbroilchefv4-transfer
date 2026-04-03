@@ -1,0 +1,82 @@
+SEO structure fix — H1 and hidden text cleanup
+We need to fix two things: undo a previous change and replace it with a better approach. Please read the explanation before making changes so you can apply the same principle to every other page on this site.
+
+Why we're doing this
+This site uses poetic brand headlines as the primary visual statements — "The fire is where it starts", "The numbers speak", etc. These are intentional and must stay exactly as they are visually. However they contain no searchable keywords, which means Google can't understand what the page is about.
+The solution is to separate the semantic structure from the visual presentation. The element Google weighs most heavily is the H1 tag — whatever is inside it is treated as the primary signal for what the page is about. But the H1 doesn't have to look like a big headline. It just has to be the first heading tag on the page.
+So the principle we're applying across this entire site is:
+
+The H1 tag contains the keyword-rich description of the page — it is styled to look like the small uppercase eyebrow label above the main headline
+The big poetic brand headline is a <p> tag styled to look identical to how it looked as an H1
+Google reads the keyword H1. The user sees the brand line as the dominant visual. Nothing changes visually. Everything changes for search.
+
+Apply this same pattern on every page: the eyebrow label = the true H1, the hero headline = a styled <p>.
+
+Step 1 — Undo the previous hidden span change
+Find this block:
+html<h1 class="hero-h1">
+  <span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">BroilChef Premium Outdoor Grills — </span>The fire is where<br>it starts.
+</h1>
+Replace with this — note the tag changes, not the classes or content:
+html<h1 class="eyebrow">BroilChef — Premium Outdoor Grills, Precision-Engineered</h1>
+<p class="hero-h1">The fire is where<br>it starts.</p>
+The eyebrow div that previously sat above the H1 is now gone — the H1 itself is the eyebrow. The big headline is now a <p> tag with the same hero-h1 class it always had, so it looks completely identical to before.
+If there is a separate <div class="eyebrow">Precision-Engineered · European-Inspired</div> still sitting above the old H1, delete it entirely — it is now replaced by the H1 above.
+
+Step 2 — Update the compare section heading
+This heading currently reads "The numbers speak" which is pure brand copy with no keyword value. We're replacing it with a heading that targets the exact search query a buyer types when comparing grills.
+Find:
+html<h2 class="sec-headline" style="margin-bottom:0;">The numbers speak.</h2>
+Replace with:
+html<h2 class="sec-headline" style="margin-bottom:0;">BroilChef vs Weber vs Napoleon: How Our Grills Compare</h2>
+
+Step 3 — Verify the <head> meta tags are present
+Check that the following tags exist in the <head>. If they are already there from the previous change, leave them exactly as they are. If any are missing, add them after the <title> tag.
+html<meta name="description" content="BroilChef builds precision-engineered, European-inspired outdoor grills with commercial-grade 304 stainless steel. 82,000 BTU output. Built to outperform Weber and Napoleon. Find a dealer near you." />
+<link rel="canonical" href="https://www.broilchef.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.broilchef.com/" />
+<meta property="og:title" content="BroilChef | Premium Outdoor Grills & Luxury Gas BBQs" />
+<meta property="og:description" content="Precision-engineered. European-inspired. Commercial-grade 304 stainless steel on every cooking surface. 82,000 BTU. Built to outlast everything except the moments you create around it." />
+<meta property="og:image" content="https://www.broilchef.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="BroilChef | Premium Outdoor Grills & Luxury Gas BBQs" />
+<meta name="twitter:description" content="Precision-engineered. European-inspired. 304 stainless steel. 82,000 BTU. Built to outlast everything except the moments you create around it." />
+
+Step 4 — Verify the schema blocks are present
+Check that the two JSON-LD script blocks exist in the <head>. If they are already there from the previous change, leave them exactly as they are. If missing, add them after the meta tags above.
+html<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "BroilChef",
+  "url": "https://www.broilchef.com",
+  "logo": "https://www.broilchef.com/logo.png",
+  "description": "BroilChef builds premium outdoor grills and luxury gas BBQs with commercial-grade 304 stainless steel and European-inspired design.",
+  "sameAs": [
+    "https://www.facebook.com/broilchef",
+    "https://www.instagram.com/broilchef",
+    "https://www.youtube.com/@broilchef"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "BroilChef Paramount 540",
+  "description": "The BroilChef Paramount 540 is a premium outdoor gas grill featuring 82,000 BTU output, commercial-grade 304 stainless steel on all cooking surfaces, and European-inspired design.",
+  "brand": {
+    "@type": "Brand",
+    "name": "BroilChef"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "2999",
+    "availability": "https://schema.org/InStockOnlineOnly"
+  }
+}
+</script>
+
+Do not change anything else — no visual styles, no colours, no copy, no layout. These are structural HTML changes only.
