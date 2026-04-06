@@ -703,8 +703,56 @@
       .lineup-card.featured .lc-image { height: 240px; }
       .lc-image { height: 200px; }
 
-      /* SPEC TABLE — horizontal scroll */
-      .spec-table { min-width: 560px; }
+      /* SPEC TABLE — card layout, no scroll */
+      .spec-table-wrap { overflow-x: unset; }
+      .spec-table,
+      .spec-table thead,
+      .spec-table tbody,
+      .spec-table tr,
+      .spec-table th,
+      .spec-table td { display: block; }
+      .spec-table { min-width: unset; margin-top: 28px; }
+      .spec-table thead { display: none; }
+      .spec-table tbody { display: flex; flex-direction: column; gap: 2px; }
+      .spec-table tr {
+        background: var(--dark-2);
+        border: 1px solid rgba(158,217,207,0.07);
+        padding: 20px 18px;
+      }
+      .spec-table td { border: none; padding: 0; background: none !important; }
+      /* Category label */
+      .spec-table td.row-lbl {
+        font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--text-mint-dim);
+        margin-bottom: 10px;
+      }
+      /* BroilChef hero value */
+      .spec-table td.bc-col {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 22px; color: var(--white);
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(158,217,207,0.08);
+        margin-bottom: 12px;
+      }
+      .spec-table td.bc-col .win { gap: 10px; }
+      /* Competitor cells side-by-side */
+      .spec-table td:nth-child(3),
+      .spec-table td:nth-child(4) {
+        display: inline-block; width: calc(50% - 6px);
+        font-size: 13px; color: var(--text-tertiary);
+        vertical-align: top;
+      }
+      .spec-table td:nth-child(3) { margin-right: 8px; }
+      .spec-table td:nth-child(3)::before {
+        content: 'Weber'; display: block;
+        font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+        color: rgba(158,217,207,0.35); margin-bottom: 3px;
+      }
+      .spec-table td:nth-child(4)::before {
+        content: 'Napoleon'; display: block;
+        font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+        color: rgba(158,217,207,0.35); margin-bottom: 3px;
+      }
 
       /* STORY — stack */
       .story-split { grid-template-columns: 1fr; min-height: unset; }
