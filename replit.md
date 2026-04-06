@@ -87,4 +87,10 @@ Four marble files live at `artifacts/broilchef-v2/public/`. Each has a named CSS
 
 ---
 
+#### BroilChef V2 Design Conventions
+
+**Bullet / list marker style:** Use an en-dash (`–`) in mint (`var(--mint)`) rather than a circular dot. Implemented via `.win-dot::before { content: '–'; }`. Apply this pattern to any new list or feature callout added to the site — no filled circles.
+
+---
+
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
