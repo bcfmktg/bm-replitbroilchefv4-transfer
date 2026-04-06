@@ -445,7 +445,8 @@
     }
     .spec-table td.bc-col { background: rgba(158,217,207,0.05); color: var(--white); }
     .win { color: var(--mint); display: flex; align-items: center; gap: 8px; }
-    .win-dot { width: 5px; height: 5px; background: var(--mint); border-radius: 50%; flex-shrink: 0; }
+    .win-dot { width: auto; height: auto; background: none; border-radius: 0; flex-shrink: 0; color: var(--mint); }
+    .win-dot::before { content: '–'; }
 
     /* ── TABLE NOTE ── */
     .table-note {
