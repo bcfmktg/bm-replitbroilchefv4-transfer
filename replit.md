@@ -72,19 +72,18 @@ Locked at `height: 220px` in CSS. JS measures the actual element on load/resize 
 
 Four marble files live at `artifacts/broilchef-v2/public/`. Each has a named CSS modifier class (`.m-*`) pre-configured with opacity + blend mode. To apply any texture to a section: add `position: relative; overflow: hidden` to the section CSS, add `> * { position: relative; z-index: 1; }` to lift content, then drop `<div class="marble-tex m-[name]"><img src="marble-XX.jpg" alt="" /></div>` as the first child.
 
-| Handle | File | Blend mode | Opacity | Character |
-|---|---|---|---|---|
-| **TX-1 "Mint Glow"** | `marble-03.jpg` | `screen` | 0.09 | Horizontal mint+gold streaks; subtle glow on dark backgrounds |
-| **TX-2 "Ink Panel"** | `marble-01.jpg` | `luminosity` | 0.18 | Deep green/gold ink swirls; richens dark panel fills |
-| **TX-3 "Cream Bloom"** | `marble-02.jpg` | `multiply` | 0.60 | White/turquoise veining; corner circle accent on cream/light sections |
-| **TX-4 "Fluid Art"** | `marble-04.jpg` | `screen` | 0.14 | Organic fluid-pour; full-width warmth on dark strips |
+| Handle | File | Blend mode | Opacity | Character | Status |
+|---|---|---|---|---|---|
+| **TX-1 "Mint Glow"** | `marble-03.jpg` | `screen` | 0.09 | Horizontal mint+gold streaks; subtle glow on dark backgrounds | ✅ Go-to |
+| **TX-2 "Ink Panel"** | `marble-01.jpg` | `luminosity` | 0.18 | Deep green/gold ink swirls; richens dark panel fills | — Set aside |
+| **TX-3 "Cream Bloom"** | `marble-02.jpg` | `multiply` | 0.60 | White/turquoise veining; corner circle accent on cream/light sections | ✅ Go-to |
+| **TX-4 "Fluid Art"** | `marble-04.jpg` | `screen` | 0.14 | Organic fluid-pour; full-width warmth on dark strips | ✅ Go-to |
 
 **Current assignments on homepage:**
-- TX-2 Ink Panel → `.story-img` (left panel of brand story)
 - TX-3 Cream Bloom → `.section.on-cream` testimonials (480px circle, top-right corner)
 - TX-4 Fluid Art → `.dealer-strip`
 
-**Available / unassigned:** TX-1 Mint Glow (removed from cred-bar; preserved as a pattern for future dark-background sections)
+**Available / unassigned:** TX-1 Mint Glow (ready to apply to any dark-background section on request)
 
 ---
 
