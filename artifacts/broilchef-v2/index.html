@@ -117,6 +117,13 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 var(--pad-x); height: 76px;
       border-bottom: 1px solid rgba(158,217,207,0.1);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity  0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .nav--hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
     }
     .nav-logo-img {
       display: flex; align-items: center; flex-shrink: 0;
@@ -1131,6 +1138,32 @@
         document.body.style.overflow = '';
       };
       burger.addEventListener('click', toggleNav);
+    })();
+
+    /* ── NAV HIDE ON SCROLL DOWN / SHOW ON SCROLL UP ── */
+    (function () {
+      var nav      = document.querySelector('.nav');
+      var overlay  = document.getElementById('navOverlay');
+      var lastY    = 0;
+      var ticking  = false;
+      var THRESHOLD = 60; /* px from top where hide kicks in */
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          requestAnimationFrame(function () {
+            var y = window.scrollY;
+            /* Never hide when mobile overlay is open or near the top */
+            if (!overlay.classList.contains('open') && y > THRESHOLD) {
+              nav.classList.toggle('nav--hidden', y > lastY);
+            } else {
+              nav.classList.remove('nav--hidden');
+            }
+            lastY = y;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
     })();
 
     /* ── VIEWPORT FIT: measure cred-bar so hero fills remaining 100vh ── */
