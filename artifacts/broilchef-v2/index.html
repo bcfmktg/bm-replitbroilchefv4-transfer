@@ -524,11 +524,17 @@
     /* ── DEALER STRIP ── */
     .dealer-strip {
       background: var(--dark-2);
-      padding: 20px var(--pad-x);
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 32px; flex-wrap: wrap;
+      display: flex; flex-direction: column;
       border-top: 1px solid rgba(158,217,207,0.08);
-      position: relative; overflow: hidden;
+    }
+    .dealer-map-zone {
+      position: relative; width: 100%; height: 180px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(158,217,207,0.06);
+    }
+    .dealer-content {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px var(--pad-x); gap: 32px; flex-wrap: wrap;
     }
     .dealer-headline {
       font-family: 'Cormorant Garamond', serif;
@@ -807,11 +813,12 @@
   </section>
 
   <!-- DEALER STRIP -->
-  <!-- ★ MARBLE EXAMPLE 4: fluid-art marble (marble-04) full-width behind dealer CTA -->
+  <!-- ★ MARBLE EXAMPLE 4: fluid-art marble (marble-04) inset panel above dealer CTA -->
   <div class="dealer-strip">
-    <div class="marble-tex m-dealer"><img src="marble-04.jpg" alt="" /></div>
-    <!-- USA dealer map: inline SVG, geographic coordinates projected equirectangularly -->
-    <div class="dealer-map-wrap">
+    <div class="dealer-map-zone">
+      <div class="marble-tex m-dealer"><img src="marble-04.jpg" alt="" /></div>
+      <!-- USA dealer map: inline SVG, geographic coordinates projected equirectangularly -->
+      <div class="dealer-map-wrap">
       <svg viewBox="0 0 960 415" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <!-- Continental US outline: simplified polygon, clockwise from NW Washington -->
         <path class="usa-path" d="
@@ -871,12 +878,15 @@
         <circle class="dealer-dot-secondary" cx="700" cy="357" r="4" /> <!-- Tampa -->
         <circle class="dealer-dot-secondary" cx="739" cy="395" r="4" /> <!-- Miami -->
       </svg>
-    </div>
-    <div>
-      <div class="dealer-headline">Carry BroilChef in your showroom.</div>
-      <div class="dealer-sub">Industry-leading margins. A product your customers will ask for by name.</div>
-    </div>
-    <a href="#" class="btn-outline">Dealer Enquiries →</a>
+      </div>
+    </div><!-- /.dealer-map-zone -->
+    <div class="dealer-content">
+      <div>
+        <div class="dealer-headline">Carry BroilChef in your showroom.</div>
+        <div class="dealer-sub">Industry-leading margins. A product your customers will ask for by name.</div>
+      </div>
+      <a href="#" class="btn-outline">Dealer Enquiries →</a>
+    </div><!-- /.dealer-content -->
   </div>
 
   <!-- FOOTER -->
