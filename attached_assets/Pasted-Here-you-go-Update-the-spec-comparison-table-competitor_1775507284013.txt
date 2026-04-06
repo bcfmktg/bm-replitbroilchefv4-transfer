@@ -1,0 +1,57 @@
+Here you go:
+
+Update the spec comparison table — competitor model and BTU corrections
+We've verified the competitor specs and need to update the comparison table. The Weber model we were referencing is discontinued — we're replacing it with their current flagship. The Napoleon BTU figure was also incorrect. Please make the following changes exactly as written. Do not change any visual styling, layout, colours, or any other copy on the page.
+
+Step 1 — Update the table header row
+Find:
+html<th>Weber Summit S-670</th>
+Replace with:
+html<th>Weber Summit FS38</th>
+
+Step 2 — Update the BTU row
+Find:
+html<td>48,800 BTU</td>
+<td>48,000 BTU</td>
+Replace with:
+html<td>69,000 BTU</td>
+<td>60,000 BTU</td>
+
+Step 3 — Update the Cooking Surfaces row for Napoleon
+The Napoleon Prestige Pro 665 actually uses 304 stainless steel on its cooking grates — so that row is no longer a clean win for BroilChef on cooking surfaces alone. We need to reframe the BroilChef claim to reflect what actually differentiates us: 304 stainless across the entire lineup on every cooking surface, plus the full body on built-ins.
+Find the Cooking Surfaces row:
+html<td class="bc-col"><span class="win"><span class="win-dot"></span>304 Commercial-Grade — all models</span></td>
+<td>430 Stainless</td>
+<td>430 Stainless</td>
+Replace with:
+html<td class="bc-col"><span class="win"><span class="win-dot"></span>304 Commercial-Grade — all models</span></td>
+<td>Stainless grates</td>
+<td>304 Stainless grates</td>
+
+Step 4 — Update the Built-In Body row for Napoleon
+Napoleon's Prestige Pro 665 is built in Canada from 304 stainless — so "Partial stainless" is no longer accurate for them. Update to reflect reality while keeping the BroilChef win clear.
+Find the Built-In Body row:
+html<td>Partial stainless</td>
+<td>Partial stainless</td>
+Replace with:
+html<td>Porcelain &amp; partial stainless</td>
+<td>304 Stainless (grill head)</td>
+
+Step 5 — Update the Manufacturing row for Napoleon
+Napoleon grills are made in Canada, not outsourced. Update to reflect that accurately.
+Find:
+html<td>Outsourced</td>
+<td>Outsourced</td>
+Replace with:
+html<td>Outsourced</td>
+<td>Made in Canada</td>
+
+Step 6 — Update the footnote
+Find:
+html<p style="font-size:11px; color:var(--text-tertiary); margin-top:16px; font-weight:300; letter-spacing:0.04em;">† 304 stainless throughout the full body on BroilChef built-in configurations. Confirm with dealer for full spec sheet.</p>
+Replace with:
+html<p style="font-size:11px; color:var(--text-tertiary); margin-top:16px; font-weight:300; letter-spacing:0.04em;">† 304 stainless throughout the full body on BroilChef built-in configurations. Weber BTU figure represents Summit FS38 total output. Napoleon BTU figure represents Prestige Pro 665 main burners. Competitor specifications sourced from manufacturer websites, 2026.</p>
+
+Do not change anything else — no styling, no layout, no other copy. These are data corrections only.
+
+One heads-up before this goes live — the Napoleon row now shows some genuine parity on steel quality, which slightly weakens that particular comparison. Worth a conversation with the client about whether to keep the Built-In Body row as-is, or replace it with a row where BroilChef has a cleaner win — BTU-per-burner ratio, price-to-spec value, or warranty terms would all be stronger differentiators against Napoleon specifically.
