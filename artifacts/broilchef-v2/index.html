@@ -162,7 +162,7 @@
     .hero {
       background: var(--dark);
       display: grid; grid-template-columns: 1fr 1fr;
-      height: calc(100vh - var(--nav-h, 76px) - var(--cred-h, 120px));
+      height: calc(100vh - var(--nav-h, 76px) - var(--cred-h, 220px));
       min-height: 480px;
       border-bottom: 1px solid rgba(158,217,207,0.07);
     }
@@ -314,7 +314,6 @@
     /* Example 4 — Dealer strip: fluid-art marble, full-width, screen */
     .marble-tex.m-dealer { opacity: 0.14; mix-blend-mode: screen; }
     /* Ensure all sections using textures stack correctly */
-    .cred-bar > *,
     .story-img > *,
     .section.on-cream > *,
     .dealer-strip > * { position: relative; z-index: 1; }
@@ -323,7 +322,7 @@
       background: var(--dark-3);
       display: grid; grid-template-columns: repeat(4, 1fr);
       border-bottom: 1px solid rgba(158,217,207,0.07);
-      position: relative; overflow: hidden;
+      height: 220px;
     }
     .cred-item {
       padding: 28px 20px; text-align: center;
@@ -641,9 +640,7 @@
   </section>
 
   <!-- CREDENTIAL BAR -->
-  <!-- ★ MARBLE EXAMPLE 1: mint+gold marble (marble-03) as full-width background texture behind stats -->
   <div class="cred-bar">
-    <div class="marble-tex m-cred"><img src="marble-03.jpg" alt="" /></div>
     <div class="cred-item">
       <span class="cred-val">304</span>
       <span class="cred-lbl">Commercial-Grade Stainless Steel</span>
