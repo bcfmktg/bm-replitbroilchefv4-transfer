@@ -218,7 +218,7 @@
     .carousel-track {
       display: flex;
       height: 100%;
-      transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+      transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
     }
     .carousel-slide {
       min-width: 100%; height: 100%;
@@ -228,7 +228,7 @@
     .carousel-slide img {
       width: 100%; height: 100%;
       object-fit: cover;
-      object-position: center center;
+      object-position: bottom center;
       display: block;
     }
     .carousel-slide .photo-placeholder {
@@ -258,14 +258,14 @@
       display: flex; gap: 8px; z-index: 10;
     }
     .carousel-dot {
-      width: 6px; height: 6px; border-radius: 50%;
+      width: 6px; height: 6px; border-radius: 3px;
       background: rgba(158,217,207,0.3);
       cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
+      transition: background 0.4s ease, width 0.4s cubic-bezier(0.76,0,0.24,1);
       border: none;
     }
     .carousel-dot.active {
-      background: var(--mint); transform: scale(1.4);
+      background: var(--mint); width: 24px;
     }
     .carousel-counter {
       position: absolute; top: 16px; right: 18px;
@@ -636,14 +636,14 @@
             <img src="hero-01.png" alt="BroilChef outdoor kitchen at golden hour" />
           </div>
 
-          <!-- SLIDE 2 — placeholder -->
+          <!-- SLIDE 2 -->
           <div class="carousel-slide">
-            <img src="hero-02.png" alt="BroilChef Paramount 540 — illuminated control knobs and live flame" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" />
+            <img src="hero-02.png" alt="BroilChef Paramount 540 — illuminated control knobs and live flame" />
           </div>
 
           <!-- SLIDE 3 -->
           <div class="carousel-slide">
-            <img src="hero-03.png" alt="BroilChef outdoor kitchen at dusk — luxury dining scene" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" />
+            <img src="hero-03.png" alt="BroilChef outdoor kitchen at dusk — luxury dining scene" />
           </div>
 
         </div>
@@ -949,11 +949,14 @@
     })();
 
     (function () {
-      const track   = document.getElementById('carouselTrack');
-      const dots    = document.querySelectorAll('#carouselDots .carousel-dot');
-      const counter = document.getElementById('carouselCounter');
-      const total   = track.querySelectorAll('.carousel-slide').length;
-      let current   = 0;
+      const track    = document.getElementById('carouselTrack');
+      const dots     = document.querySelectorAll('#carouselDots .carousel-dot');
+      const counter  = document.getElementById('carouselCounter');
+      const carousel = document.getElementById('heroCarousel');
+      const total    = track.querySelectorAll('.carousel-slide').length;
+      let current    = 0;
+      let timer      = null;
+      const INTERVAL = 5000;
 
       function goTo(n) {
         current = (n + total) % total;
@@ -962,17 +965,31 @@
         counter.textContent = (current + 1) + ' / ' + total;
       }
 
-      document.getElementById('carouselPrev').addEventListener('click', function () { goTo(current - 1); });
-      document.getElementById('carouselNext').addEventListener('click', function () { goTo(current + 1); });
-      dots.forEach(function (d, i) { d.addEventListener('click', function () { goTo(i); }); });
+      function startTimer() {
+        clearInterval(timer);
+        timer = setInterval(function () { goTo(current + 1); }, INTERVAL);
+      }
+
+      function stopTimer() { clearInterval(timer); }
+
+      document.getElementById('carouselPrev').addEventListener('click', function () { goTo(current - 1); startTimer(); });
+      document.getElementById('carouselNext').addEventListener('click', function () { goTo(current + 1); startTimer(); });
+      dots.forEach(function (d, i) { d.addEventListener('click', function () { goTo(i); startTimer(); }); });
+
+      /* pause on hover */
+      carousel.addEventListener('mouseenter', stopTimer);
+      carousel.addEventListener('mouseleave', startTimer);
 
       /* swipe support */
       var startX = 0;
-      track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; stopTimer(); }, { passive: true });
       track.addEventListener('touchend', function (e) {
         var dx = e.changedTouches[0].clientX - startX;
         if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+        startTimer();
       }, { passive: true });
+
+      startTimer();
     })();
   </script>
 </body>
