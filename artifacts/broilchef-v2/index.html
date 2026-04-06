@@ -595,6 +595,142 @@
     .footer-bottom a { color: var(--text-tertiary); transition: color 0.2s; }
     .footer-bottom a:hover { color: var(--text-secondary); }
     .footer-bottom-links { display: flex; gap: 20px; }
+
+    /* ════════════════════════════════════════
+       MOBILE RESPONSIVE
+    ════════════════════════════════════════ */
+    .nav-burger {
+      display: none;
+      flex-direction: column; justify-content: center; gap: 5px;
+      width: 36px; height: 36px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .nav-burger span {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--mint); border-radius: 2px;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+    .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .nav-overlay {
+      display: none;
+      position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+      z-index: 98;
+      background: var(--dark-3);
+      flex-direction: column;
+      padding: 8px 0 32px;
+      overflow-y: auto;
+      border-top: 1px solid rgba(158,217,207,0.08);
+    }
+    .nav-overlay.open { display: flex; }
+    .nav-overlay a {
+      display: block;
+      font-size: 15px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(158,217,207,0.06);
+      transition: color 0.2s;
+    }
+    .nav-overlay a:hover { color: var(--mint); }
+    .nav-overlay a.special { color: rgba(186,229,230,0.75); }
+    .nav-overlay .btn-mint {
+      margin: 24px 24px 0;
+      display: block; text-align: center;
+      padding: 14px 24px; border-radius: 2px;
+    }
+
+    .spec-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    @media (max-width: 768px) {
+      :root { --nav-h: 64px; }
+
+      /* NAV */
+      .nav { height: 64px; padding: 0 20px; }
+      .nav-logo-img img { height: 36px; }
+      .nav-links { display: none; }
+      .nav-right { display: none; }
+      .nav-burger { display: flex; }
+
+      /* HERO — stack image below text */
+      .hero {
+        grid-template-columns: 1fr;
+        height: auto; min-height: unset;
+      }
+      .hero-left {
+        padding: 36px 20px 32px;
+        border-right: none;
+        border-bottom: 1px solid rgba(158,217,207,0.06);
+      }
+      .hero-h1 { font-size: clamp(42px, 13vw, 60px); line-height: 0.92; }
+      .hero-h2 { font-size: clamp(18px, 5vw, 26px); margin-bottom: 28px; }
+      .hero-right {
+        height: clamp(260px, 60vw, 420px);
+        position: relative;
+      }
+
+      /* CRED BAR — 2×2 */
+      .cred-bar {
+        grid-template-columns: 1fr 1fr;
+        height: auto;
+      }
+      .cred-item {
+        padding: 24px 12px;
+        border-bottom: 1px solid rgba(158,217,207,0.06);
+      }
+      .cred-item:nth-child(2n) { border-right: none; }
+      .cred-item:nth-child(3),
+      .cred-item:nth-child(4) { border-bottom: none; }
+      .cred-val { font-size: 36px; }
+
+      /* SECTION HEADLINES */
+      .sec-headline { font-size: clamp(30px, 8vw, 44px); margin-bottom: 28px; }
+
+      /* LINEUP — single column */
+      .lineup-grid { grid-template-columns: 1fr; }
+      .lineup-card.featured .lc-image { height: 240px; }
+      .lc-image { height: 200px; }
+
+      /* SPEC TABLE — horizontal scroll */
+      .spec-table { min-width: 560px; }
+
+      /* STORY — stack */
+      .story-split { grid-template-columns: 1fr; min-height: unset; }
+      .story-img {
+        height: 280px; min-height: unset;
+        border-right: none;
+        border-bottom: 1px solid rgba(158,217,207,0.06);
+      }
+      .story-copy { padding: 36px 20px; }
+      .story-body { font-size: 17px; }
+
+      /* PROOF — single column */
+      .proof-grid { grid-template-columns: 1fr; }
+      .proof-card { padding: 28px 20px; }
+      .proof-quote { font-size: 22px; }
+
+      /* DEALER */
+      .dealer-map-zone { height: 220px; margin: 32px 20px 0; border-radius: 3px; }
+      .dealer-content {
+        flex-direction: column; align-items: flex-start;
+        padding: 20px 20px 40px; gap: 20px;
+      }
+      .dealer-headline { font-size: 26px; }
+      .dealer-sub { font-size: 16px; }
+
+      /* FOOTER */
+      footer { padding: 40px 20px 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-right { height: clamp(220px, 70vw, 320px); }
+      .proof-grid { gap: 2px; }
+    }
   </style>
 </head>
 <body>
@@ -615,7 +751,20 @@
       <a href="#">Contact</a>
       <a href="#" class="btn-mint">Find a Dealer</a>
     </div>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+  <!-- MOBILE NAV OVERLAY -->
+  <div class="nav-overlay" id="navOverlay">
+    <a href="#lineup" onclick="closeNav()">Grills</a>
+    <a href="#lineup" onclick="closeNav()">Outdoor Kitchens</a>
+    <a href="#story" onclick="closeNav()">Our Story</a>
+    <a href="#" class="special" onclick="closeNav()">Star Wars Grill</a>
+    <a href="#" onclick="closeNav()">Dealers</a>
+    <a href="#" onclick="closeNav()">Contact</a>
+    <a href="#" class="btn-mint" onclick="closeNav()">Find a Dealer</a>
+  </div>
 
   <!-- HERO -->
   <section class="hero">
@@ -728,6 +877,7 @@
   <section class="section on-darker">
     <div class="eyebrow">How We Compare</div>
     <h2 class="sec-headline" style="margin-bottom:0;">BroilChef vs Weber vs Napoleon: How Our Grills Compare</h2>
+    <div class="spec-table-wrap">
     <table class="spec-table">
       <thead>
         <tr>
@@ -770,6 +920,7 @@
         </tr>
       </tbody>
     </table>
+    </div><!-- /.spec-table-wrap -->
     <p class="table-note">* Competitive specifications sourced from manufacturer websites, 2025. BroilChef figures represent Paramount 540 standard configuration.<br>† 304 stainless throughout the full body on BroilChef built-in configurations. Confirm with dealer for full spec sheet.</p>
   </section>
 
@@ -878,6 +1029,23 @@
   </footer>
 
   <script>
+    /* ── MOBILE NAV BURGER ── */
+    (function () {
+      var burger  = document.getElementById('navBurger');
+      var overlay = document.getElementById('navOverlay');
+      function toggleNav() {
+        var open = overlay.classList.toggle('open');
+        burger.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      window.closeNav = function () {
+        overlay.classList.remove('open');
+        burger.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      burger.addEventListener('click', toggleNav);
+    })();
+
     /* ── VIEWPORT FIT: measure cred-bar so hero fills remaining 100vh ── */
     (function () {
       function setCredH() {
