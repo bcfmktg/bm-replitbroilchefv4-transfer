@@ -790,15 +790,26 @@
       .dealer-headline { font-size: 26px; }
       .dealer-sub { font-size: 16px; }
 
-      /* FOOTER */
+      /* FOOTER — 3-col link grid, centred everything */
       footer { padding: 40px 20px 24px; }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
-      .footer-grid > div:first-child { grid-column: 1 / -1; }
-      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        text-align: center;
+      }
+      .footer-grid > div:first-child {
+        grid-column: 1 / -1;
+        display: flex; flex-direction: column; align-items: center;
+      }
+      .footer-logo { display: flex; justify-content: center; }
+      .footer-links { align-items: center; }
+      .footer-bottom { flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+      .footer-bottom-links { justify-content: center; }
     }
 
     @media (max-width: 480px) {
-      .footer-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .footer-links { align-items: center; }
       .hero-right { height: clamp(220px, 70vw, 320px); }
       .proof-grid { gap: 2px; }
     }
