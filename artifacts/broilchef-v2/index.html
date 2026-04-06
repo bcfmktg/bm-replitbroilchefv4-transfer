@@ -663,15 +663,17 @@
 
     .spec-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-    @media (max-width: 768px) {
+    /* ── NAV: collapse to burger above tablet ── */
+    @media (max-width: 1024px) {
       :root { --nav-h: 64px; }
-
-      /* NAV */
       .nav { height: 64px; padding: 0 20px; }
       .nav-logo-img img { height: 36px; }
       .nav-links { display: none; }
       .nav-right { display: none; }
       .nav-burger { display: flex; }
+    }
+
+    @media (max-width: 768px) {
 
       /* HERO — stack image below text */
       .hero {
