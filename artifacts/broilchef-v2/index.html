@@ -211,19 +211,19 @@
 
     /* ── HERO CAROUSEL ── */
     .hero-carousel {
-      position: relative;
-      width: 100%; height: 100%;
+      position: absolute; inset: 0;
       overflow: hidden;
     }
     .carousel-track {
       display: flex;
       height: 100%;
-      transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
     }
     .carousel-slide {
-      min-width: 100%; height: 100%;
       flex-shrink: 0;
+      height: 100%;
       position: relative;
+      /* width is set in px by JS on init + resize */
     }
     .carousel-slide img {
       width: 100%; height: 100%;
@@ -889,18 +889,33 @@
     })();
 
     (function () {
-      const track    = document.getElementById('carouselTrack');
-      const dots     = document.querySelectorAll('#carouselDots .carousel-dot');
-      const counter  = document.getElementById('carouselCounter');
-      const carousel = document.getElementById('heroCarousel');
-      const total    = track.querySelectorAll('.carousel-slide').length;
-      let current    = 0;
-      let timer      = null;
-      const INTERVAL = 5000;
+      var carousel  = document.getElementById('heroCarousel');
+      var track     = document.getElementById('carouselTrack');
+      var dots      = document.querySelectorAll('#carouselDots .carousel-dot');
+      var counter   = document.getElementById('carouselCounter');
+      var slides    = track.querySelectorAll('.carousel-slide');
+      var total     = slides.length;
+      var current   = 0;
+      var timer     = null;
+      var INTERVAL  = 5000;
+      var EASING    = 'transform 0.85s cubic-bezier(0.76, 0, 0.24, 1)';
 
-      function goTo(n) {
+      /* Set every slide to the exact pixel width of the carousel container */
+      function measure() {
+        var w = carousel.offsetWidth;
+        slides.forEach(function (s) { s.style.width = w + 'px'; });
+        return w;
+      }
+
+      function goTo(n, instant) {
         current = (n + total) % total;
-        track.style.transform = 'translateX(-' + (current * 100) + '%)';
+        var w = carousel.offsetWidth;
+        track.style.transition = instant ? 'none' : EASING;
+        track.style.transform  = 'translateX(-' + (current * w) + 'px)';
+        if (instant) {
+          /* re-enable animation next frame so resize snap is invisible */
+          requestAnimationFrame(function () { track.style.transition = EASING; });
+        }
         dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
         counter.textContent = (current + 1) + ' / ' + total;
       }
@@ -912,18 +927,28 @@
 
       function stopTimer() { clearInterval(timer); }
 
+      /* Init */
+      measure();
+      goTo(0, true);
+
+      /* Resize: snap to current slide without animation, then remeasure */
+      window.addEventListener('resize', function () {
+        measure();
+        goTo(current, true);
+      });
+
       document.getElementById('carouselPrev').addEventListener('click', function () { goTo(current - 1); startTimer(); });
       document.getElementById('carouselNext').addEventListener('click', function () { goTo(current + 1); startTimer(); });
       dots.forEach(function (d, i) { d.addEventListener('click', function () { goTo(i); startTimer(); }); });
 
-      /* pause on hover */
+      /* Pause on hover */
       carousel.addEventListener('mouseenter', stopTimer);
       carousel.addEventListener('mouseleave', startTimer);
 
-      /* swipe support */
+      /* Swipe */
       var startX = 0;
       track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; stopTimer(); }, { passive: true });
-      track.addEventListener('touchend', function (e) {
+      track.addEventListener('touchend',   function (e) {
         var dx = e.changedTouches[0].clientX - startX;
         if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
         startTimer();
