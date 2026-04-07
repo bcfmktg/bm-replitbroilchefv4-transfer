@@ -174,9 +174,12 @@
       overflow: hidden;
     }
 
-    /* Carousel fills hero completely */
-    #heroCarousel {
+    /* Media zone — fills hero on desktop, is a block on mobile */
+    .hero-media {
       position: absolute; inset: 0; z-index: 0; overflow: hidden;
+    }
+    #heroCarousel {
+      position: absolute; inset: 0; overflow: hidden;
     }
     .carousel-track {
       display: flex; height: 100%;
@@ -672,18 +675,35 @@
 
     @media (max-width: 768px) {
 
-      /* HERO — stack image below text */
-      .hero { height: 72svh; min-height: 440px; }
-      .carousel-slide img { object-position: center 65%; }
-      .hero-content {
-        left: 24px; right: 24px;
-        bottom: clamp(28px, 4vh, 52px);
-        max-width: 100%;
+      /* HERO — text above, image below (no overlay) */
+      .hero {
+        height: auto; min-height: unset;
+        display: flex; flex-direction: column;
       }
+      /* Image zone — fixed height block, controls anchor to it */
+      .hero-media {
+        order: 2;
+        position: relative;
+        flex: 0 0 clamp(260px, 85vw, 420px);
+        height: clamp(260px, 85vw, 420px);
+      }
+      .hero-overlay { display: none; }
+      /* Text zone — comes first, solid background, no overlay needed */
+      .hero-content {
+        order: 1;
+        position: relative;
+        bottom: auto; left: auto; right: auto;
+        max-width: 100%;
+        background: var(--dark);
+        padding: 36px 24px 40px;
+        z-index: 1;
+      }
+      .hero-content .eyebrow { font-size: 10px; }
+      .carousel-slide img { object-position: center 60%; }
       .hero-h1 { font-size: clamp(40px, 11vw, 60px); line-height: 0.92; }
-      .hero-h2 { font-size: clamp(15px, 4vw, 22px); margin-bottom: 24px; }
-      .carousel-dots { right: 24px; bottom: 16px; }
-      .carousel-counter { left: 24px; bottom: 18px; }
+      .hero-h2 { font-size: clamp(15px, 4vw, 20px); margin-bottom: 28px; }
+      .carousel-dots { right: 16px; bottom: 12px; }
+      .carousel-counter { left: 16px; bottom: 14px; font-size: 10px; }
       .carousel-btn { display: none; }
 
       /* CRED BAR — 2×2 */
@@ -858,25 +878,39 @@
   <!-- HERO -->
   <section class="hero">
 
-    <!-- Full-bleed carousel -->
-    <div id="heroCarousel">
-      <div class="carousel-track" id="carouselTrack">
-        <div class="carousel-slide">
-          <img src="hero-01.png" alt="BroilChef outdoor kitchen suite in a luxury estate courtyard with string lights at golden hour" />
-        </div>
-        <div class="carousel-slide">
-          <img src="hero-02.png" alt="BroilChef Paramount 540 blue-lit control knobs closeup with live flame at dusk" />
-        </div>
-        <div class="carousel-slide">
-          <img src="hero-03.png" alt="BroilChef built-in grill poolside at dusk, grilled feast on slate boards and crystal wine glasses" />
+    <!-- Media zone: full-bleed on desktop, block on mobile -->
+    <div class="hero-media">
+
+      <!-- Gradient overlay — inside media zone so z-index works cleanly -->
+      <div class="hero-overlay"></div>
+
+      <div id="heroCarousel">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide">
+            <img src="hero-01.png" alt="BroilChef outdoor kitchen suite in a luxury estate courtyard with string lights at golden hour" />
+          </div>
+          <div class="carousel-slide">
+            <img src="hero-02.png" alt="BroilChef Paramount 540 blue-lit control knobs closeup with live flame at dusk" />
+          </div>
+          <div class="carousel-slide">
+            <img src="hero-03.png" alt="BroilChef built-in grill poolside at dusk, grilled feast on slate boards and crystal wine glasses" />
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Teal gradient overlay -->
-    <div class="hero-overlay"></div>
+      <!-- Carousel controls — anchored to media zone on all breakpoints -->
+      <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous">&#8249;</button>
+      <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next">&#8250;</button>
+      <div class="carousel-dots" id="carouselDots">
+        <button class="carousel-dot active"></button>
+        <button class="carousel-dot"></button>
+        <button class="carousel-dot"></button>
+      </div>
+      <div class="carousel-counter" id="carouselCounter">1 / 3</div>
 
-    <!-- Editorial content — bottom-left -->
+    </div><!-- /.hero-media -->
+
+    <!-- Editorial content — bottom-left on desktop, below image on mobile -->
     <div class="hero-content">
       <h1 class="eyebrow">BroilChef. Premium Outdoor Grills, Precision-Engineered</h1>
       <p class="hero-h1">A grill to match<br>your space.<br>And your life.</p>
@@ -886,16 +920,6 @@
         <a href="#dealers" class="cta-secondary">Find a Dealer →</a>
       </div>
     </div>
-
-    <!-- Carousel controls -->
-    <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous">&#8249;</button>
-    <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next">&#8250;</button>
-    <div class="carousel-dots" id="carouselDots">
-      <button class="carousel-dot active"></button>
-      <button class="carousel-dot"></button>
-      <button class="carousel-dot"></button>
-    </div>
-    <div class="carousel-counter" id="carouselCounter">1 / 3</div>
 
   </section><!-- /hero -->
 
