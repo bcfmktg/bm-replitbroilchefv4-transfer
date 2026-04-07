@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/broilchef-v2-backup/"
+title = "BroilChef V2 — Backup"
+version = "1.0.0"
+id = "artifacts/broilchef-v2-backup"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/broilchef-v2-backup/" ]
+localPort = 18242
+
+[services.development]
+run = "pnpm --filter @workspace/broilchef-v2-backup run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/broilchef-v2-backup", "run", "build" ]
+publicDir = "artifacts/broilchef-v2-backup/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18242"
+BASE_PATH = "/broilchef-v2-backup/"
