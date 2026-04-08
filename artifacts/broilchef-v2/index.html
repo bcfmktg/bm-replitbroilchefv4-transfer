@@ -133,7 +133,7 @@
       display: block; object-fit: contain;
     }
     .nav-links {
-      display: flex; gap: clamp(24px, 2.5vw, 44px);
+      display: flex; align-items: center; gap: clamp(24px, 2.5vw, 44px);
       list-style: none;
     }
     .nav-links a {
@@ -992,9 +992,8 @@
     </a>
     <ul class="nav-links">
       <li class="has-mega" id="megaTrigger"><a href="#lineup" class="active">Grills</a></li>
-      <li><a href="#lineup">Outdoor Kitchens</a></li>
-      <li><a href="#story">Our Story</a></li>
       <li><a href="#">Star Wars Grill</a></li>
+      <li><a href="#story">Our Story</a></li>
     </ul>
     <div class="nav-right">
       <a href="#">Dealers</a>
@@ -1010,9 +1009,8 @@
     <div class="marble-tex m-nav-overlay"><img src="marble-03.jpg" alt="" /></div>
     <div class="nav-overlay-gradient"></div>
     <a href="#lineup" onclick="closeNav()">Grills</a>
-    <a href="#lineup" onclick="closeNav()">Outdoor Kitchens</a>
-    <a href="#story" onclick="closeNav()">Our Story</a>
     <a href="#" onclick="closeNav()">Star Wars Grill</a>
+    <a href="#story" onclick="closeNav()">Our Story</a>
     <a href="#" onclick="closeNav()">Dealers</a>
     <a href="#" onclick="closeNav()">Contact</a>
     <a href="#" class="btn-mint" onclick="closeNav()">Find a Dealer</a>
