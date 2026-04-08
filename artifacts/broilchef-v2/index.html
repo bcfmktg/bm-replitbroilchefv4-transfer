@@ -126,16 +126,16 @@
       pointer-events: none;
     }
     .nav-logo-img {
-      position: absolute; left: 50%; transform: translateX(-50%);
       display: flex; align-items: center;
+      flex-shrink: 0;
     }
     .nav-logo-img img {
       height: 48px; width: auto;
       display: block; object-fit: contain;
     }
     .nav-links {
-      flex: 1;
-      display: flex; align-items: center; justify-content: flex-start;
+      margin-left: auto;
+      display: flex; align-items: center; justify-content: flex-end;
       gap: clamp(24px, 2.5vw, 44px);
       list-style: none;
     }
@@ -147,19 +147,6 @@
     }
     .nav-links a:hover,
     .nav-links a.active { color: var(--text-mint); }
-    .nav-links a.special { color: rgba(186,229,230,0.75); }
-    .nav-links a.special:hover { color: var(--aqua); }
-    .nav-right {
-      flex: 1;
-      display: flex; align-items: center; justify-content: flex-end;
-      gap: clamp(14px, 2vw, 28px);
-    }
-    .nav-right a {
-      font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--text-tertiary);
-      transition: color 0.2s;
-    }
-    .nav-right a:hover { color: var(--text-primary); }
     .btn-mint {
       font-size: 13px !important; font-weight: 500 !important;
       letter-spacing: 0.1em !important; text-transform: uppercase;
@@ -1037,12 +1024,8 @@
     <ul class="nav-links">
       <li class="has-mega" id="megaTrigger"><a href="#lineup" class="active">Grills</a></li>
       <li><a href="#story">Our Story</a></li>
+      <li><a href="#">Contact</a></li>
     </ul>
-    <div class="nav-right">
-      <a href="#">Dealers</a>
-      <a href="#">Contact</a>
-      <a href="#" class="btn-mint">Find a Dealer</a>
-    </div>
     <button class="nav-burger" id="navBurger" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -1079,7 +1062,6 @@
     </a>
     <div class="nav-overlay-divider"></div>
     <a href="#story" class="mob-main" onclick="closeNav()">Our Story</a>
-    <a href="#" class="mob-main" onclick="closeNav()">Dealers</a>
     <a href="#" class="mob-main" onclick="closeNav()">Contact</a>
     <a href="#" class="btn-mint" onclick="closeNav()">Find a Dealer</a>
   </div>
