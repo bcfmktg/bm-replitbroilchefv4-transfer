@@ -896,15 +896,22 @@
         vertical-align: top;
       }
       .spec-table td:nth-child(3) { margin-right: 40px; }
+      /* BroilChef label above hero value */
+      .spec-table td.bc-col::before {
+        content: 'BroilChef  ·  Paramount 540'; display: block;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--mint); margin-bottom: 6px;
+      }
       .spec-table td:nth-child(3)::before {
-        content: 'Weber'; display: block;
+        content: 'Weber  ·  Summit FS38'; display: block;
         font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-        color: var(--mint); margin-bottom: 3px;
+        color: var(--text-mint-dim); margin-bottom: 3px;
       }
       .spec-table td:nth-child(4)::before {
-        content: 'Napoleon'; display: block;
+        content: 'Napoleon  ·  Prestige Pro 665'; display: block;
         font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-        color: var(--mint); margin-bottom: 3px;
+        color: var(--text-mint-dim); margin-bottom: 3px;
       }
 
       /* PROOF SECTION — full-bleed texture, no circle */
