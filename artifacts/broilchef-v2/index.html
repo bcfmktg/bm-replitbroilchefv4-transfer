@@ -727,58 +727,76 @@
       display: none;
       position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
       z-index: 98;
-      background: var(--dark-3);
+      background: var(--cream);
       flex-direction: column;
-      padding: 8px 0 32px;
+      padding: 0 0 40px;
       overflow-y: auto;
-      border-top: 1px solid rgba(158,217,207,0.08);
+      border-top: 1px solid rgba(0,43,43,0.1);
     }
     .nav-overlay.open { display: flex; }
-    /* TX-1 Mint Glow behind nav links */
-    .marble-tex.m-nav-overlay { opacity: 0.09; mix-blend-mode: screen; }
-    .nav-overlay-gradient {
-      position: absolute; inset: 0; z-index: 0; pointer-events: none;
-      background: linear-gradient(to bottom,
-        var(--dark-3) 0%,
-        var(--dark-3) 48%,
-        transparent 100%
-      );
-    }
-    .nav-overlay > :not(.marble-tex):not(.nav-overlay-gradient) { position: relative; z-index: 1; }
-    .nav-overlay a {
-      display: block;
-      font-size: 15px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--text-secondary);
-      padding: 18px 24px;
-      border-bottom: 1px solid rgba(158,217,207,0.06);
-      transition: color 0.2s;
-    }
-    .nav-overlay a:hover { color: var(--mint); }
-    .nav-overlay a.special { color: rgba(186,229,230,0.75); }
-    .nav-overlay .btn-mint {
-      margin: 24px 24px 0;
-      display: block; text-align: center;
-      padding: 14px 24px; border-radius: 2px;
-    }
+    /* hide marble + gradient — not needed on cream */
+    .marble-tex.m-nav-overlay { display: none; }
+    .nav-overlay-gradient { display: none; }
+
+    /* ── Grill category header ── */
     .nav-overlay-section-label {
       display: block;
-      font-size: 15px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--text-secondary);
-      padding: 18px 24px 12px;
-      border-bottom: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(0,43,43,0.5);
+      padding: 20px 24px 10px;
+      border-bottom: 1px solid rgba(0,43,43,0.08);
     }
+
+    /* ── Grill sub-row: thumbnail + label + arrow ── */
     .nav-overlay-sub {
-      display: block;
-      font-size: 12px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
-      color: rgba(158,217,207,0.5);
-      padding: 11px 24px 11px 36px;
-      border-bottom: 1px solid rgba(158,217,207,0.04);
-      transition: color 0.2s;
+      display: flex; align-items: center; gap: 14px;
+      padding: 10px 20px 10px 24px;
+      border-bottom: 1px solid rgba(0,43,43,0.06);
+      text-decoration: none;
+      transition: background 0.18s;
     }
-    .nav-overlay-sub:hover { color: var(--mint); }
+    .nav-overlay-sub:hover { background: rgba(0,43,43,0.03); }
+    .mob-sub-img {
+      width: 52px; height: 52px; flex-shrink: 0;
+      background: rgba(0,43,43,0.04); border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .mob-sub-img img { width: 100%; height: 100%; object-fit: contain; }
+    .mob-sub-label {
+      flex: 1;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--dark);
+      transition: color 0.18s;
+    }
+    .nav-overlay-sub:hover .mob-sub-label { color: var(--teal); }
+    .mob-sub-arrow {
+      font-size: 14px; color: rgba(0,43,43,0.3);
+      transition: color 0.18s, transform 0.18s;
+    }
+    .nav-overlay-sub:hover .mob-sub-arrow { color: var(--teal); transform: translateX(3px); }
+
+    /* ── Main nav links (Our Story, Dealers, Contact) ── */
     .nav-overlay-divider {
-      height: 1px; background: rgba(158,217,207,0.08);
-      margin: 0;
+      height: 1px; background: rgba(0,43,43,0.1);
+      margin: 4px 0;
+    }
+    .nav-overlay a.mob-main {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(0,43,43,0.65);
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(0,43,43,0.06);
+      transition: color 0.18s;
+    }
+    .nav-overlay a.mob-main:hover { color: var(--teal); }
+    .nav-overlay .btn-mint {
+      margin: 20px 24px 0;
+      display: block; text-align: center;
+      padding: 14px 24px; border-radius: 2px;
     }
 
     .spec-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -1033,16 +1051,36 @@
   <div class="nav-overlay" id="navOverlay">
     <div class="marble-tex m-nav-overlay"><img src="marble-03.jpg" alt="" /></div>
     <div class="nav-overlay-gradient"></div>
-    <span class="nav-overlay-section-label">Grills</span>
-    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">Freestanding</a>
-    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">Outdoor Kitchens</a>
-    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">Built-In</a>
-    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">Cabinets</a>
-    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">Star Wars Grill</a>
+    <span class="nav-overlay-section-label">Shop by Category</span>
+    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">
+      <div class="mob-sub-img"><img src="nav-freestanding.png" alt="Freestanding" /></div>
+      <span class="mob-sub-label">Freestanding</span>
+      <span class="mob-sub-arrow">→</span>
+    </a>
+    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">
+      <div class="mob-sub-img"><img src="nav-outdoor.png" alt="Outdoor Kitchens" /></div>
+      <span class="mob-sub-label">Outdoor Kitchens</span>
+      <span class="mob-sub-arrow">→</span>
+    </a>
+    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">
+      <div class="mob-sub-img"><img src="nav-builtin.png" alt="Built-In" /></div>
+      <span class="mob-sub-label">Built-In</span>
+      <span class="mob-sub-arrow">→</span>
+    </a>
+    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">
+      <div class="mob-sub-img"><img src="nav-cabinets.png" alt="Cabinets" /></div>
+      <span class="mob-sub-label">Cabinets</span>
+      <span class="mob-sub-arrow">→</span>
+    </a>
+    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">
+      <div class="mob-sub-img"><img src="nav-starwars.png" alt="Star Wars Grill" /></div>
+      <span class="mob-sub-label">Star Wars Grill</span>
+      <span class="mob-sub-arrow">→</span>
+    </a>
     <div class="nav-overlay-divider"></div>
-    <a href="#story" onclick="closeNav()">Our Story</a>
-    <a href="#" onclick="closeNav()">Dealers</a>
-    <a href="#" onclick="closeNav()">Contact</a>
+    <a href="#story" class="mob-main" onclick="closeNav()">Our Story</a>
+    <a href="#" class="mob-main" onclick="closeNav()">Dealers</a>
+    <a href="#" class="mob-main" onclick="closeNav()">Contact</a>
     <a href="#" class="btn-mint" onclick="closeNav()">Find a Dealer</a>
   </div>
 
