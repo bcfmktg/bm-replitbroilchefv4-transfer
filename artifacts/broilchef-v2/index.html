@@ -760,6 +760,26 @@
       display: block; text-align: center;
       padding: 14px 24px; border-radius: 2px;
     }
+    .nav-overlay-section-label {
+      display: block;
+      font-size: 15px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 18px 24px 12px;
+      border-bottom: none;
+    }
+    .nav-overlay-sub {
+      display: block;
+      font-size: 12px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(158,217,207,0.5);
+      padding: 11px 24px 11px 36px;
+      border-bottom: 1px solid rgba(158,217,207,0.04);
+      transition: color 0.2s;
+    }
+    .nav-overlay-sub:hover { color: var(--mint); }
+    .nav-overlay-divider {
+      height: 1px; background: rgba(158,217,207,0.08);
+      margin: 0;
+    }
 
     .spec-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
@@ -770,7 +790,7 @@
       .nav-logo-img img { height: 36px; }
       .nav-links { display: none; }
       .nav-right { display: none; }
-      .nav-burger { display: flex; }
+      .nav-burger { display: flex; margin-left: auto; }
     }
 
     @media (max-width: 768px) {
@@ -1013,7 +1033,13 @@
   <div class="nav-overlay" id="navOverlay">
     <div class="marble-tex m-nav-overlay"><img src="marble-03.jpg" alt="" /></div>
     <div class="nav-overlay-gradient"></div>
-    <a href="#lineup" onclick="closeNav()">Grills</a>
+    <span class="nav-overlay-section-label">Grills</span>
+    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">Freestanding</a>
+    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">Outdoor Kitchens</a>
+    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">Built-In</a>
+    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">Cabinets</a>
+    <a href="#lineup" class="nav-overlay-sub" onclick="closeNav()">Star Wars Grill</a>
+    <div class="nav-overlay-divider"></div>
     <a href="#story" onclick="closeNav()">Our Story</a>
     <a href="#" onclick="closeNav()">Dealers</a>
     <a href="#" onclick="closeNav()">Contact</a>
