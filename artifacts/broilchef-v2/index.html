@@ -165,6 +165,100 @@
     }
     .btn-mint:hover { background: var(--aqua); }
 
+    /* ── MEGA NAV ── */
+    .has-mega > a {
+      display: flex; align-items: center; gap: 5px;
+    }
+    .has-mega > a::after {
+      content: '';
+      display: inline-block;
+      width: 5px; height: 5px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-1px);
+      opacity: 0.55;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .has-mega.open > a::after {
+      transform: rotate(-135deg) translateY(-2px);
+      opacity: 0.9;
+    }
+    .mega-nav {
+      position: absolute;
+      top: 76px; left: 0; right: 0;
+      background: rgba(0, 16, 16, 0.97);
+      border-bottom: 2px solid rgba(158,217,207,0.1);
+      padding: 28px var(--pad-x) 32px;
+      display: flex; flex-direction: column; gap: 0;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s 0.22s;
+      z-index: 99;
+    }
+    .mega-nav.open {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transform: translateY(0);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s 0s;
+    }
+    .mega-nav-header {
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(158,217,207,0.45);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(158,217,207,0.06);
+    }
+    .mega-cards {
+      display: flex; gap: 16px;
+    }
+    .mega-card {
+      flex: 1;
+      display: flex; flex-direction: column;
+      border: 1px solid rgba(158,217,207,0.08);
+      border-radius: 2px; overflow: hidden;
+      text-decoration: none; color: var(--white);
+      background: rgba(255,255,255,0.02);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .mega-card:hover {
+      border-color: rgba(158,217,207,0.28);
+      background: rgba(158,217,207,0.03);
+    }
+    .mega-img {
+      height: 148px;
+      background: #f5f4f1;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; overflow: hidden;
+    }
+    .mega-img img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      transition: transform 0.32s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .mega-card:hover .mega-img img { transform: scale(1.05); }
+    .mega-card-foot {
+      padding: 12px 14px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(158,217,207,0.07);
+    }
+    .mega-card-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px; font-weight: 500; font-style: normal;
+      color: var(--white);
+      transition: color 0.2s;
+    }
+    .mega-card:hover .mega-card-label { color: var(--mint); }
+    .mega-card-arrow {
+      font-size: 13px; color: rgba(158,217,207,0.4);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .mega-card:hover .mega-card-arrow {
+      color: var(--mint); transform: translateX(4px);
+    }
+    @media (max-width: 1024px) {
+      .mega-nav { display: none; }
+      .has-mega > a::after { display: none; }
+    }
+
     /* ── HERO — FULL-WIDTH CINEMATIC ── */
     .hero {
       position: relative;
@@ -843,12 +937,61 @@
 <body>
 
   <!-- NAV -->
-  <nav class="nav">
+  <nav class="nav" id="mainNav">
+
+    <!-- Mega nav panel — positioned absolute to the sticky nav bar -->
+    <div class="mega-nav" id="megaNav" role="region" aria-label="Grill categories">
+      <div class="mega-nav-header">Shop by Category</div>
+      <div class="mega-cards">
+
+        <a href="#lineup" class="mega-card">
+          <div class="mega-img"><img src="nav-freestanding.png" alt="Freestanding Grills" /></div>
+          <div class="mega-card-foot">
+            <span class="mega-card-label">Freestanding</span>
+            <span class="mega-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="#lineup" class="mega-card">
+          <div class="mega-img"><img src="nav-outdoor.png" alt="Outdoor Kitchens" /></div>
+          <div class="mega-card-foot">
+            <span class="mega-card-label">Outdoor Kitchens</span>
+            <span class="mega-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="#lineup" class="mega-card">
+          <div class="mega-img"><img src="nav-builtin.png" alt="Built-In Grills" /></div>
+          <div class="mega-card-foot">
+            <span class="mega-card-label">Built-In</span>
+            <span class="mega-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="#lineup" class="mega-card">
+          <div class="mega-img"><img src="nav-cabinets.png" alt="Outdoor Cabinets" /></div>
+          <div class="mega-card-foot">
+            <span class="mega-card-label">Cabinets</span>
+            <span class="mega-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="#lineup" class="mega-card">
+          <div class="mega-img"><img src="nav-starwars.png" alt="Star Wars Grill" /></div>
+          <div class="mega-card-foot">
+            <span class="mega-card-label">Star Wars Grill</span>
+            <span class="mega-card-arrow">→</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
     <a href="#" class="nav-logo-img">
       <img src="bc-logo.webp" alt="BroilChef" />
     </a>
     <ul class="nav-links">
-      <li><a href="#lineup" class="active">Grills</a></li>
+      <li class="has-mega" id="megaTrigger"><a href="#lineup" class="active">Grills</a></li>
       <li><a href="#lineup">Outdoor Kitchens</a></li>
       <li><a href="#story">Our Story</a></li>
       <li><a href="#">Star Wars Grill</a></li>
@@ -1158,6 +1301,36 @@
         document.body.style.overflow = '';
       };
       burger.addEventListener('click', toggleNav);
+    })();
+
+    /* ── MEGA NAV — hover with safe delay ── */
+    (function () {
+      var trigger = document.getElementById('megaTrigger');
+      var panel   = document.getElementById('megaNav');
+      if (!trigger || !panel) return;
+      var closeTimer = null;
+
+      function open()  {
+        clearTimeout(closeTimer);
+        trigger.classList.add('open');
+        panel.classList.add('open');
+      }
+      function close() {
+        closeTimer = setTimeout(function () {
+          trigger.classList.remove('open');
+          panel.classList.remove('open');
+        }, 120);
+      }
+
+      trigger.addEventListener('mouseenter', open);
+      trigger.addEventListener('mouseleave', close);
+      panel.addEventListener('mouseenter', open);
+      panel.addEventListener('mouseleave', close);
+
+      /* Close on Escape */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { trigger.classList.remove('open'); panel.classList.remove('open'); }
+      });
     })();
 
     /* ── NAV HIDE ON SCROLL DOWN / SHOW ON SCROLL UP ── */
