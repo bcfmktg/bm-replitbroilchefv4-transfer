@@ -486,41 +486,41 @@
       gap: 2px;
     }
     .lineup-card {
-      background: var(--dark-2);
-      border: 1px solid rgba(158,217,207,0.07);
+      background: var(--white);
+      border: 1px solid rgba(0,43,43,0.1);
     }
     .lc-image {
-      background: var(--dark-3);
+      background: rgba(0,43,43,0.06);
       height: 200px;
       display: flex; align-items: center; justify-content: center;
-      border-bottom: 1px solid rgba(158,217,207,0.06);
+      border-bottom: 1px solid rgba(0,43,43,0.06);
       overflow: hidden;
     }
     .lineup-card.featured .lc-image { height: 280px; }
     .lc-image span {
       font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase;
-      color: rgba(158,217,207,0.45);
+      color: rgba(0,43,43,0.35);
     }
     .lc-info { padding: 20px 22px; }
     .lc-series {
       font-size: 14px; font-weight: 500; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--mint); margin-bottom: 5px;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 5px;
     }
     .lc-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 28px; font-weight: 500; line-height: 1.0; color: var(--white); margin-bottom: 6px;
+      font-size: 28px; font-weight: 500; line-height: 1.0; color: var(--dark); margin-bottom: 6px;
     }
     .lc-spec {
-      font-size: 16px; color: var(--text-secondary);
+      font-size: 16px; color: rgba(0,43,43,0.55);
       margin-bottom: 10px; line-height: 1.6;
     }
-    .lc-price { font-size: 17px; font-weight: 500; color: var(--text-secondary); margin-bottom: 12px; }
+    .lc-price { font-size: 17px; font-weight: 500; color: rgba(0,43,43,0.65); margin-bottom: 12px; }
     .lc-link {
       font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--mint); border-bottom: 1px solid rgba(158,217,207,0.3);
+      color: var(--teal); border-bottom: 1px solid rgba(0,43,43,0.25);
       padding-bottom: 1px; transition: color 0.2s;
     }
-    .lc-link:hover { color: var(--aqua); }
+    .lc-link:hover { color: var(--dark); }
 
     /* ── SPEC COMPARE ── */
     .spec-table {
@@ -585,21 +585,21 @@
       position: relative;
     }
     .story-copy {
-      background: var(--dark);
+      background: var(--cream);
       padding: clamp(48px,7vw,80px) clamp(32px,5vw,64px);
       display: flex; flex-direction: column; justify-content: center;
     }
     .story-body {
       font-size: 20px; font-weight: 300; line-height: 1.85;
-      color: var(--text-secondary); margin-bottom: 32px;
+      color: var(--text-on-light-body); margin-bottom: 32px;
     }
     .link-arrow {
       font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--mint); border-bottom: 1px solid rgba(158,217,207,0.3);
+      color: var(--teal); border-bottom: 1px solid rgba(0,43,43,0.25);
       padding-bottom: 2px; display: inline-block;
       transition: color 0.2s;
     }
-    .link-arrow:hover { color: var(--aqua); }
+    .link-arrow:hover { color: var(--dark); }
 
     .section.on-cream { position: relative; overflow: hidden; }
 
@@ -1087,9 +1087,9 @@
   </div>
 
   <!-- LINEUP -->
-  <section class="section on-dark" id="lineup">
-    <div class="eyebrow">The Lineup</div>
-    <h2 class="sec-headline">Built without compromise.<br><em>Designed to be admired.</em></h2>
+  <section class="section on-cream" id="lineup">
+    <div class="eyebrow dark">The Lineup</div>
+    <h2 class="sec-headline dark-text">Built without compromise.<br><em>Designed to be admired.</em></h2>
     <div class="lineup-grid">
       <div class="lineup-card featured">
         <div class="lc-image">
@@ -1187,8 +1187,8 @@
       <img src="story-gathering.png" alt="Friends gathered around a BroilChef grill at golden hour" style="width:100%; height:100%; object-fit:cover; object-position:center 15%; display:block;" />
     </div>
     <div class="story-copy">
-      <div class="eyebrow">The BroilChef Story</div>
-      <h2 class="sec-headline" style="font-size:clamp(36px,4.5vw,54px); margin-bottom:20px;">
+      <div class="eyebrow dark">The BroilChef Story</div>
+      <h2 class="sec-headline dark-text" style="font-size:clamp(36px,4.5vw,54px); margin-bottom:20px;">
         Some things are<br>worth doing right.
       </h2>
       <p class="story-body">

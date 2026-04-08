@@ -1,0 +1,44 @@
+Redesign the page colour scheme — move from predominantly dark to a balanced light/dark layout. Read this fully before making any changes.
+The principle: The page currently uses dark backgrounds on almost every section. We want to alternate between dark and light sections so the dark moments feel intentional and dramatic rather than heavy. The cream colour #F4F2EE is already defined as --cream in the CSS variables. The dark teal #002b2b is already defined as --dark. Use only existing CSS variables — do not introduce any new colours.
+Do not change: any copy, any fonts, any font sizes, any layout or grid structure, any images, any component spacing, any CSS variables, any animations, or any other visual properties. Only change background colours and the text colours that need to update as a direct result of a background colour change.
+
+Section by section — here is exactly what to change:
+Nav — keep dark. No change.
+Hero — keep dark. No change.
+Credential bar — keep dark. No change.
+Lineup section (the one with "The Lineup" eyebrow and the three product cards)
+
+Change section background from --dark to --cream
+Change the eyebrow text colour from --mint to --teal
+Change the section headline colour from --white to --dark
+Change each lineup card background from --dark-2 to --white
+Change each lineup card border to rgba(0,43,43,0.1)
+Change .lc-series text colour from --mint to --teal
+Change .lc-name text colour from --white to --dark
+Change .lc-spec text colour to rgba(0,43,43,0.55)
+Change .lc-price text colour to rgba(0,43,43,0.65)
+Change .lc-link text colour from --mint to --teal
+Change each .lc-image placeholder background from --dark-3 to rgba(0,43,43,0.06)
+
+Compare section — keep dark. No change.
+Brand story split section
+
+The image side — keep as-is, no change
+The copy side — change background from --dark to --cream
+Change the eyebrow colour from --mint to --teal
+Change the section headline colour from --white to --dark
+Change the story body text colour to var(--text-on-light-body)
+Change the "Our Story →" link colour from --mint to --teal
+
+Proof section — already on --cream. No change.
+Dealer strip — keep dark. No change.
+Footer — keep dark. No change.
+
+After making all changes, check the following:
+
+No white text is sitting on a cream or white background
+No dark teal text is sitting on a dark background
+The mint colour #9ed9cf should not appear anywhere on a light background — replace any instance with --teal (#008080)
+Card borders on light backgrounds should use rgba(0,43,43,0.1) not the mint-tinted dark borders
+
+Do not change anything not listed above.
