@@ -56,8 +56,8 @@
     html { font-size: 16px; scroll-behavior: smooth; }
     body {
       font-family: 'DM Sans', sans-serif;
-      background: #f4f2ee;
-      color: #ffffff;
+      background: var(--cream);
+      color: var(--white);
       -webkit-font-smoothing: antialiased;
     }
     a { text-decoration: none; }
@@ -290,8 +290,8 @@
     .hero-overlay {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(to right,  rgba(0,25,25,0.65) 0%, rgba(0,25,25,0.32) 42%, rgba(0,25,25,0.07) 65%, transparent 85%),
-        linear-gradient(to bottom, #002b2b 0%, rgba(0,43,43,0) 3%, transparent 28%, rgba(0,25,25,0.45) 72%, rgba(0,25,25,0.72) 100%);
+        linear-gradient(to right,  rgba(0,43,43,0.65) 0%, rgba(0,43,43,0.32) 42%, rgba(0,43,43,0.07) 65%, transparent 85%),
+        linear-gradient(to bottom, var(--dark) 0%, rgba(0,43,43,0) 3%, transparent 28%, rgba(0,43,43,0.45) 72%, rgba(0,43,43,0.72) 100%);
     }
 
     /* Content — editorial bottom-left anchoring */
@@ -434,7 +434,7 @@
       stroke-width: 1.4;
       stroke-linejoin: round; stroke-linecap: round;
     }
-    .dealer-dot-primary { fill: #9ed9cf; }
+    .dealer-dot-primary { fill: var(--mint); }
     .dealer-dot-secondary { fill: rgba(158,217,207,0.7); }
 
     .cred-bar {
@@ -511,7 +511,7 @@
       font-size: 28px; font-weight: 500; line-height: 1.0; color: var(--dark); margin-bottom: 6px;
     }
     .lc-spec {
-      font-size: 16px; color: #222222;
+      font-size: 16px; color: var(--text-on-light-body);
       margin-bottom: 10px; line-height: 1.6;
     }
     .lc-price { font-size: 17px; font-weight: 500; color: var(--stone); margin-bottom: 12px; }
@@ -780,7 +780,7 @@
       display: block;
       font-family: 'DM Sans', sans-serif;
       font-size: 13px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
-      color: #222222;
+      color: var(--text-on-light-body);
       padding: 16px 24px;
       border-bottom: 1px solid rgba(192,181,168,0.25);
       transition: color 0.18s;
