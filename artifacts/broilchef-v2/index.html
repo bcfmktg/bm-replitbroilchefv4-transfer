@@ -66,28 +66,33 @@
     /* ── TOKENS ── */
     :root {
       --nav-h:    88px;
-      --dark:     #002b2b;
-      --dark-2:   #003535;
-      --dark-3:   #001e1e;
-      --teal:     #008080;
-      --mint:     #9ed9cf;
-      --aqua:     #bae5e6;
+
+      /* Dark backgrounds — two stops only */
+      --dark:     #002b2b;   /* Deep Teal    — hero, nav, main panels */
+      --dark-3:   #001e1e;   /* Deepest Teal — footer, stat bar, depth panels */
+
+      /* Brand accents */
+      --teal:     #008080;   /* Primary action — buttons, links, hover */
+      --mint:     #9ed9cf;   /* Hero accent — headlines on dark, bullets */
+      --aqua:     #bae5e6;   /* Structural UI only — borders, dividers, focus rings */
+      --copper:   #a0674a;   /* Patina Copper — CTA hover, border accents, stat highlights */
+
+      /* Warm neutrals */
       --white:    #ffffff;
       --cream:    #f4f2ee;
       --stone:    #c0b5a8;
 
       /* ── TEXT SYSTEM ── */
-      /* dark backgrounds: #002b2b / #001e1e / #003535 */
+      /* dark backgrounds */
       --text-primary:        #ffffff;
       --text-secondary:      rgba(255,255,255,0.75);
       --text-tertiary:       rgba(255,255,255,0.45);
       --text-mint:           #9ed9cf;
       --text-mint-dim:       rgba(158,217,207,0.65);
-      /* light backgrounds: #f4f2ee / #ffffff */
-      --text-on-light:       #002b2b;
-      --text-on-light-body:  rgba(0,43,43,0.65);
-      --text-on-light-label: rgba(0,43,43,0.4);
-      /* hard rule: nothing below 0.4 opacity on any background */
+      /* light backgrounds */
+      --text-on-light:       #002b2b;    /* headings on light */
+      --text-on-light-body:  #222222;    /* body copy on light */
+      --text-on-light-label: #c0b5a8;   /* Stone — captions, metadata */
 
       --pad-x:    clamp(24px, 5vw, 72px);
       --pad-y:    clamp(48px, 8vw, 96px);
@@ -150,11 +155,11 @@
     .btn-mint {
       font-size: 13px !important; font-weight: 500 !important;
       letter-spacing: 0.1em !important; text-transform: uppercase;
-      background: var(--mint); color: var(--dark) !important;
+      background: var(--teal); color: var(--white) !important;
       padding: 7px 16px; border-radius: 2px;
       transition: background 0.2s;
     }
-    .btn-mint:hover { background: var(--aqua); }
+    .btn-mint:hover { background: var(--copper); }
 
     /* ── MEGA NAV ── */
     .has-mega > a {
@@ -326,11 +331,11 @@
     .cta-primary {
       font-size: 13px; font-weight: 500;
       letter-spacing: 0.16em; text-transform: uppercase;
-      background: var(--mint); color: var(--dark);
+      background: var(--teal); color: var(--white);
       padding: 14px 32px; border-radius: 2px;
       transition: background 0.2s;
     }
-    .cta-primary:hover { background: var(--aqua); }
+    .cta-primary:hover { background: var(--copper); }
     .cta-secondary {
       font-size: 13px; font-weight: 400;
       letter-spacing: 0.14em; text-transform: uppercase;
@@ -621,7 +626,7 @@
 
     /* ── DEALER STRIP ── */
     .dealer-strip {
-      background: var(--dark-2);
+      background: var(--dark);
       display: flex; flex-direction: column;
       border-top: 1px solid rgba(158,217,207,0.08);
     }
@@ -649,7 +654,7 @@
       padding: 12px 24px; border-radius: 2px; flex-shrink: 0;
       transition: border-color 0.2s, color 0.2s;
     }
-    .btn-outline:hover { border-color: var(--mint); color: var(--aqua); }
+    .btn-outline:hover { border-color: var(--mint); color: var(--white); }
 
     /* ── FOOTER ── */
     footer {
@@ -868,7 +873,7 @@
       .spec-table thead { display: none; }
       .spec-table tbody { display: flex; flex-direction: column; gap: 12px; }
       .spec-table tr {
-        background: var(--dark-2);
+        background: var(--dark);
         border: 1px solid rgba(158,217,207,0.07);
         padding: 20px 18px;
       }
