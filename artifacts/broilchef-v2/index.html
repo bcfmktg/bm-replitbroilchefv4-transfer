@@ -862,6 +862,8 @@
       .lc-info { padding-bottom: 32px; }
 
       /* SPEC TABLE — card layout, no scroll */
+      /* Compare section: darken background so --dark cards lift off it */
+      #compare { background: var(--dark-3); }
       .spec-table-wrap { overflow-x: unset; }
       .spec-table,
       .spec-table thead,
@@ -874,7 +876,7 @@
       .spec-table tbody { display: flex; flex-direction: column; gap: 12px; }
       .spec-table tr {
         background: var(--dark);
-        border: 1px solid rgba(158,217,207,0.07);
+        border: 1px solid rgba(158,217,207,0.14);
         padding: 20px 18px;
       }
       .spec-table td { border: none; padding: 0; background: none !important; }
@@ -1194,7 +1196,7 @@
   </section>
 
   <!-- SPEC COMPARE -->
-  <section class="section on-dark">
+  <section class="section on-dark" id="compare">
     <div class="eyebrow">BroilChef vs Weber vs Napoleon</div>
     <h2 class="sec-headline" style="margin-bottom:0;">How we compare</h2>
     <div class="spec-table-wrap">
