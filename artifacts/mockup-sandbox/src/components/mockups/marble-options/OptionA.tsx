@@ -2,7 +2,7 @@ export function OptionA() {
   return (
     <div style={{ fontFamily: "'DM Sans', sans-serif", background: "#002b2b", display: "flex", alignItems: "stretch", minHeight: "100vh" }}>
       <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
-      <div style={{ width: "100%", position: "relative", overflow: "hidden", padding: "64px 80px", display: "flex", flexDirection: "column", justifyContent: "center", minHeight: 340 }}>
+      <div style={{ width: "100%", position: "relative", overflow: "hidden", padding: "64px 80px", display: "flex", flexDirection: "column", justifyContent: "center", minHeight: 380 }}>
         {/* Marble as environmental context — anchored right, fading left */}
         <div style={{
           position: "absolute", inset: 0, zIndex: 0,

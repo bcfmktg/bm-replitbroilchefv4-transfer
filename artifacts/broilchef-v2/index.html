@@ -405,18 +405,8 @@
     .marble-tex.m-cred   { opacity: 0.09; mix-blend-mode: screen; }
     /* Example 2 — Story image: ink marble, fills the dark panel */
     .marble-tex.m-story  { opacity: 0.18; mix-blend-mode: luminosity; }
-    /* Example 3 — Testimonials: corner fade bloom, multiply on cream */
-    .marble-tex.m-proof  {
-      opacity: 0.6; mix-blend-mode: multiply;
-      inset: auto; top: -60px; right: -60px;
-      width: 480px; height: 480px; border-radius: 50%;
-    }
-    /* Example 4 — Dealer strip: fluid-art marble, full-width, screen */
-    .marble-tex.m-dealer { opacity: 0.58; mix-blend-mode: screen; }
-    /* Ensure all sections using textures stack correctly */
-    .story-img > :not(.marble-tex),
-    .section.on-cream > :not(.marble-tex),
-    .dealer-strip > :not(.marble-tex):not(.dealer-map-wrap) { position: relative; z-index: 1; }
+    /* Ensure story section textures stack correctly */
+    .story-img > :not(.marble-tex) { position: relative; z-index: 1; }
 
     /* ── DEALER MAP ── */
     .dealer-map-wrap {
@@ -626,30 +616,6 @@
       text-transform: uppercase; color: var(--text-on-light-label);
     }
 
-    /* ── DEALER STRIP ── */
-    .dealer-strip {
-      background: var(--dark);
-      display: flex; flex-direction: column;
-      border-top: 1px solid rgba(158,217,207,0.08);
-    }
-    .dealer-map-zone {
-      position: relative; height: 400px;
-      margin: var(--pad-y) var(--pad-x) 0;
-      overflow: hidden;
-      border-radius: 3px;
-    }
-    .dealer-content {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 24px var(--pad-x) var(--pad-y); gap: 32px; flex-wrap: wrap;
-    }
-    .dealer-headline {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 36px; font-weight: 400; line-height: 1.0; color: var(--white);
-    }
-    .dealer-sub {
-      font-size: 18px; font-weight: 300;
-      color: var(--text-mint-dim); margin-top: 5px;
-    }
     .btn-outline {
       font-size: 15px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
       border: 1px solid rgba(158,217,207,0.3); color: var(--mint);
@@ -657,6 +623,68 @@
       transition: border-color 0.2s, color 0.2s;
     }
     .btn-outline:hover { border-color: var(--copper); color: var(--copper); }
+
+    /* ── MATERIAL CONTEXT STRIP ── */
+    .material-strip {
+      position: relative; overflow: hidden;
+      min-height: 340px; background: var(--dark);
+      display: flex; align-items: center;
+    }
+    .material-strip-marble {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; opacity: 0.82;
+    }
+    .material-strip-fade {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(0,43,43,0.98) 30%, rgba(0,43,43,0.55) 58%, transparent 78%);
+    }
+    .material-strip-content {
+      position: relative; z-index: 2;
+      max-width: 520px; padding: 64px var(--pad-x);
+    }
+    .material-strip-rule { width: 36px; height: 2px; background: var(--mint); margin-bottom: 24px; }
+    .material-strip-eyebrow {
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--mint); margin: 0 0 18px;
+    }
+    .material-strip-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 3.4vw, 44px); font-weight: 400; font-style: italic;
+      color: var(--white); line-height: 1.1; margin: 0 0 20px;
+    }
+    .material-strip-body {
+      font-size: 15px; color: rgba(245,240,234,0.65); line-height: 1.6;
+      margin: 0 0 32px; max-width: 400px;
+    }
+    .material-strip-link {
+      font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--mint); border-bottom: 1px solid rgba(158,217,207,0.4); padding-bottom: 3px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .material-strip-link:hover { color: var(--copper); border-color: var(--copper); }
+    .material-strip-credit {
+      position: absolute; right: var(--pad-x); bottom: 28px; z-index: 2;
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(158,217,207,0.28);
+    }
+
+    /* ── DEALER SLIM CALLOUT ── */
+    .dealer-slim {
+      background: var(--dark);
+      border-top: 1px solid rgba(158,217,207,0.08);
+      padding: 40px var(--pad-x);
+    }
+    .dealer-slim-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap;
+    }
+    .dealer-slim-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 2.4vw, 30px); font-weight: 400; color: var(--white); line-height: 1.1;
+    }
+    .dealer-slim-sub {
+      font-size: 15px; font-weight: 300; color: var(--text-mint-dim); margin-top: 4px;
+    }
 
     /* ── FOOTER ── */
     footer {
@@ -922,17 +950,15 @@
         color: var(--text-mint-dim); margin-bottom: 3px;
       }
 
-      /* PROOF SECTION — full-bleed texture, no circle */
-      .marble-tex.m-proof {
-        inset: 0;
-        top: 0; right: 0; left: 0;
-        width: 100%; height: 100%;
-        border-radius: 0;
-        transform: none;
-      }
-      .marble-tex.m-proof img {
-        width: 100%; height: 100%; object-fit: cover;
-      }
+      /* MATERIAL STRIP — stack on mobile */
+      .material-strip { min-height: 280px; }
+      .material-strip-content { padding: 48px 20px; max-width: 100%; }
+      .material-strip-headline { font-size: 28px; }
+      .material-strip-credit { display: none; }
+
+      /* DEALER SLIM — stack on mobile */
+      .dealer-slim { padding: 32px 20px; }
+      .dealer-slim-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
 
       /* STORY — stack */
       .story-split { grid-template-columns: 1fr; min-height: unset; }
@@ -948,15 +974,6 @@
       .proof-grid { grid-template-columns: 1fr; }
       .proof-card { padding: 28px 20px; }
       .proof-quote { font-size: 22px; }
-
-      /* DEALER */
-      .dealer-map-zone { height: 220px; margin: 32px 20px 0; border-radius: 3px; }
-      .dealer-content {
-        flex-direction: column; align-items: flex-start;
-        padding: 20px 20px 40px; gap: 20px;
-      }
-      .dealer-headline { font-size: 26px; }
-      .dealer-sub { font-size: 16px; }
 
       /* FOOTER — 3-col link grid, centred everything */
       footer { padding: 40px 20px 24px; }
@@ -1266,9 +1283,7 @@
   </section>
 
   <!-- SOCIAL PROOF -->
-  <!-- ★ MARBLE EXAMPLE 3: white/turquoise marble (marble-02) corner bloom on cream background -->
   <section class="section on-cream">
-    <div class="marble-tex m-proof"><img src="marble-02.jpg" alt="" /></div>
     <div class="eyebrow dark">What Owners Say</div>
     <h2 class="sec-headline dark-text" style="font-size:clamp(36px,4.5vw,52px); margin-bottom:0; line-height:1.1;">
       The grill your guests<br><em>will ask about.</em>
@@ -1287,20 +1302,29 @@
     </div>
   </section>
 
-  <!-- DEALER STRIP -->
-  <!-- ★ MARBLE EXAMPLE 4: fluid-art marble (marble-04) inset panel above dealer CTA -->
-  <div class="dealer-strip">
-    <div class="dealer-map-zone">
-      <div class="marble-tex m-dealer"><img src="marble-04.jpg" alt="" /></div>
-      <!-- USA dealer map SVG removed for now; preserved in version history (TX-4 map) for future use -->
-    </div><!-- /.dealer-map-zone -->
-    <div class="dealer-content">
+  <!-- MATERIAL CONTEXT STRIP — marble as environmental signal, bridges proof to dealer -->
+  <div class="material-strip">
+    <img class="material-strip-marble" src="marble-02.jpg" alt="" />
+    <div class="material-strip-fade"></div>
+    <div class="material-strip-content">
+      <div class="material-strip-rule"></div>
+      <p class="material-strip-eyebrow">Designed for the spaces you love</p>
+      <h2 class="material-strip-headline">Built to stand beside<br><em>the best surfaces in your home.</em></h2>
+      <p class="material-strip-body">BroilChef grills are designed with your outdoor kitchen in mind — the proportions, finishes, and materials that complement marble, granite, and premium stone.</p>
+      <a href="#lineup" class="material-strip-link">Explore outdoor kitchen configurations →</a>
+    </div>
+    <div class="material-strip-credit">The environment it's designed for</div>
+  </div>
+
+  <!-- DEALER CALLOUT — compact strip -->
+  <div class="dealer-slim" id="dealers">
+    <div class="dealer-slim-inner">
       <div>
-        <div class="dealer-headline">Become a BroilChef dealer.</div>
-        <div class="dealer-sub">Premium margins. A product that sells itself. Your customers are already looking for it.</div>
+        <div class="dealer-slim-headline">Become a BroilChef dealer.</div>
+        <div class="dealer-slim-sub">Premium margins. A product that sells itself. Your customers are already looking for it.</div>
       </div>
       <a href="#" class="btn-outline">Dealer Enquiries →</a>
-    </div><!-- /.dealer-content -->
+    </div>
   </div>
 
   <!-- FOOTER -->
