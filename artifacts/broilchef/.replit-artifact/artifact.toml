@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "BroilChef"
+title = "BroilChef - initial draft"
 version = "1.0.0"
 id = "artifacts/broilchef"
 router = "path"

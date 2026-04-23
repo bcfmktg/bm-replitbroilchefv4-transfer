@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/broilchef-v2/"
-title = "BroilChef — Claude Version"
+title = "BroilChef"
 version = "1.0.0"
 id = "artifacts/broilchef-v2"
 router = "path"
