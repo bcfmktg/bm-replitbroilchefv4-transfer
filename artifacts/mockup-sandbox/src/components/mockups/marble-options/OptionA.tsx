@@ -11,7 +11,7 @@ export function OptionA() {
         <img src="/__mockup/marble-02.jpg" alt="" style={{
           position: "absolute", inset: 0, width: "100%", height: "100%",
           objectFit: "cover", objectPosition: "center",
-          opacity: 0.55, mixBlendMode: "luminosity", zIndex: 0
+          opacity: 0.82, zIndex: 0
         }} />
         <div style={{
           position: "absolute", inset: 0, zIndex: 1,

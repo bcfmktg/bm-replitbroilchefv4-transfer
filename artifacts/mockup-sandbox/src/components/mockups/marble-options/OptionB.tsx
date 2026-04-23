@@ -8,10 +8,10 @@ export function OptionB() {
           position: "absolute", inset: 0, width: "100%", height: "100%",
           objectFit: "cover", objectPosition: "center 40%", opacity: 1
         }} />
-        {/* Strong teal overlay so it reads as brand, not just a photo */}
+        {/* Lighter overlay — lets marble teal/gold breathe through */}
         <div style={{
           position: "absolute", inset: 0,
-          background: "rgba(0,43,43,0.82)"
+          background: "rgba(0,43,43,0.48)"
         }} />
         {/* Content — centred editorial */}
         <div style={{ position: "relative", zIndex: 2, textAlign: "center", padding: "64px 80px", maxWidth: 780, margin: "0 auto" }}>
