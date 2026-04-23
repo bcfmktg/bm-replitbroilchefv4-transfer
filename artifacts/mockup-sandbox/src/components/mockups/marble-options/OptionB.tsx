@@ -4,7 +4,7 @@ export function OptionB() {
       <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
       {/* Full-bleed marble — the writing surface for the manifesto */}
       <div style={{ position: "relative", width: "100%", minHeight: 340, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <img src="/marble-02.jpg" alt="" style={{
+        <img src="/__mockup/marble-02.jpg" alt="" style={{
           position: "absolute", inset: 0, width: "100%", height: "100%",
           objectFit: "cover", objectPosition: "center 40%", opacity: 1
         }} />

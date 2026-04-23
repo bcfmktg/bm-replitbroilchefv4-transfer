@@ -5,7 +5,7 @@ export function OptionC() {
       <div style={{ width: "100%", display: "flex", minHeight: 340 }}>
         {/* LEFT — marble surface */}
         <div style={{ flex: 1, position: "relative", overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "48px 52px" }}>
-          <img src="/marble-02.jpg" alt="" style={{
+          <img src="/__mockup/marble-02.jpg" alt="" style={{
             position: "absolute", inset: 0, width: "100%", height: "100%",
             objectFit: "cover", objectPosition: "center"
           }} />

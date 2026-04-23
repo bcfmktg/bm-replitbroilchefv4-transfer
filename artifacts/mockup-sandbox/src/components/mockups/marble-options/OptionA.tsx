@@ -8,7 +8,7 @@ export function OptionA() {
           position: "absolute", inset: 0, zIndex: 0,
           background: "linear-gradient(to right, #002b2b 32%, transparent 65%)"
         }} />
-        <img src="/marble-02.jpg" alt="" style={{
+        <img src="/__mockup/marble-02.jpg" alt="" style={{
           position: "absolute", inset: 0, width: "100%", height: "100%",
           objectFit: "cover", objectPosition: "center",
           opacity: 0.55, mixBlendMode: "luminosity", zIndex: 0

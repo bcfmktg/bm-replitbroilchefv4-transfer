@@ -5,7 +5,7 @@ export function OptionD() {
       <div style={{ width: "100%" }}>
         {/* Marble serves as section-topper — a thin architectural band with caption */}
         <div style={{ position: "relative", height: 120, overflow: "hidden" }}>
-          <img src="/marble-02.jpg" alt="" style={{
+          <img src="/__mockup/marble-02.jpg" alt="" style={{
             position: "absolute", inset: 0, width: "100%", height: "100%",
             objectFit: "cover", objectPosition: "center 30%"
           }} />
