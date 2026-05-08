@@ -481,11 +481,18 @@
       border-top: 2px solid var(--copper);
     }
     .lc-image {
-      background: rgba(192,181,168,0.12);
+      background: #f4f2ed;
       height: 200px;
       display: flex; align-items: center; justify-content: center;
       border-bottom: 1px solid rgba(192,181,168,0.3);
-      overflow: hidden;
+    }
+    .lc-image img {
+      object-fit: contain;
+      object-position: center center;
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+      box-sizing: border-box;
     }
     .lineup-card.featured .lc-image { height: 280px; }
     .lc-image span {
@@ -1177,7 +1184,7 @@
     <div class="lineup-grid">
       <div class="lineup-card featured">
         <div class="lc-image">
-          <img src="nav-outdoor.png" alt="BroilChef Modular Outdoor Kitchen suite" style="object-position: center center;" />
+          <img src="nav-outdoor.png" alt="BroilChef Modular Outdoor Kitchen suite" />
         </div>
         <div class="lc-info">
           <div class="lc-series">Outdoor Kitchen</div>
@@ -1189,7 +1196,7 @@
       </div>
       <div class="lineup-card">
         <div class="lc-image">
-          <img src="nav-freestanding.png" alt="BroilChef Paramount Series freestanding grill" style="object-position: center center;" />
+          <img src="nav-freestanding.png" alt="BroilChef Paramount Series freestanding grill" />
         </div>
         <div class="lc-info">
           <div class="lc-series">Freestanding</div>
@@ -1201,7 +1208,7 @@
       </div>
       <div class="lineup-card">
         <div class="lc-image">
-          <img src="built-in-series.png" alt="BroilChef Built-In Series grill head" style="object-position: center center;" />
+          <img src="built-in-series.png" alt="BroilChef Built-In Series grill head" />
         </div>
         <div class="lc-info">
           <div class="lc-series">Built-In Series</div>
