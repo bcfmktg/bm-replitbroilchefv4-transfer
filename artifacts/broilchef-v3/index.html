@@ -460,6 +460,102 @@
     .section.on-dark { background: var(--dark); }
     .section.on-darker { background: var(--dark-3); }
     .section.on-cream { background: var(--cream); }
+    .section.on-sand  { background: var(--sand); }
+
+    /* ── FEATURE CAROUSEL ── */
+    .feat-outer {
+      position: relative;
+      margin-top: 44px;
+    }
+    .feat-track-clip {
+      overflow: hidden;
+      padding: 6px 0 12px; /* vertical room for card shadows */
+    }
+    .feat-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .feat-track::-webkit-scrollbar { display: none; }
+    .feat-card {
+      flex-shrink: 0;
+      width: min(82vw, 960px);
+      scroll-snap-align: start;
+      background: var(--cream);
+      border-radius: 2px;
+      box-shadow: 0 2px 12px rgba(0,43,43,0.07), 0 8px 28px rgba(0,43,43,0.05);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      min-height: 460px;
+    }
+    .feat-card-img {
+      background: rgba(0,43,43,0.05);
+      display: flex; align-items: center; justify-content: center;
+      padding: 32px;
+    }
+    .feat-placeholder-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(0,43,43,0.28);
+      text-align: center; line-height: 2;
+    }
+    .feat-card-copy {
+      padding: clamp(32px, 4.5vw, 60px);
+      display: flex; flex-direction: column; justify-content: center;
+      border-left: 1px solid rgba(192,181,168,0.35);
+    }
+    .feat-card-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .feat-card-label::before {
+      content: ''; display: block; flex-shrink: 0;
+      width: 20px; height: 1px;
+      background: var(--teal); opacity: 0.5;
+    }
+    .feat-card-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 2.5vw, 36px); font-weight: 400; font-style: italic;
+      color: var(--dark); line-height: 1.15; margin-bottom: 20px;
+    }
+    .feat-card-body {
+      font-size: 17px; font-weight: 300; line-height: 1.85;
+      color: var(--text-on-light-body);
+    }
+    /* Arrows — same shape as hero, adapted for sand bg */
+    .feat-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(0,43,43,0.09);
+      border: 1px solid rgba(0,43,43,0.2);
+      color: var(--dark);
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 10;
+      font-size: 22px; line-height: 1;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .feat-btn:hover { background: rgba(0,43,43,0.18); border-color: rgba(0,43,43,0.32); }
+    .feat-prev { left: -18px; }
+    .feat-next { right: -18px; }
+    /* Dots — same pill shape as hero, dark teal on sand */
+    .feat-dots {
+      display: flex; justify-content: center; gap: 8px;
+      margin-top: 28px;
+    }
+    .feat-dot {
+      width: 6px; height: 6px; border-radius: 3px;
+      background: rgba(0,43,43,0.18);
+      cursor: pointer; border: none;
+      transition: background 0.4s ease, width 0.4s cubic-bezier(0.76,0,0.24,1);
+    }
+    .feat-dot.active { background: var(--dark); width: 24px; }
     .sec-headline {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(40px, 5vw, 60px);
@@ -876,6 +972,16 @@
       .carousel-counter { left: 16px; bottom: 14px; font-size: 10px; }
       .carousel-btn { display: none; }
 
+      /* FEATURE CAROUSEL — mobile */
+      .feat-btn { display: none; }
+      .feat-card {
+        grid-template-columns: 1fr;
+        min-height: unset;
+        width: min(88vw, 480px);
+      }
+      .feat-card-img { min-height: 220px; }
+      .feat-card-copy { border-left: none; border-top: 1px solid rgba(192,181,168,0.3); padding: 28px 24px 32px; }
+
       /* CRED BAR — 2×2 */
       .cred-bar {
         grid-template-columns: 1fr 1fr;
@@ -1224,6 +1330,83 @@
     </div>
   </section>
 
+  <!-- FEATURE CAROUSEL -->
+  <section class="section on-sand feat-section" id="features">
+    <div class="eyebrow dark">Built Different</div>
+    <h2 class="sec-headline dark-text">Everything you need to know<br>about what's inside.</h2>
+    <div class="feat-outer">
+      <div class="feat-track-clip">
+        <div class="feat-track" id="featTrack">
+
+          <div class="feat-card">
+            <div class="feat-card-img">
+              <div class="feat-placeholder-label">[PLACEHOLDER:<br>Blue-lit ignition<br>knobs closeup]</div>
+            </div>
+            <div class="feat-card-copy">
+              <div class="feat-card-label">Smart Ignition</div>
+              <h3 class="feat-card-headline">It knows when<br>it's ready.</h3>
+              <p class="feat-card-body">The igniter knobs glow red the moment you light it. When the grill reaches temperature, they turn blue. No guessing. No wasted time. Just a signal that the best part of the evening is about to start.</p>
+            </div>
+          </div>
+
+          <div class="feat-card">
+            <div class="feat-card-img">
+              <div class="feat-placeholder-label">[PLACEHOLDER:<br>Grill interior or<br>cooking grates closeup]</div>
+            </div>
+            <div class="feat-card-copy">
+              <div class="feat-card-label">304 Stainless Steel</div>
+              <h3 class="feat-card-headline">The same standard as<br>a professional kitchen.</h3>
+              <p class="feat-card-body">304 stainless steel is the material of choice in commercial kitchens worldwide. More corrosion-resistant, more heat-stable, and built to last decades. Every BroilChef built-in and outdoor kitchen is constructed from it throughout. Not just the cooking surface. Throughout.</p>
+            </div>
+          </div>
+
+          <div class="feat-card">
+            <div class="feat-card-img">
+              <div class="feat-placeholder-label">[PLACEHOLDER:<br>Cast stainless<br>burner closeup]</div>
+            </div>
+            <div class="feat-card-copy">
+              <div class="feat-card-label">Cast Stainless Burners</div>
+              <h3 class="feat-card-headline">Most grills have burners.<br><em>Ours have a 25-year warranty.</em></h3>
+              <p class="feat-card-body">Cast stainless steel burners are machined for even heat distribution and built to resist burn-through for a lifetime. BroilChef backs them with a 25-year warranty against burn-through. That's not a spec. That's a commitment.</p>
+            </div>
+          </div>
+
+          <div class="feat-card">
+            <div class="feat-card-img">
+              <div class="feat-placeholder-label">[PLACEHOLDER:<br>Full grill<br>glamour shot]</div>
+            </div>
+            <div class="feat-card-copy">
+              <div class="feat-card-label">Up to 25 Years Warranty</div>
+              <h3 class="feat-card-headline">Built to outlast<br>the deck it sits on.</h3>
+              <p class="feat-card-body">Up to 25 years of warranty coverage on the grill body. Because a grill this well-built shouldn't need replacing — and ours won't.</p>
+            </div>
+          </div>
+
+          <div class="feat-card">
+            <div class="feat-card-img">
+              <div class="feat-placeholder-label">[PLACEHOLDER:<br>Clean<br>product shot]</div>
+            </div>
+            <div class="feat-card-copy">
+              <div class="feat-card-label">Certified</div>
+              <h3 class="feat-card-headline">Built to the standard<br>of two continents.</h3>
+              <p class="feat-card-body">CSA certified for North America. CE certified for Europe. Every BroilChef meets the highest safety and quality standards on both sides of the Atlantic.</p>
+            </div>
+          </div>
+
+        </div><!-- /.feat-track -->
+      </div><!-- /.feat-track-clip -->
+      <button class="feat-btn feat-prev" id="featPrev" aria-label="Previous">&#8249;</button>
+      <button class="feat-btn feat-next" id="featNext" aria-label="Next">&#8250;</button>
+    </div><!-- /.feat-outer -->
+    <div class="feat-dots" id="featDots">
+      <button class="feat-dot active"></button>
+      <button class="feat-dot"></button>
+      <button class="feat-dot"></button>
+      <button class="feat-dot"></button>
+      <button class="feat-dot"></button>
+    </div>
+  </section>
+
   <!-- BRAND STORY -->
   <section class="story-split" id="story">
     <div class="story-img">
@@ -1486,6 +1669,59 @@
       }, { passive: true });
 
       startTimer();
+    })();
+
+    /* ── FEATURE CAROUSEL ── */
+    (function () {
+      var track   = document.getElementById('featTrack');
+      var dots    = document.querySelectorAll('#featDots .feat-dot');
+      var prev    = document.getElementById('featPrev');
+      var next    = document.getElementById('featNext');
+      var cards   = track.querySelectorAll('.feat-card');
+      var total   = cards.length;
+      var current = 0;
+
+      function goTo(idx) {
+        idx = Math.max(0, Math.min(total - 1, idx));
+        current = idx;
+        track.scrollTo({ left: cards[idx].offsetLeft, behavior: 'smooth' });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
+        prev.style.opacity = current === 0 ? '0.35' : '1';
+        next.style.opacity = current === total - 1 ? '0.35' : '1';
+      }
+
+      prev.addEventListener('click', function () { goTo(current - 1); });
+      next.addEventListener('click', function () { goTo(current + 1); });
+      dots.forEach(function (d, i) { d.addEventListener('click', function () { goTo(i); }); });
+
+      /* Sync dots on native scroll */
+      var scrollTimer;
+      track.addEventListener('scroll', function () {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function () {
+          var closest = 0, minDist = Infinity;
+          cards.forEach(function (c, i) {
+            var dist = Math.abs(c.offsetLeft - track.scrollLeft);
+            if (dist < minDist) { minDist = dist; closest = i; }
+          });
+          if (closest !== current) {
+            current = closest;
+            dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
+            prev.style.opacity = current === 0 ? '0.35' : '1';
+            next.style.opacity = current === total - 1 ? '0.35' : '1';
+          }
+        }, 80);
+      }, { passive: true });
+
+      /* Swipe */
+      var startX = 0;
+      track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      goTo(0);
     })();
   </script>
 </body>
