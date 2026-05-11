@@ -1689,6 +1689,7 @@
       var total   = cards.length;
       var current = 0;
       var sectionInView = false;
+      var scrollLocked = false;
 
       /* Show frame 1 once metadata loads */
       videos.forEach(function (v) {
@@ -1723,11 +1724,14 @@
       function goTo(idx) {
         idx = Math.max(0, Math.min(total - 1, idx));
         current = idx;
+        scrollLocked = true;
+        clearTimeout(scrollTimer);
         track.scrollTo({ left: cards[idx].offsetLeft, behavior: 'smooth' });
         dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
         prev.style.opacity = current === 0 ? '0.35' : '1';
         next.style.opacity = current === total - 1 ? '0.35' : '1';
         syncVideos(true);
+        setTimeout(function () { scrollLocked = false; }, 700);
       }
 
       prev.addEventListener('click', function () { goTo(current - 1); });
@@ -1737,8 +1741,10 @@
       /* Sync dots + video on native scroll / swipe */
       var scrollTimer;
       track.addEventListener('scroll', function () {
+        if (scrollLocked) return;
         clearTimeout(scrollTimer);
         scrollTimer = setTimeout(function () {
+          if (scrollLocked) return;
           var closest = 0, minDist = Infinity;
           cards.forEach(function (c, i) {
             var dist = Math.abs(c.offsetLeft - track.scrollLeft);
