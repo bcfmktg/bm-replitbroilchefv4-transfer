@@ -1677,43 +1677,46 @@
       startTimer();
     })();
 
-    /* ── FEATURE VIDEO: scroll-triggered play ── */
+    /* ── FEATURE CAROUSEL + VIDEO ── */
     (function () {
-      var videos = document.querySelectorAll('.feat-card-video video');
+      var section = document.getElementById('features');
+      var track   = document.getElementById('featTrack');
+      var dots    = document.querySelectorAll('#featDots .feat-dot');
+      var prev    = document.getElementById('featPrev');
+      var next    = document.getElementById('featNext');
+      var cards   = track.querySelectorAll('.feat-card');
+      var videos  = track.querySelectorAll('.feat-card-video video');
+      var total   = cards.length;
+      var current = 0;
+      var sectionInView = false;
 
-      /* Show frame 1 as soon as metadata is available */
+      /* Show frame 1 once metadata loads */
       videos.forEach(function (v) {
         v.addEventListener('loadedmetadata', function () {
           v.currentTime = 0.001;
         });
       });
 
-      /* Play when ≥50% visible, pause when not */
-      if ('IntersectionObserver' in window) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.intersectionRatio >= 0.5) {
-              e.target.play();
-            } else {
-              e.target.pause();
-            }
-          });
-        }, { threshold: [0, 0.5] });
-
-        videos.forEach(function (v) { obs.observe(v); });
+      /* Only the active card's video plays; all others pause */
+      function syncVideos() {
+        videos.forEach(function (v, i) {
+          if (i === current && sectionInView) {
+            v.play();
+          } else {
+            v.pause();
+          }
+        });
       }
-    })();
 
-    /* ── FEATURE CAROUSEL ── */
-    (function () {
-      var track   = document.getElementById('featTrack');
-      var dots    = document.querySelectorAll('#featDots .feat-dot');
-      var prev    = document.getElementById('featPrev');
-      var next    = document.getElementById('featNext');
-      var cards   = track.querySelectorAll('.feat-card');
-      var total   = cards.length;
-      var current = 0;
+      /* Section-level observer — kills/resumes playback as carousel scrolls into view */
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          sectionInView = entries[0].isIntersecting;
+          syncVideos();
+        }, { threshold: 0.25 }).observe(section);
+      }
 
+      /* Navigate to a card */
       function goTo(idx) {
         idx = Math.max(0, Math.min(total - 1, idx));
         current = idx;
@@ -1721,13 +1724,14 @@
         dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
         prev.style.opacity = current === 0 ? '0.35' : '1';
         next.style.opacity = current === total - 1 ? '0.35' : '1';
+        syncVideos();
       }
 
       prev.addEventListener('click', function () { goTo(current - 1); });
       next.addEventListener('click', function () { goTo(current + 1); });
       dots.forEach(function (d, i) { d.addEventListener('click', function () { goTo(i); }); });
 
-      /* Sync dots on native scroll */
+      /* Sync dots + video on native scroll / swipe */
       var scrollTimer;
       track.addEventListener('scroll', function () {
         clearTimeout(scrollTimer);
@@ -1742,11 +1746,12 @@
             dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
             prev.style.opacity = current === 0 ? '0.35' : '1';
             next.style.opacity = current === total - 1 ? '0.35' : '1';
+            syncVideos();
           }
         }, 80);
       }, { passive: true });
 
-      /* Swipe */
+      /* Touch swipe */
       var startX = 0;
       track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
       track.addEventListener('touchend', function (e) {
