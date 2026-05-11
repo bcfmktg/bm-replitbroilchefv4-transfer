@@ -455,6 +455,26 @@
       color: var(--teal);
     }
 
+    /* ── CREDENTIAL GRID — sand break ── */
+    .cred-grid {
+      background: var(--sand);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: clamp(64px, 9vw, 108px) var(--pad-x);
+      gap: clamp(32px, 4vw, 60px);
+    }
+    .cred-grid-col {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+    }
+    .cred-grid-copy {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px; font-weight: 400;
+      letter-spacing: 0.11em; text-transform: uppercase;
+      color: rgba(0,43,43,0.48);
+      line-height: 1.75;
+      margin-top: 12px;
+    }
+
     /* ── SECTION BASE ── */
     .section { padding: var(--pad-y) var(--pad-x); }
     .section.on-dark { background: var(--dark); }
@@ -876,6 +896,13 @@
       .carousel-counter { left: 16px; bottom: 14px; font-size: 10px; }
       .carousel-btn { display: none; }
 
+      /* CREDENTIAL GRID — 2×2 on mobile */
+      .cred-grid {
+        grid-template-columns: 1fr 1fr;
+        padding: 48px 24px;
+        gap: 40px 24px;
+      }
+
       /* CRED BAR — 2×2 */
       .cred-bar {
         grid-template-columns: 1fr 1fr;
@@ -1224,6 +1251,25 @@
     </div>
   </section>
 
+  <!-- CREDENTIAL GRID — sand break -->
+  <div class="cred-grid">
+    <div class="cred-grid-col">
+      <span class="cred-val">304 Steel</span>
+      <span class="cred-grid-copy">Every built-in and outdoor kitchen.<br>No exceptions.</span>
+    </div>
+    <div class="cred-grid-col">
+      <span class="cred-val sm">25 Years</span>
+      <span class="cred-grid-copy">Warranty on the grill body. Built to<br>outlast the deck it sits on.</span>
+    </div>
+    <div class="cred-grid-col">
+      <span class="cred-val sm">40+ Years</span>
+      <span class="cred-grid-copy">Factory-direct manufacturing. Built for<br>the world's top brands first.</span>
+    </div>
+    <div class="cred-grid-col">
+      <span class="cred-val serif word">North American</span>
+      <span class="cred-grid-copy">Owned and operated. Designed with<br>European sensibility.</span>
+    </div>
+  </div>
 
   <!-- BRAND STORY -->
   <section class="story-split" id="story">
