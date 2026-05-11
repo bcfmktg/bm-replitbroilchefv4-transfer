@@ -461,6 +461,11 @@
     .section.on-darker { background: var(--dark-3); }
     .section.on-cream { background: var(--cream); }
     .section.on-sand  { background: var(--sand); }
+    /* On sand, teal labels clash — use copper instead */
+    .on-sand .eyebrow { color: var(--copper); }
+    .on-sand .eyebrow::before { background: var(--copper); opacity: 0.5; }
+    .on-sand .feat-card-label { color: var(--copper); }
+    .on-sand .feat-card-label::before { background: var(--copper); }
 
     /* ── FEATURE CAROUSEL ── */
     .feat-outer {
@@ -1698,11 +1703,13 @@
       });
 
       /* Only the active card's video plays; all others pause.
-         forcePlay=true skips the sectionInView gate (user-initiated navigation) */
+         forcePlay=true skips the sectionInView gate (user-initiated navigation).
+         Catches the AbortError thrown when play() is interrupted by pause(). */
       function syncVideos(forcePlay) {
         videos.forEach(function (v, i) {
           if (i === current && (sectionInView || forcePlay)) {
-            v.play();
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
           } else {
             v.pause();
           }
