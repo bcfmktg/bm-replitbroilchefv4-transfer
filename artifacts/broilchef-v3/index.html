@@ -1697,10 +1697,11 @@
         });
       });
 
-      /* Only the active card's video plays; all others pause */
-      function syncVideos() {
+      /* Only the active card's video plays; all others pause.
+         forcePlay=true skips the sectionInView gate (user-initiated navigation) */
+      function syncVideos(forcePlay) {
         videos.forEach(function (v, i) {
-          if (i === current && sectionInView) {
+          if (i === current && (sectionInView || forcePlay)) {
             v.play();
           } else {
             v.pause();
@@ -1708,15 +1709,15 @@
         });
       }
 
-      /* Section-level observer — kills/resumes playback as carousel scrolls into view */
+      /* Section-level observer — pauses all when carousel is fully off screen */
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
           sectionInView = entries[0].isIntersecting;
           syncVideos();
-        }, { threshold: 0.25 }).observe(section);
+        }, { threshold: 0.1 }).observe(section);
       }
 
-      /* Navigate to a card */
+      /* Navigate to a card — always plays the target video */
       function goTo(idx) {
         idx = Math.max(0, Math.min(total - 1, idx));
         current = idx;
@@ -1724,7 +1725,7 @@
         dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
         prev.style.opacity = current === 0 ? '0.35' : '1';
         next.style.opacity = current === total - 1 ? '0.35' : '1';
-        syncVideos();
+        syncVideos(true);
       }
 
       prev.addEventListener('click', function () { goTo(current - 1); });
