@@ -1350,7 +1350,7 @@
 
           <div class="feat-card">
             <div class="feat-card-img feat-card-video">
-              <video autoplay muted loop playsinline>
+              <video muted loop playsinline preload="metadata">
                 <source src="smart-ignition.mp4" type="video/mp4">
               </video>
             </div>
@@ -1363,7 +1363,7 @@
 
           <div class="feat-card">
             <div class="feat-card-img feat-card-video">
-              <video autoplay muted loop playsinline>
+              <video muted loop playsinline preload="metadata">
                 <source src="stainless.mp4" type="video/mp4">
               </video>
             </div>
@@ -1376,7 +1376,7 @@
 
           <div class="feat-card">
             <div class="feat-card-img feat-card-video">
-              <video autoplay muted loop playsinline>
+              <video muted loop playsinline preload="metadata">
                 <source src="burners.mp4" type="video/mp4">
               </video>
             </div>
@@ -1389,7 +1389,7 @@
 
           <div class="feat-card">
             <div class="feat-card-img feat-card-video">
-              <video autoplay muted loop playsinline>
+              <video muted loop playsinline preload="metadata">
                 <source src="warranty.mp4" type="video/mp4">
               </video>
             </div>
@@ -1675,6 +1675,33 @@
       }, { passive: true });
 
       startTimer();
+    })();
+
+    /* ── FEATURE VIDEO: scroll-triggered play ── */
+    (function () {
+      var videos = document.querySelectorAll('.feat-card-video video');
+
+      /* Show frame 1 as soon as metadata is available */
+      videos.forEach(function (v) {
+        v.addEventListener('loadedmetadata', function () {
+          v.currentTime = 0.001;
+        });
+      });
+
+      /* Play when ≥50% visible, pause when not */
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.intersectionRatio >= 0.5) {
+              e.target.play();
+            } else {
+              e.target.pause();
+            }
+          });
+        }, { threshold: [0, 0.5] });
+
+        videos.forEach(function (v) { obs.observe(v); });
+      }
     })();
 
     /* ── FEATURE CAROUSEL ── */
