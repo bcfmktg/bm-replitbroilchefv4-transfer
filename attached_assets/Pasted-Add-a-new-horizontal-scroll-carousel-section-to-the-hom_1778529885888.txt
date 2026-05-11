@@ -1,0 +1,61 @@
+Add a new horizontal scroll carousel section to the homepage, positioned between the product lineup (3 blocks) and the brand story section ("THE BROILCHEF STORY / Some things are worth doing right").
+Section background: sand (#e2dbd3)
+Section padding: generous top and bottom — consistent with other sections on the page.
+Section header (above carousel):
+Label: BUILT DIFFERENT (small caps, tracked, same style as other section labels on the site)
+Headline: Everything you need to know about what's inside. (large serif, same style as other section headings)
+
+Carousel structure:
+
+Horizontal scroll, swipe-enabled on mobile
+Each card is 85vw wide, max 1100px on desktop
+Cards sit in a row with a gap between them — the edge of the next card should peek into view on the right to signal scrollability
+Dot navigation indicators below the carousel
+Prev/next arrow buttons on desktop, hidden on mobile
+No hard borders between cards
+Each card has a subtle drop shadow
+Card background: warm cream (#F4F2EE)
+Card border radius consistent with other cards on the site
+
+Each card is split 50/50:
+
+Left half: image (use a placeholder image for all 5 cards for now — label each placeholder with the slide name so they're easy to swap later)
+Right half: text content
+On mobile: image stacks on top, text below, full width
+
+Text side typography:
+
+Label: small caps, tracked, teal — same style as section labels elsewhere on the site
+Headline: large serif — same style as card/section headings elsewhere on the site
+Body: same weight, size and colour as body copy in the brand story section
+Generous padding inside the text half — don't crowd the copy
+
+
+Card content:
+Card 1:
+Label: SMART IGNITION
+Headline: It knows when it's ready.
+Body: The igniter knobs glow red the moment you light it. When the grill reaches temperature, they turn blue. No guessing. No wasted time. Just a signal that the best part of the evening is about to start.
+Placeholder image label: [PLACEHOLDER: Blue-lit ignition knobs closeup]
+Card 2:
+Label: 304 STAINLESS STEEL
+Headline: The same standard as a professional kitchen.
+Body: 304 stainless steel is the material of choice in commercial kitchens worldwide. More corrosion-resistant, more heat-stable, and built to last decades. Every BroilChef built-in and outdoor kitchen is constructed from it throughout. Not just the cooking surface. Throughout.
+Placeholder image label: [PLACEHOLDER: Grill interior or cooking grates closeup]
+Card 3:
+Label: CAST STAINLESS BURNERS
+Headline: Most grills have burners. Ours have a 25-year warranty.
+Body: Cast stainless steel burners are machined for even heat distribution and built to resist burn-through for a lifetime. BroilChef backs them with a 25-year warranty against burn-through. That's not a spec. That's a commitment.
+Placeholder image label: [PLACEHOLDER: Cast stainless burner closeup]
+Card 4:
+Label: UP TO 25 YEARS WARRANTY
+Headline: Built to outlast the deck it sits on.
+Body: Up to 25 years of warranty coverage on the grill body. Because a grill this well-built shouldn't need replacing — and ours won't.
+Placeholder image label: [PLACEHOLDER: Full grill glamour shot]
+Card 5:
+Label: CERTIFIED
+Headline: Built to the standard of two continents.
+Body: CSA certified for North America. CE certified for Europe. Every BroilChef meets the highest safety and quality standards on both sides of the Atlantic.
+Placeholder image label: [PLACEHOLDER: Clean product shot]
+
+Do not change any existing sections, styling, fonts, or colours outside of this new section. Keep all existing hover states and interactions intact.
