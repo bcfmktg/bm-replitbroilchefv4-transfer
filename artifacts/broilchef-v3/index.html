@@ -118,10 +118,10 @@
     /* ── NAV ── */
     .nav {
       position: sticky; top: 0; z-index: 100;
-      background: var(--dark);
+      background: var(--stone);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 var(--pad-x); height: 88px;
-      border-bottom: 2px solid var(--copper);
+      border-bottom: 2px solid rgba(0,43,43,0.18);
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
                   opacity  0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
@@ -137,6 +137,7 @@
     .nav-logo-img img {
       height: 48px; width: auto;
       display: block; object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(700%) hue-rotate(138deg) brightness(90%);
     }
     .nav-links {
       margin-left: auto;
@@ -147,11 +148,11 @@
     .nav-links a {
       font-size: 13px; font-weight: 400;
       letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--text-mint-dim);
+      color: rgba(0,43,43,0.72);
       transition: color 0.2s;
     }
     .nav-links a:hover,
-    .nav-links a.active { color: var(--text-mint); }
+    .nav-links a.active { color: var(--dark); }
     .btn-mint {
       font-size: 13px !important; font-weight: 500 !important;
       letter-spacing: 0.1em !important; text-transform: uppercase;
@@ -747,7 +748,7 @@
     }
     .nav-burger span {
       display: block; width: 22px; height: 1.5px;
-      background: var(--mint); border-radius: 2px;
+      background: var(--dark); border-radius: 2px;
       transition: transform 0.28s ease, opacity 0.28s ease;
     }
     .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
