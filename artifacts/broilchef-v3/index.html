@@ -118,7 +118,7 @@
     /* ── NAV ── */
     .nav {
       position: sticky; top: 0; z-index: 100;
-      background: var(--dark);
+      background: var(--white);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 var(--pad-x); height: 88px;
       border-bottom: 2px solid var(--copper);
@@ -137,6 +137,7 @@
     .nav-logo-img img {
       height: 48px; width: auto;
       display: block; object-fit: contain;
+      filter: brightness(0);
     }
     .nav-links {
       margin-left: auto;
@@ -147,11 +148,11 @@
     .nav-links a {
       font-size: 13px; font-weight: 400;
       letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--text-mint-dim);
+      color: rgba(0,43,43,0.55);
       transition: color 0.2s;
     }
     .nav-links a:hover,
-    .nav-links a.active { color: var(--text-mint); }
+    .nav-links a.active { color: var(--dark); }
     .btn-mint {
       font-size: 13px !important; font-weight: 500 !important;
       letter-spacing: 0.1em !important; text-transform: uppercase;
@@ -429,14 +430,14 @@
     .dealer-dot-secondary { fill: rgba(158,217,207,0.7); }
 
     .cred-bar {
-      background: var(--dark-3);
+      background: var(--cream);
       display: grid; grid-template-columns: repeat(4, 1fr);
-      border-bottom: 1px solid rgba(158,217,207,0.07);
+      border-bottom: 1px solid rgba(192,181,168,0.3);
       height: 220px;
     }
     .cred-item {
       padding: 28px 20px; text-align: center;
-      border-right: 1px solid rgba(158,217,207,0.06);
+      border-right: 1px solid rgba(192,181,168,0.2);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
     .cred-item:last-child { border-right: none; }
@@ -451,7 +452,7 @@
     .cred-lbl {
       font-size: 13px; font-weight: 400;
       letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--mint);
+      color: var(--teal);
     }
 
     /* ── SECTION BASE ── */
@@ -528,33 +529,33 @@
     .spec-table th {
       font-size: 15px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
       padding: 14px 18px; text-align: left;
-      border-bottom: 1px solid rgba(158,217,207,0.22);
-      color: var(--text-mint-dim);
+      border-bottom: 1px solid rgba(192,181,168,0.35);
+      color: var(--stone);
     }
-    .spec-table th.bc-col { color: var(--text-mint); background: rgba(158,217,207,0.08); }
+    .spec-table th.bc-col { color: var(--teal); background: rgba(158,217,207,0.14); }
     .font-extrabold { font-weight: 800; }
     .spec-table td {
       font-size: 18px; padding: 14px 18px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      color: var(--text-secondary); vertical-align: middle;
+      border-bottom: 1px solid rgba(192,181,168,0.25);
+      color: var(--text-on-light-body); vertical-align: middle;
     }
     .spec-table td.row-lbl {
       font-size: 15px; font-weight: 500; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--text-mint-dim);
+      text-transform: uppercase; color: var(--stone);
     }
-    .spec-table td.bc-col { background: rgba(158,217,207,0.08); color: var(--white); }
-    .win { color: var(--white); display: flex; align-items: center; gap: 8px; }
-    .win-dot { width: auto; height: auto; background: none; border-radius: 0; flex-shrink: 0; color: var(--mint); }
+    .spec-table td.bc-col { background: rgba(158,217,207,0.14); color: var(--dark); }
+    .win { color: var(--dark); display: flex; align-items: center; gap: 8px; }
+    .win-dot { width: auto; height: auto; background: none; border-radius: 0; flex-shrink: 0; color: var(--teal); }
     .win-dot::before { content: '–'; }
 
     /* ── TABLE NOTE ── */
     .table-note {
       font-size: 12px; font-weight: 400;
       letter-spacing: 0.06em; line-height: 1.8;
-      color: rgba(158,217,207,0.5);
+      color: var(--stone);
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid rgba(158,217,207,0.14);
+      border-top: 1px solid rgba(192,181,168,0.3);
     }
 
     /* ── SPEC CALLOUT (for future use) ── */
@@ -562,10 +563,10 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(22px, 2.8vw, 34px);
       font-style: italic; font-weight: 400;
-      color: var(--text-mint-dim);
+      color: var(--teal);
       line-height: 1.2;
       margin-top: 40px;
-      border-left: 2px solid var(--mint);
+      border-left: 2px solid var(--teal);
       padding-left: 24px;
       max-width: 680px;
     }
@@ -576,9 +577,9 @@
       min-height: 460px;
     }
     .story-img {
-      background: var(--dark-3);
+      background: var(--cream);
       display: flex; align-items: center; justify-content: center;
-      border-right: 1px solid rgba(158,217,207,0.06);
+      border-right: 1px solid rgba(192,181,168,0.25);
       overflow: hidden; min-height: 400px;
       position: relative;
     }
@@ -747,7 +748,7 @@
     }
     .nav-burger span {
       display: block; width: 22px; height: 1.5px;
-      background: var(--mint); border-radius: 2px;
+      background: var(--dark); border-radius: 2px;
       transition: transform 0.28s ease, opacity 0.28s ease;
     }
     .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
@@ -881,7 +882,7 @@
       }
       .cred-item {
         padding: 24px 12px;
-        border-bottom: 1px solid rgba(158,217,207,0.06);
+        border-bottom: 1px solid rgba(192,181,168,0.2);
       }
       .cred-item:nth-child(2n) { border-right: none; }
       .cred-item:nth-child(3),
@@ -899,8 +900,8 @@
       .lc-info { padding-bottom: 32px; }
 
       /* SPEC TABLE — card layout, no scroll */
-      /* Compare section: darken background so --dark cards lift off it */
-      #compare { background: var(--dark-3); }
+      /* Compare section: keep cream on mobile */
+      #compare { background: var(--cream); }
       .spec-table-wrap { overflow-x: unset; }
       .spec-table,
       .spec-table thead,
@@ -912,23 +913,23 @@
       .spec-table thead { display: none; }
       .spec-table tbody { display: flex; flex-direction: column; gap: 12px; }
       .spec-table tr {
-        background: var(--dark);
-        border: 1px solid rgba(158,217,207,0.14);
+        background: var(--white);
+        border: 1px solid rgba(192,181,168,0.3);
         padding: 20px 18px;
       }
       .spec-table td { border: none; padding: 0; background: none !important; }
       /* Category label */
       .spec-table td.row-lbl {
         font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
-        text-transform: uppercase; color: var(--text-mint-dim);
+        text-transform: uppercase; color: var(--stone);
         margin-bottom: 10px;
       }
       /* BroilChef hero value */
       .spec-table td.bc-col {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 22px; color: var(--white);
+        font-size: 22px; color: var(--dark);
         padding-bottom: 14px;
-        border-bottom: 1px solid rgba(158,217,207,0.08);
+        border-bottom: 1px solid rgba(192,181,168,0.25);
         margin-bottom: 12px;
       }
       .spec-table td.bc-col .win { gap: 10px; }
@@ -950,12 +951,12 @@
       .spec-table td:nth-child(3)::before {
         content: 'Weber\ASummit FS38'; display: block; white-space: pre;
         font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-        color: var(--text-mint-dim); margin-bottom: 3px;
+        color: var(--stone); margin-bottom: 3px;
       }
       .spec-table td:nth-child(4)::before {
         content: 'Napoleon\APrestige Pro 665'; display: block; white-space: pre;
         font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-        color: var(--text-mint-dim); margin-bottom: 3px;
+        color: var(--stone); margin-bottom: 3px;
       }
 
       /* MATERIAL STRIP — stack on mobile */
@@ -973,7 +974,7 @@
       .story-img {
         height: 280px; min-height: unset;
         border-right: none;
-        border-bottom: 1px solid rgba(158,217,207,0.06);
+        border-bottom: 1px solid rgba(192,181,168,0.25);
       }
       .story-copy { padding: 36px 20px; }
       .story-body { font-size: 17px; }
@@ -1222,9 +1223,9 @@
   </section>
 
   <!-- SPEC COMPARE -->
-  <section class="section on-dark" id="compare">
-    <div class="eyebrow">BroilChef vs Weber vs Napoleon</div>
-    <h2 class="sec-headline" style="margin-bottom:0;">How we compare</h2>
+  <section class="section on-cream" id="compare">
+    <div class="eyebrow dark">BroilChef vs Weber vs Napoleon</div>
+    <h2 class="sec-headline dark-text" style="margin-bottom:0;">How we compare</h2>
     <div class="spec-table-wrap">
     <table class="spec-table">
       <thead>
