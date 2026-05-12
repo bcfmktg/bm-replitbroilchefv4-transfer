@@ -695,18 +695,34 @@
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
       column-gap: 12px; row-gap: 2px;
+      transition: grid-template-columns 0.55s cubic-bezier(0.25, 0.1, 0.25, 1);
     }
+    /* Hover: each card expands to 2fr, others shrink to 1fr */
+    .lineup-grid:has(.lineup-card:nth-child(2):hover) { grid-template-columns: 1fr 2fr 1fr; }
+    .lineup-grid:has(.lineup-card:nth-child(3):hover) { grid-template-columns: 1fr 1fr 2fr; }
+    /* Dim non-hovered cards */
+    .lineup-grid:has(.lineup-card:hover) .lineup-card {
+      opacity: 0.55; transition: opacity 0.35s ease;
+    }
+    .lineup-grid:has(.lineup-card:hover) .lineup-card:hover { opacity: 1; }
     .lineup-card {
       background: var(--white);
       border: 1px solid rgba(192,181,168,0.4);
       border-top: 2px solid var(--copper);
+      transition: opacity 0.35s ease;
     }
     .lc-image {
       background: #f4f2ee;
       height: 380px;
       display: flex; align-items: center; justify-content: center;
       border-bottom: 1px solid rgba(192,181,168,0.3);
+      transition: height 0.55s cubic-bezier(0.25, 0.1, 0.25, 1);
     }
+    /* When card 2 or 3 is hovered: featured image shrinks, hovered image grows */
+    .lineup-grid:has(.lineup-card:nth-child(2):hover) .lineup-card.featured .lc-image,
+    .lineup-grid:has(.lineup-card:nth-child(3):hover) .lineup-card.featured .lc-image { height: 340px; }
+    .lineup-grid:has(.lineup-card:nth-child(2):hover) .lineup-card:nth-child(2) .lc-image,
+    .lineup-grid:has(.lineup-card:nth-child(3):hover) .lineup-card:nth-child(3) .lc-image { height: 420px; }
     .lc-image img {
       object-fit: contain;
       object-position: center center;
