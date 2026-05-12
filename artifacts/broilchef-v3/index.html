@@ -1116,12 +1116,8 @@
         min-height: unset;
         width: 86vw;
       }
-      /* Right-edge fade dims the peeking card to signal scroll */
-      .feat-track-clip::after {
-        display: block;
-        width: 72px;
-        background: linear-gradient(to right, transparent, var(--sand) 80%);
-      }
+      /* No gradient on mobile — card opacity handles the peek cue */
+      .feat-track-clip::after { display: none; }
       /* Taller video — closer to square on mobile */
       .feat-card-img { min-height: 300px; }
       .feat-card-copy { border-left: none; border-top: 1px solid rgba(192,181,168,0.3); padding: 28px 24px 32px; }
@@ -1828,6 +1824,18 @@
       function updateFade() {
         clip.classList.toggle('at-end', current === total - 1);
       }
+
+      var mobileBreak = window.matchMedia('(max-width: 767px)');
+      function updateCardOpacity() {
+        if (!mobileBreak.matches) {
+          cards.forEach(function (c) { c.style.opacity = ''; });
+          return;
+        }
+        cards.forEach(function (c, i) {
+          c.style.opacity = i === current ? '1' : '0.45';
+          c.style.transition = 'opacity 0.3s ease';
+        });
+      }
       var sectionInView = false;
       var scrollLocked = false;
 
@@ -1872,6 +1880,7 @@
         prev.style.opacity = current === 0 ? '0.35' : '1';
         next.style.opacity = current === total - 1 ? '0.35' : '1';
         updateFade();
+        updateCardOpacity();
         syncVideos(true);
         setTimeout(function () { scrollLocked = false; }, 700);
       }
@@ -1898,6 +1907,7 @@
             prev.style.opacity = current === 0 ? '0.35' : '1';
             next.style.opacity = current === total - 1 ? '0.35' : '1';
             updateFade();
+            updateCardOpacity();
             syncVideos();
           }
         }, 80);
