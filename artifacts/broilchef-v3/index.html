@@ -573,6 +573,16 @@
     .feat-track-clip {
       overflow: hidden;
       padding: 6px 0 12px; /* vertical room for card shadows */
+      position: relative;
+    }
+    .feat-track-clip::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 12px;
+      width: 140px;
+      pointer-events: none;
+      background: linear-gradient(to right, transparent, var(--sand) 88%);
+      z-index: 2;
     }
     .feat-track {
       display: flex;
@@ -586,7 +596,7 @@
     .feat-track::-webkit-scrollbar { display: none; }
     .feat-card {
       flex-shrink: 0;
-      width: min(82vw, 960px);
+      width: min(90vw, 1060px);
       scroll-snap-align: start;
       background: var(--cream);
       border-radius: 2px;
