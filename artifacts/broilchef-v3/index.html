@@ -75,15 +75,15 @@
     .proof-card), never as a section background. White creates a crisp
     "pop" against the warm section — it works precisely because it's rare.
 
-    DARK sections (--dark, --dark-3): reserved for three fixed structural
-    anchors only — nav, material-strip, dealer-slim. Do not add new dark
+    DARK sections (--dark only): reserved for three fixed structural
+    anchors — nav, material-strip, dealer-slim. Do not add new dark
     section backgrounds for content sections. If you need visual separation,
     use sand vs cream alternation.
 
     ── TEXT COLOUR — ON LIGHT BACKGROUNDS (cream / sand / white cards) ─────
     Use only the named tokens below. Never invent new rgba() values for text.
 
-      Headings (h1–h4)       → color: var(--dark)              #002b2b
+      Headings (h1–h4)       → color: var(--dark)              #0e2a2b
       Body copy              → color: var(--text-on-light-body) #222222
       Eyebrow labels         → class="eyebrow dark"            colour: var(--teal)
       Series / card labels   → color: var(--teal)              #008080
@@ -94,9 +94,9 @@
       Inline links           → color: var(--teal), hover → var(--copper)
       Footer tagline         → color: var(--teal)  (italic Cormorant Garamond)
       Footer nav titles      → color: var(--dark)
-      Footer nav links       → color: rgba(0,43,43,0.78), hover → var(--copper)
-      Footer fine print      → color: rgba(0,43,43,0.58)
-      Table note / footnote  → color: rgba(0,43,43,0.52)
+      Footer nav links       → color: rgba(14,42,43,0.78), hover → var(--copper)
+      Footer fine print      → color: rgba(14,42,43,0.58)
+      Table note / footnote  → color: rgba(14,42,43,0.52)
 
     ── TEXT COLOUR — ON DARK BACKGROUNDS (nav / material-strip / dealer) ───
       Primary headings       → color: var(--white) / var(--text-primary)
@@ -142,7 +142,7 @@
       Never hard-code pixel padding on a section element.
 
     ── WHAT NOT TO DO ──────────────────────────────────────────────────────
-      ✗ Don't use var(--dark) or var(--dark-3) as a content section background
+      ✗ Don't use var(--dark) as a content section background
       ✗ Don't use var(--mint) for text on light backgrounds — too pale, only works on dark
       ✗ Don't use var(--aqua) for text — borders and dividers only
       ✗ Don't invent new rgba() text colours — use the named tokens above
@@ -178,9 +178,8 @@
     :root {
       --nav-h:    88px;
 
-      /* Dark backgrounds — two stops only */
-      --dark:     #002b2b;   /* Deep Teal    — hero, nav, main panels */
-      --dark-3:   #001e1e;   /* Deepest Teal — DO NOT USE as a block background. Fine detail/shadow use only. */
+      /* Dark background — single dark teal only */
+      --dark:     #0e2a2b;   /* Deep Teal — the one and only dark teal in the system */
 
       /* Brand accents */
       --teal:     #008080;   /* Primary action — buttons, links, hover */
@@ -202,7 +201,7 @@
       --text-mint:           #9ed9cf;
       --text-mint-dim:       rgba(158,217,207,0.65);
       /* light backgrounds */
-      --text-on-light:       #002b2b;    /* headings on light */
+      --text-on-light:       #0e2a2b;    /* headings on light */
       --text-on-light-body:  #222222;    /* body copy on light */
       --text-on-light-label: #c0b5a8;   /* Stone — captions, metadata */
 
@@ -296,7 +295,7 @@
       top: 88px; left: 0; right: 0;
       background: var(--cream);
       border-bottom: 2px solid rgba(192,181,168,0.5);
-      box-shadow: 0 12px 32px rgba(0,43,43,0.08);
+      box-shadow: 0 12px 32px rgba(14,42,43,0.08);
       padding: 28px var(--pad-x) 32px;
       display: flex; flex-direction: column; gap: 0;
       opacity: 0; visibility: hidden; pointer-events: none;
@@ -330,7 +329,7 @@
     }
     .mega-card:hover {
       border-color: rgba(192,181,168,0.5);
-      box-shadow: 0 4px 16px rgba(0,43,43,0.06);
+      box-shadow: 0 4px 16px rgba(14,42,43,0.06);
     }
     .mega-img {
       height: 148px;
@@ -422,7 +421,7 @@
     .hero-content .eyebrow::before {
       content: ''; display: block;
       width: 32px; height: 1px;
-      background: rgba(0,43,43,0.55);
+      background: rgba(14,42,43,0.55);
       flex-shrink: 0;
     }
     .hero-h1 {
@@ -436,7 +435,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(18px, 1.9vw, 28px);
       font-weight: 400;
-      line-height: 1.3; color: rgba(0,43,43,0.82);
+      line-height: 1.3; color: rgba(14,42,43,0.82);
       margin-bottom: 44px;
     }
     .hero-ctas { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
@@ -451,8 +450,8 @@
     .cta-secondary {
       font-size: 13px; font-weight: 400;
       letter-spacing: 0.14em; text-transform: uppercase;
-      color: rgba(0,43,43,0.80);
-      border-bottom: 1px solid rgba(0,43,43,0.40);
+      color: rgba(14,42,43,0.80);
+      border-bottom: 1px solid rgba(14,42,43,0.40);
       padding-bottom: 2px;
       transition: color 0.2s, border-color 0.2s;
     }
@@ -461,7 +460,7 @@
     /* Carousel controls */
     .carousel-btn {
       position: absolute; top: 50%; transform: translateY(-50%);
-      background: rgba(0,43,43,0.45);
+      background: rgba(14,42,43,0.45);
       border: 1px solid rgba(158,217,207,0.2);
       color: var(--mint);
       width: 44px; height: 44px; border-radius: 50%;
@@ -470,7 +469,7 @@
       font-size: 20px; line-height: 1;
       transition: background 0.2s, border-color 0.2s;
     }
-    .carousel-btn:hover { background: rgba(0,43,43,0.85); border-color: rgba(158,217,207,0.5); }
+    .carousel-btn:hover { background: rgba(14,42,43,0.85); border-color: rgba(158,217,207,0.5); }
     .carousel-prev { left: 24px; }
     .carousel-next { right: 24px; }
     .carousel-dots {
@@ -543,7 +542,7 @@
     .cred-bar {
       background: var(--sand);
       display: grid; grid-template-columns: repeat(4, 1fr);
-      border-bottom: 1px solid rgba(0,43,43,0.08);
+      border-bottom: 1px solid rgba(14,42,43,0.08);
       height: 220px;
     }
     .cred-item {
@@ -569,7 +568,7 @@
     /* ── SECTION BASE ── */
     .section { padding: var(--pad-y) var(--pad-x); }
     .section.on-dark { background: var(--dark); }
-    /* .on-darker intentionally removed — --dark-3 is not permitted as a block background */
+    /* .on-darker does not exist — there is only one dark teal: var(--dark) */
     .section.on-cream { background: var(--cream); }
     .section.on-sand  { background: var(--sand); }
 
@@ -598,14 +597,14 @@
       scroll-snap-align: start;
       background: var(--cream);
       border-radius: 2px;
-      box-shadow: 0 2px 12px rgba(0,43,43,0.07), 0 8px 28px rgba(0,43,43,0.05);
+      box-shadow: 0 2px 12px rgba(14,42,43,0.07), 0 8px 28px rgba(14,42,43,0.05);
       display: grid;
       grid-template-columns: 1fr 1fr;
       overflow: hidden;
       min-height: 460px;
     }
     .feat-card-img {
-      background: rgba(0,43,43,0.05);
+      background: rgba(14,42,43,0.05);
       display: flex; align-items: center; justify-content: center;
       padding: 32px;
     }
@@ -623,7 +622,7 @@
       font-family: 'DM Sans', sans-serif;
       font-size: 11px; font-weight: 500;
       letter-spacing: 0.14em; text-transform: uppercase;
-      color: rgba(0,43,43,0.28);
+      color: rgba(14,42,43,0.28);
       text-align: center; line-height: 2;
     }
     .feat-card-copy {
@@ -653,8 +652,8 @@
     /* Arrows — same shape as hero, adapted for sand bg */
     .feat-btn {
       position: absolute; top: 50%; transform: translateY(-50%);
-      background: rgba(0,43,43,0.09);
-      border: 1px solid rgba(0,43,43,0.2);
+      background: rgba(14,42,43,0.09);
+      border: 1px solid rgba(14,42,43,0.2);
       color: var(--dark);
       width: 44px; height: 44px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
@@ -662,7 +661,7 @@
       font-size: 22px; line-height: 1;
       transition: background 0.2s, border-color 0.2s;
     }
-    .feat-btn:hover { background: rgba(0,43,43,0.18); border-color: rgba(0,43,43,0.32); }
+    .feat-btn:hover { background: rgba(14,42,43,0.18); border-color: rgba(14,42,43,0.32); }
     .feat-prev { left: -18px; }
     .feat-next { right: -18px; }
     /* Dots — same pill shape as hero, dark teal on sand */
@@ -672,7 +671,7 @@
     }
     .feat-dot {
       width: 6px; height: 6px; border-radius: 3px;
-      background: rgba(0,43,43,0.18);
+      background: rgba(14,42,43,0.18);
       cursor: pointer; border: none;
       transition: background 0.4s ease, width 0.4s cubic-bezier(0.76,0,0.24,1);
     }
@@ -747,7 +746,7 @@
       font-size: 15px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
       padding: 14px 18px; text-align: left;
       border-bottom: 1px solid rgba(192,181,168,0.35);
-      color: rgba(0,43,43,0.55);
+      color: rgba(14,42,43,0.55);
     }
     .spec-table th.bc-col { color: var(--teal); background: rgba(158,217,207,0.14); }
     .font-extrabold { font-weight: 800; }
@@ -758,7 +757,7 @@
     }
     .spec-table td.row-lbl {
       font-size: 15px; font-weight: 500; letter-spacing: 0.1em;
-      text-transform: uppercase; color: rgba(0,43,43,0.65);
+      text-transform: uppercase; color: rgba(14,42,43,0.65);
     }
     .spec-table td.bc-col { background: rgba(158,217,207,0.14); color: var(--dark); }
     .win { color: var(--dark); display: flex; align-items: center; gap: 8px; }
@@ -769,7 +768,7 @@
     .table-note {
       font-size: 12px; font-weight: 400;
       letter-spacing: 0.06em; line-height: 1.8;
-      color: rgba(0,43,43,0.52);
+      color: rgba(14,42,43,0.52);
       margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid rgba(192,181,168,0.3);
@@ -861,7 +860,7 @@
     }
     .material-strip-fade {
       position: absolute; inset: 0;
-      background: linear-gradient(to right, rgba(0,43,43,0.98) 0%, rgba(0,43,43,0.72) 38%, rgba(0,43,43,0.18) 58%, transparent 68%);
+      background: linear-gradient(to right, rgba(14,42,43,0.98) 0%, rgba(14,42,43,0.72) 38%, rgba(14,42,43,0.18) 58%, transparent 68%);
     }
     .material-strip-content {
       position: relative; z-index: 2;
@@ -916,7 +915,7 @@
     footer {
       background: var(--sand);
       padding: 56px var(--pad-x) 32px;
-      border-top: 1px solid rgba(0,43,43,0.18);
+      border-top: 1px solid rgba(14,42,43,0.18);
     }
     .footer-grid {
       display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
@@ -943,15 +942,15 @@
     .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .footer-links a {
       font-size: 15px; font-weight: 300;
-      color: rgba(0,43,43,0.78);
+      color: rgba(14,42,43,0.78);
       transition: color 0.2s;
     }
     .footer-links a:hover { color: var(--copper); }
     .footer-bottom {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      font-size: 13px; color: rgba(0,43,43,0.58);
+      font-size: 13px; color: rgba(14,42,43,0.58);
     }
-    .footer-bottom a { color: rgba(0,43,43,0.58); transition: color 0.2s; }
+    .footer-bottom a { color: rgba(14,42,43,0.58); transition: color 0.2s; }
     .footer-bottom a:hover { color: var(--copper); }
     .footer-bottom-links { display: flex; gap: 20px; }
 
@@ -1149,7 +1148,7 @@
       /* Category label */
       .spec-table td.row-lbl {
         font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
-        text-transform: uppercase; color: rgba(0,43,43,0.65);
+        text-transform: uppercase; color: rgba(14,42,43,0.65);
         margin-bottom: 10px;
       }
       /* BroilChef hero value */
@@ -1179,12 +1178,12 @@
       .spec-table td:nth-child(3)::before {
         content: 'Weber\ASummit FS38'; display: block; white-space: pre;
         font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-        color: rgba(0,43,43,0.55); margin-bottom: 3px;
+        color: rgba(14,42,43,0.55); margin-bottom: 3px;
       }
       .spec-table td:nth-child(4)::before {
         content: 'Napoleon\APrestige Pro 665'; display: block; white-space: pre;
         font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-        color: rgba(0,43,43,0.55); margin-bottom: 3px;
+        color: rgba(14,42,43,0.55); margin-bottom: 3px;
       }
 
       /* MATERIAL STRIP — stack on mobile */

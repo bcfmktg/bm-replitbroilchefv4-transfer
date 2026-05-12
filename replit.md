@@ -99,8 +99,7 @@ Light, summery, premium feel. Dark teal is used only as ink/type and in fixed st
 
 #### Brand Tokens
 ```
---dark:   #002b2b   Deep Teal — headings on light, structural dark panels only
---dark-3: #001e1e   Deepest Teal — reserved (not in active use on V3)
+--dark:   #0e2a2b   Deep Teal — the only dark teal; headings on light, structural dark panels
 --teal:   #008080   Primary action — eyebrows, labels, links, stars, stat subtitles
 --mint:   #9ed9cf   Hero accent — eyebrows/text on dark backgrounds only
 --aqua:   #bae5e6   Structural only — borders, dividers (never for text)
@@ -121,12 +120,12 @@ Light sections alternate **cream → sand → cream → sand**. Never two of the
 
 **White** (`--white`): card interiors only (`.lineup-card`, `.proof-card`). Never a section background.
 
-**Dark** (`--dark`): three fixed structural anchors only — nav, material-strip, dealer-slim. Do not add new dark section backgrounds for content. Use cream/sand alternation instead.
+**Dark** (`--dark` = `#0e2a2b`, the only dark teal): three fixed structural anchors only — nav, material-strip, dealer-slim. Do not add new dark section backgrounds for content. Use cream/sand alternation instead.
 
 #### Text Colour System — Light Backgrounds
 | Role | Token / Value |
 |---|---|
-| Headings | `var(--dark)` |
+| Headings | `var(--dark)` = `#0e2a2b` |
 | Body copy | `var(--text-on-light-body)` = `#222222` |
 | Eyebrow labels | `class="eyebrow dark"` → `var(--teal)` |
 | Series/card labels | `var(--teal)` |
@@ -137,9 +136,9 @@ Light sections alternate **cream → sand → cream → sand**. Never two of the
 | Inline links | `var(--teal)`, hover `var(--copper)` |
 | Footer tagline | `var(--teal)` |
 | Footer nav titles | `var(--dark)` |
-| Footer nav links | `rgba(0,43,43,0.78)`, hover `var(--copper)` |
-| Footer fine print | `rgba(0,43,43,0.58)` |
-| Table footnotes | `rgba(0,43,43,0.52)` |
+| Footer nav links | `rgba(14,42,43,0.78)`, hover `var(--copper)` |
+| Footer fine print | `rgba(14,42,43,0.58)` |
+| Table footnotes | `rgba(14,42,43,0.52)` |
 
 #### Text Colour System — Dark Backgrounds
 | Role | Token / Value |
@@ -190,7 +189,7 @@ Use an en-dash (`–`) in teal, never filled circles. Pattern: `class="win-dot"`
 6. Cards inside get `background: var(--white)` + `border-top: 2px solid var(--copper)`
 
 #### Hard Stops — Things That Break the System
-- `var(--dark)` or `var(--dark-3)` as a new content section background — no
+- `var(--dark)` as a new content section background — no
 - `var(--mint)` for text on light backgrounds — too pale, dark-only
 - `var(--aqua)` for text — borders/dividers only
 - New `rgba()` text colours invented outside the table above — no
