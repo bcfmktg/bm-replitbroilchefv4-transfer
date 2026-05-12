@@ -1314,19 +1314,28 @@
       .footer-bottom { flex-direction: column; align-items: center; gap: 10px; text-align: center; }
       .footer-bottom-links { justify-content: center; }
 
-      /* FLAGSHIP — match video carousel: 86vw cards, 20px gap */
-      .flagship-strip { gap: 20px; }
+      /* FLAGSHIP — break out of section padding, re-add internally */
+      .flagship-strip-outer {
+        margin-left: calc(-1 * var(--pad-x));
+        margin-right: calc(-1 * var(--pad-x));
+      }
+      .flagship-strip {
+        gap: 20px;
+        padding-left: var(--pad-x);
+        padding-right: var(--pad-x);
+        scroll-padding-left: var(--pad-x);
+      }
       .flagship-item { width: 86vw; }
       .flagship-img { width: 100%; height: 86vw; }
       .flagship-btn {
         display: flex;
-        top: 50%; transform: translateY(-50%);
+        top: calc(43vw); transform: translateY(-50%);
         width: 36px; height: 36px;
         background: rgba(255,255,255,0.72);
         border-color: rgba(186,229,230,0.6);
         font-size: 18px;
       }
-      .flagship-prev { left: 8px; }
+      .flagship-prev { left: calc(var(--pad-x) + 8px); }
       .flagship-next { right: 8px; }
       .flagship-header { flex-direction: column; align-items: flex-start; }
     }
