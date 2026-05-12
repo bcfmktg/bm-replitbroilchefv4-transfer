@@ -180,7 +180,7 @@
 
       /* Dark backgrounds — two stops only */
       --dark:     #002b2b;   /* Deep Teal    — hero, nav, main panels */
-      --dark-3:   #001e1e;   /* Deepest Teal — footer, stat bar, depth panels */
+      --dark-3:   #001e1e;   /* Deepest Teal — DO NOT USE as a block background. Fine detail/shadow use only. */
 
       /* Brand accents */
       --teal:     #008080;   /* Primary action — buttons, links, hover */
@@ -569,7 +569,7 @@
     /* ── SECTION BASE ── */
     .section { padding: var(--pad-y) var(--pad-x); }
     .section.on-dark { background: var(--dark); }
-    .section.on-darker { background: var(--dark-3); }
+    /* .on-darker intentionally removed — --dark-3 is not permitted as a block background */
     .section.on-cream { background: var(--cream); }
     .section.on-sand  { background: var(--sand); }
 
