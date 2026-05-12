@@ -2117,11 +2117,11 @@
         var startLeft = strip.scrollLeft;
         var delta = targetLeft - startLeft;
         var startTime = null;
-        function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+        function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
         function step(now) {
           if (!startTime) startTime = now;
           var t = Math.min((now - startTime) / duration, 1);
-          strip.scrollLeft = startLeft + delta * easeOutCubic(t);
+          strip.scrollLeft = startLeft + delta * easeOutQuart(t);
           if (!mobileBreak.matches) updateCardOpacity(); /* desktop: live fade per frame */
           if (t < 1) { requestAnimationFrame(step); }
           else { scrollLocked = false; }
@@ -2133,7 +2133,7 @@
         idx = Math.max(0, Math.min(total - 1, idx));
         current = idx;
         scrollLocked = true;
-        smoothScrollTo(items[idx].offsetLeft, 700);
+        smoothScrollTo(items[idx].offsetLeft, 900);
         prev.style.opacity = current === 0 ? '0.35' : '1';
         next.style.opacity = current === total - 1 ? '0.35' : '1';
         updateCardOpacity();
