@@ -2013,13 +2013,14 @@
         var startLeft = track.scrollLeft;
         var delta = targetLeft - startLeft;
         var startTime = null;
+        track.style.scrollSnapType = 'none'; /* disable snap during animation */
         function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
         function step(now) {
           if (!startTime) startTime = now;
           var t = Math.min((now - startTime) / duration, 1);
           track.scrollLeft = startLeft + delta * easeOutCubic(t);
           if (t < 1) { requestAnimationFrame(step); }
-          else { scrollLocked = false; }
+          else { track.style.scrollSnapType = ''; scrollLocked = false; }
         }
         requestAnimationFrame(step);
       }
@@ -2117,6 +2118,7 @@
         var startLeft = strip.scrollLeft;
         var delta = targetLeft - startLeft;
         var startTime = null;
+        strip.style.scrollSnapType = 'none'; /* disable snap during animation */
         function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
         function step(now) {
           if (!startTime) startTime = now;
@@ -2124,7 +2126,7 @@
           strip.scrollLeft = startLeft + delta * easeOutQuart(t);
           if (!mobileBreak.matches) updateCardOpacity(); /* desktop: live fade per frame */
           if (t < 1) { requestAnimationFrame(step); }
-          else { scrollLocked = false; }
+          else { strip.style.scrollSnapType = ''; scrollLocked = false; }
         }
         requestAnimationFrame(step);
       }
