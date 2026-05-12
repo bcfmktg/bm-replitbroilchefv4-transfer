@@ -1098,7 +1098,13 @@
       .carousel-btn { display: none; }
 
       /* FEATURE CAROUSEL — mobile */
-      .feat-btn { display: none; }
+      /* Show arrows on mobile, centred on the video portion (300px tall) */
+      .feat-btn {
+        display: flex;
+        top: 150px; /* half of video min-height */
+      }
+      .feat-prev { left: 10px; }
+      .feat-next { right: 10px; }
       /* Bleed track to full viewport width so next card can peek in */
       .feat-outer {
         margin-left: calc(-1 * var(--pad-x));
