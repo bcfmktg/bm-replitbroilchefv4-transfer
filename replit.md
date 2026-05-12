@@ -120,7 +120,7 @@ Light sections alternate **cream → sand → cream → sand**. Never two of the
 
 **White** (`--white`): card interiors only (`.lineup-card`, `.proof-card`). Never a section background.
 
-**Dark** (`--dark` = `#0e2a2b`, the only dark teal): three fixed structural anchors only — nav, material-strip, dealer-slim. Do not add new dark section backgrounds for content. Use cream/sand alternation instead.
+**Dark** (`--dark` = `#0e2a2b`, the only dark teal): two fixed structural anchors — material-strip, dealer-slim. The nav uses `var(--aqua)` with dark ink. Do not add new dark section backgrounds for content. Use cream/sand alternation instead.
 
 #### Text Colour System — Light Backgrounds
 | Role | Token / Value |

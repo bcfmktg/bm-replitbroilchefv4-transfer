@@ -75,10 +75,10 @@
     .proof-card), never as a section background. White creates a crisp
     "pop" against the warm section — it works precisely because it's rare.
 
-    DARK sections (--dark only): reserved for three fixed structural
-    anchors — nav, material-strip, dealer-slim. Do not add new dark
-    section backgrounds for content sections. If you need visual separation,
-    use sand vs cream alternation.
+    DARK sections (--dark only): reserved for two fixed structural
+    anchors — material-strip, dealer-slim. The nav uses --aqua with dark
+    ink (not dark). Do not add new dark section backgrounds for content
+    sections. If you need visual separation, use sand vs cream alternation.
 
     ── TEXT COLOUR — ON LIGHT BACKGROUNDS (cream / sand / white cards) ─────
     Use only the named tokens below. Never invent new rgba() values for text.
@@ -229,7 +229,7 @@
     /* ── NAV ── */
     .nav {
       position: sticky; top: 0; z-index: 100;
-      background: var(--dark);
+      background: var(--aqua);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 var(--pad-x); height: 88px;
       border-bottom: 2px solid var(--copper);
@@ -258,15 +258,15 @@
     .nav-links a {
       font-size: 13px; font-weight: 400;
       letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--text-mint-dim);
+      color: rgba(14,42,43,0.70);
       transition: color 0.2s;
     }
     .nav-links a:hover,
-    .nav-links a.active { color: var(--text-mint); }
+    .nav-links a.active { color: var(--dark); }
     .btn-mint {
       font-size: 13px !important; font-weight: 500 !important;
       letter-spacing: 0.1em !important; text-transform: uppercase;
-      background: var(--mint); color: var(--dark) !important;
+      background: var(--dark); color: var(--white) !important;
       padding: 7px 16px; border-radius: 2px;
       transition: background 0.2s, color 0.2s;
     }
@@ -965,7 +965,7 @@
     }
     .nav-burger span {
       display: block; width: 22px; height: 1.5px;
-      background: var(--mint); border-radius: 2px;
+      background: var(--dark); border-radius: 2px;
       transition: transform 0.28s ease, opacity 0.28s ease;
     }
     .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
