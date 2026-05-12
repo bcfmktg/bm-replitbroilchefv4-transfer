@@ -2092,14 +2092,25 @@
       var mobileBreak = window.matchMedia('(max-width: 768px)');
 
       function updateCardOpacity() {
-        if (!mobileBreak.matches) {
-          items.forEach(function (c) { c.style.opacity = ''; c.style.transition = ''; });
-          return;
+        if (mobileBreak.matches) {
+          /* Mobile: active card full, all others dimmed */
+          items.forEach(function (c, i) {
+            c.style.opacity = i === current ? '1' : '0.45';
+            c.style.transition = 'opacity 0.3s ease';
+          });
+        } else {
+          /* Desktop: fully-visible cards full opacity, partially-clipped ones dimmed */
+          var stripLeft  = strip.scrollLeft;
+          var stripRight = stripLeft + strip.clientWidth;
+          items.forEach(function (c) {
+            var cardLeft  = c.offsetLeft;
+            var cardRight = cardLeft + c.offsetWidth;
+            var partial   = cardLeft < stripRight && cardRight > stripLeft &&
+                            (cardLeft < stripLeft || cardRight > stripRight);
+            c.style.opacity    = partial ? '0.45' : '';
+            c.style.transition = 'opacity 0.3s ease';
+          });
         }
-        items.forEach(function (c, i) {
-          c.style.opacity = i === current ? '1' : '0.45';
-          c.style.transition = 'opacity 0.3s ease';
-        });
       }
 
       function smoothScrollTo(targetLeft, duration) {
@@ -2142,6 +2153,7 @@
       var scrollTimer;
       strip.addEventListener('scroll', function () {
         if (scrollLocked) return;
+        if (!mobileBreak.matches) updateCardOpacity(); /* desktop: live fade */
         clearTimeout(scrollTimer);
         scrollTimer = setTimeout(function () {
           if (scrollLocked) return;
