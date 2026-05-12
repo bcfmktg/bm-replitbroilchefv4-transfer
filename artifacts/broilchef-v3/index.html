@@ -2054,17 +2054,6 @@
         if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
       }, { passive: true });
 
-      /* Mouse wheel — one gesture = one card, both directions equally responsive */
-      var wheelLocked = false;
-      track.addEventListener('wheel', function (e) {
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; /* horizontal trackpad — let CSS handle */
-        e.preventDefault();
-        if (wheelLocked) return;
-        wheelLocked = true;
-        goTo(current + (e.deltaY > 0 ? 1 : -1));
-        setTimeout(function () { wheelLocked = false; }, 750);
-      }, { passive: false });
-
       goTo(0);
     })();
 
