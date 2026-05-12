@@ -99,28 +99,42 @@ Light, summery, premium feel. Dark teal is used only as ink/type and in fixed st
 
 #### Brand Tokens
 ```
---dark:   #0e2a2b   Deep Teal — the only dark teal; headings on light, structural dark panels
---teal:   #008080   Primary action — eyebrows, labels, links, stars, stat subtitles
---mint:   #9ed9cf   Hero accent — eyebrows/text on dark backgrounds only
---aqua:   #bae5e6   Structural only — borders, dividers (never for text)
---copper: #a0674a   Patina — stat figures, card accent borders, hover state
---white:  #ffffff   Cards only (sparingly)
---cream:  #f4f2ee   Primary section background
---sand:   #e2dbd3   Alternating section background / footer
+--dark:   #0e2a2b   Deep Teal — headings on light backgrounds; never a section background
+--teal:   #008080   Primary pop colour — eyebrows, labels, links, stars, stat subtitles; text that must stand out
+--mint:   #9ed9cf   Secondary accent — hero eyebrows/text on dark; not for use on light backgrounds
+--aqua:   #bae5e6   Nav + CTA bar backgrounds; borders and dividers. Never for body text.
+--copper: #a0674a   Secondary pop colour — stat figures, card top borders, hover state
+--white:  #ffffff   Card interiors; occasional section pop (sparingly)
+--cream:  #f4f2ee   Primary section background (warm)
+--sand:   #e2dbd3   Alternating section background; footer; preferred gradient base
 --stone:  #c0b5a8   Captions, metadata, placeholder text
 ```
 
+#### Colour Roles — Summary
+| Purpose | Token |
+|---|---|
+| Section backgrounds | cream → sand → cream (alternating); white sparingly as "pop" |
+| Nav bar background | `--aqua` |
+| CTA / callout bars (e.g. dealer-slim, material-strip) | `--aqua` |
+| Gradients / overlays | sand (`--sand`) preferred; aqua occasionally |
+| Text pop (primary) | `--teal` |
+| Text pop (secondary / hover) | `--copper` |
+| Headings on light | `--dark` |
+| Body copy | `--text-on-light-body` = `#222222` |
+
 #### Section Background Rules (strict)
-Light sections alternate **cream → sand → cream → sand**. Never two of the same colour in a row. Current page order:
+Content sections alternate **cream → sand → cream → sand**. Never two of the same colour in a row. Current page order:
 - Lineup → `on-cream`
 - Features carousel → `on-sand`
 - Brand Story → `on-cream` (story-split layout)
 - Testimonials → `on-cream`
 - Footer → sand
 
-**White** (`--white`): card interiors only (`.lineup-card`, `.proof-card`). Never a section background.
+**White** (`--white`): card interiors, plus occasional section "pop." Rare — works precisely because it's rare.
 
-**Dark** (`--dark` = `#0e2a2b`, the only dark teal): two fixed structural anchors — material-strip, dealer-slim. The nav uses `var(--aqua)` with dark ink. Do not add new dark section backgrounds for content. Use cream/sand alternation instead.
+**Aqua** (`--aqua`): nav bar + CTA/callout bars (material-strip, dealer-slim). Not for content section backgrounds.
+
+**Dark** (`--dark` = `#0e2a2b`): headings and ink on light backgrounds only. No dark section backgrounds.
 
 #### Text Colour System — Light Backgrounds
 | Role | Token / Value |

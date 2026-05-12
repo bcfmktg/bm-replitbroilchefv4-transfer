@@ -58,29 +58,29 @@
     ║   keep the site premium as content grows. Don't improvise colour.    ║
     ╚══════════════════════════════════════════════════════════════════════╝
 
-    ── SECTION BACKGROUNDS ─────────────────────────────────────────────────
-    Light sections alternate between two warm neutrals only:
+    ── COLOUR ROLES ─────────────────────────────────────────────────────────
+    Section backgrounds (content):  cream → sand → cream (alternating)
+    Nav bar + CTA bars:             --aqua (#bae5e6)
+    Occasional section "pop":       white (card interiors + rare section use)
+    Gradients / overlays:           sand preferred; aqua occasionally
+    Primary text pop:               --teal (#008080)  — eyebrows, labels, links
+    Secondary text pop / hover:     --copper (#a0674a)
+    Headings:                       --dark (#0e2a2b)
+    Never a section background:     --dark
 
-      on-cream  →  class="section on-cream"   background: #f4f2ee
-      on-sand   →  class="section on-sand"    background: #e2dbd3
+    on-cream  →  class="section on-cream"   background: #f4f2ee
+    on-sand   →  class="section on-sand"    background: #e2dbd3
 
     Current page order (do not skip the alternation):
       Lineup        → on-cream
       Features      → on-sand
       Brand Story   → on-cream (story-split layout, no section class)
       Testimonials  → on-cream
-      Footer        → sand (no section class, footer { background: var(--sand) })
+      material-strip → aqua (CTA/accent bar)
+      dealer-slim   → aqua (CTA bar)
+      Footer        → sand
 
-    WHITE backgrounds: use only inside card containers (.lineup-card,
-    .proof-card), never as a section background. White creates a crisp
-    "pop" against the warm section — it works precisely because it's rare.
-
-    DARK sections (--dark only): reserved for two fixed structural
-    anchors — material-strip, dealer-slim. The nav uses --aqua with dark
-    ink (not dark). Do not add new dark section backgrounds for content
-    sections. If you need visual separation, use sand vs cream alternation.
-
-    ── TEXT COLOUR — ON LIGHT BACKGROUNDS (cream / sand / white cards) ─────
+    ── TEXT COLOUR — ON LIGHT BACKGROUNDS (cream / sand / aqua / white cards) ─
     Use only the named tokens below. Never invent new rgba() values for text.
 
       Headings (h1–h4)       → color: var(--dark)              #0e2a2b
@@ -97,14 +97,6 @@
       Footer nav links       → color: rgba(14,42,43,0.78), hover → var(--copper)
       Footer fine print      → color: rgba(14,42,43,0.58)
       Table note / footnote  → color: rgba(14,42,43,0.52)
-
-    ── TEXT COLOUR — ON DARK BACKGROUNDS (nav / material-strip / dealer) ───
-      Primary headings       → color: var(--white) / var(--text-primary)
-      Body / secondary       → color: var(--text-secondary)  rgba(255,255,255,0.75)
-      Tertiary / dim         → color: var(--text-tertiary)   rgba(255,255,255,0.45)
-      Eyebrow on dark        → class="eyebrow"  (no modifier) colour: var(--mint)
-      Accent text            → color: var(--mint)             #9ed9cf
-      Dimmed mint body       → color: var(--text-mint-dim)    rgba(158,217,207,0.65)
 
     ── TYPOGRAPHY ───────────────────────────────────────────────────────────
       Headlines              → font-family: 'Cormorant Garamond', serif
@@ -861,7 +853,7 @@
     }
     .material-strip-fade {
       position: absolute; inset: 0;
-      background: linear-gradient(to right, rgba(186,229,230,0.98) 0%, rgba(186,229,230,0.82) 38%, rgba(186,229,230,0.22) 58%, transparent 68%);
+      background: linear-gradient(to right, rgba(226,219,211,0.97) 0%, rgba(226,219,211,0.80) 38%, rgba(226,219,211,0.22) 58%, transparent 68%);
     }
     .material-strip-content {
       position: relative; z-index: 2;
