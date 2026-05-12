@@ -51,6 +51,117 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
+    /*
+    ╔══════════════════════════════════════════════════════════════════════╗
+    ║          BROILCHEF V3 — DESIGN SYSTEM & EDITING GUARDRAILS          ║
+    ║   Read this section before editing anything. These rules exist to    ║
+    ║   keep the site premium as content grows. Don't improvise colour.    ║
+    ╚══════════════════════════════════════════════════════════════════════╝
+
+    ── SECTION BACKGROUNDS ─────────────────────────────────────────────────
+    Light sections alternate between two warm neutrals only:
+
+      on-cream  →  class="section on-cream"   background: #f4f2ee
+      on-sand   →  class="section on-sand"    background: #e2dbd3
+
+    Current page order (do not skip the alternation):
+      Lineup        → on-cream
+      Features      → on-sand
+      Brand Story   → on-cream (story-split layout, no section class)
+      Testimonials  → on-cream
+      Footer        → sand (no section class, footer { background: var(--sand) })
+
+    WHITE backgrounds: use only inside card containers (.lineup-card,
+    .proof-card), never as a section background. White creates a crisp
+    "pop" against the warm section — it works precisely because it's rare.
+
+    DARK sections (--dark, --dark-3): reserved for three fixed structural
+    anchors only — nav, material-strip, dealer-slim. Do not add new dark
+    section backgrounds for content sections. If you need visual separation,
+    use sand vs cream alternation.
+
+    ── TEXT COLOUR — ON LIGHT BACKGROUNDS (cream / sand / white cards) ─────
+    Use only the named tokens below. Never invent new rgba() values for text.
+
+      Headings (h1–h4)       → color: var(--dark)              #002b2b
+      Body copy              → color: var(--text-on-light-body) #222222
+      Eyebrow labels         → class="eyebrow dark"            colour: var(--teal)
+      Series / card labels   → color: var(--teal)              #008080
+      Stat figures (cred bar)→ color: var(--copper)            #a0674a
+      Stat subtitles         → color: var(--teal)
+      Captions / metadata    → color: var(--text-on-light-label) / var(--stone) #c0b5a8
+      Star ratings           → color: var(--teal)
+      Inline links           → color: var(--teal), hover → var(--copper)
+      Footer tagline         → color: var(--teal)  (italic Cormorant Garamond)
+      Footer nav titles      → color: var(--dark)
+      Footer nav links       → color: rgba(0,43,43,0.78), hover → var(--copper)
+      Footer fine print      → color: rgba(0,43,43,0.58)
+      Table note / footnote  → color: rgba(0,43,43,0.52)
+
+    ── TEXT COLOUR — ON DARK BACKGROUNDS (nav / material-strip / dealer) ───
+      Primary headings       → color: var(--white) / var(--text-primary)
+      Body / secondary       → color: var(--text-secondary)  rgba(255,255,255,0.75)
+      Tertiary / dim         → color: var(--text-tertiary)   rgba(255,255,255,0.45)
+      Eyebrow on dark        → class="eyebrow"  (no modifier) colour: var(--mint)
+      Accent text            → color: var(--mint)             #9ed9cf
+      Dimmed mint body       → color: var(--text-mint-dim)    rgba(158,217,207,0.65)
+
+    ── TYPOGRAPHY ───────────────────────────────────────────────────────────
+      Headlines              → font-family: 'Cormorant Garamond', serif
+                               font-weight: 400 or 500
+                               Italic used for poetic sub-lines only (<em>)
+      All other text         → font-family: 'DM Sans', sans-serif
+      Body copy weight       → font-weight: 300
+      Label / eyebrow weight → font-weight: 500
+      Eyebrow size           → 11–13px, letter-spacing: 0.18–0.22em, uppercase
+      Section headline size  → clamp(40px, 5vw, 60px) — use .sec-headline
+      Body copy size         → 17–20px, line-height: 1.8–1.85
+
+    ── EYEBROW PATTERN ─────────────────────────────────────────────────────
+      On dark bg:   <div class="eyebrow">Label</div>
+                    → mint colour + mint leading dash
+      On light bg:  <div class="eyebrow dark">Label</div>
+                    → teal colour + teal leading dash
+      Never add colour manually — the class handles it.
+
+    ── CARD ACCENT BORDER ──────────────────────────────────────────────────
+      All cards (.lineup-card, .proof-card) have:
+        border-top: 2px solid var(--copper)
+      This is the only use of copper as a structural element. Keep it.
+
+    ── LIST MARKERS ────────────────────────────────────────────────────────
+      Use en-dash (–) in teal, not filled dots.
+      Pattern: class="win-dot" on the marker element.
+      CSS: .win-dot::before { content: '–'; color: var(--teal); }
+
+    ── SPACING — ALWAYS USE CSS VARIABLES ──────────────────────────────────
+      Horizontal padding:  var(--pad-x)  = clamp(24px, 5vw, 72px)
+      Vertical padding:    var(--pad-y)  = clamp(48px, 8vw, 96px)
+      Full section:        class="section on-cream" (or on-sand)
+                           adds padding: var(--pad-y) var(--pad-x) automatically.
+      Never hard-code pixel padding on a section element.
+
+    ── WHAT NOT TO DO ──────────────────────────────────────────────────────
+      ✗ Don't use var(--dark) or var(--dark-3) as a content section background
+      ✗ Don't use var(--mint) for text on light backgrounds — too pale, only works on dark
+      ✗ Don't use var(--aqua) for text — borders and dividers only
+      ✗ Don't invent new rgba() text colours — use the named tokens above
+      ✗ Don't add inline style="color:..." overrides — add a class instead
+      ✗ Don't use white as a section background — cards only
+      ✗ Don't break the cream / sand alternation with two same-colour sections in a row
+      ✗ Don't add a new dark section except as a full-bleed structural separator
+
+    ── ADDING A NEW SECTION ─────────────────────────────────────────────────
+    1. Decide which warm neutral continues the alternation (cream or sand).
+    2. Use: <section class="section on-cream" id="your-id">
+    3. Start with: <div class="eyebrow dark">Short Label</div>
+    4. Follow with: <h2 class="sec-headline dark-text">Headline text</h2>
+    5. Body copy: <p style inside a div, using var(--text-on-light-body))>
+       or reuse .story-body / .feat-card-body class patterns.
+    6. If the section has cards, give them white backgrounds and
+       border-top: 2px solid var(--copper).
+    ══════════════════════════════════════════════════════════════════════ */
+
     /* ── RESET & BASE ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { font-size: 16px; scroll-behavior: smooth; }

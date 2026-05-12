@@ -93,4 +93,111 @@ Four marble files live at `artifacts/broilchef-v2/public/`. Each has a named CSS
 
 ---
 
+### BroilChef V3 (`artifacts/broilchef-v3`)
+Primary deliverable — pure HTML/CSS single-file site (`index.html`). No framework.
+Light, summery, premium feel. Dark teal is used only as ink/type and in fixed structural anchors — not as a dominant background.
+
+#### Brand Tokens
+```
+--dark:   #002b2b   Deep Teal — headings on light, structural dark panels only
+--dark-3: #001e1e   Deepest Teal — reserved (not in active use on V3)
+--teal:   #008080   Primary action — eyebrows, labels, links, stars, stat subtitles
+--mint:   #9ed9cf   Hero accent — eyebrows/text on dark backgrounds only
+--aqua:   #bae5e6   Structural only — borders, dividers (never for text)
+--copper: #a0674a   Patina — stat figures, card accent borders, hover state
+--white:  #ffffff   Cards only (sparingly)
+--cream:  #f4f2ee   Primary section background
+--sand:   #e2dbd3   Alternating section background / footer
+--stone:  #c0b5a8   Captions, metadata, placeholder text
+```
+
+#### Section Background Rules (strict)
+Light sections alternate **cream → sand → cream → sand**. Never two of the same colour in a row. Current page order:
+- Lineup → `on-cream`
+- Features carousel → `on-sand`
+- Brand Story → `on-cream` (story-split layout)
+- Testimonials → `on-cream`
+- Footer → sand
+
+**White** (`--white`): card interiors only (`.lineup-card`, `.proof-card`). Never a section background.
+
+**Dark** (`--dark`): three fixed structural anchors only — nav, material-strip, dealer-slim. Do not add new dark section backgrounds for content. Use cream/sand alternation instead.
+
+#### Text Colour System — Light Backgrounds
+| Role | Token / Value |
+|---|---|
+| Headings | `var(--dark)` |
+| Body copy | `var(--text-on-light-body)` = `#222222` |
+| Eyebrow labels | `class="eyebrow dark"` → `var(--teal)` |
+| Series/card labels | `var(--teal)` |
+| Stat figures | `var(--copper)` |
+| Stat subtitles | `var(--teal)` |
+| Captions / metadata | `var(--stone)` = `#c0b5a8` |
+| Star ratings | `var(--teal)` |
+| Inline links | `var(--teal)`, hover `var(--copper)` |
+| Footer tagline | `var(--teal)` |
+| Footer nav titles | `var(--dark)` |
+| Footer nav links | `rgba(0,43,43,0.78)`, hover `var(--copper)` |
+| Footer fine print | `rgba(0,43,43,0.58)` |
+| Table footnotes | `rgba(0,43,43,0.52)` |
+
+#### Text Colour System — Dark Backgrounds
+| Role | Token / Value |
+|---|---|
+| Primary headings | `var(--white)` |
+| Body / secondary | `var(--text-secondary)` = `rgba(255,255,255,0.75)` |
+| Tertiary / dim | `var(--text-tertiary)` = `rgba(255,255,255,0.45)` |
+| Eyebrow on dark | `class="eyebrow"` (no modifier) → `var(--mint)` |
+| Accent text | `var(--mint)` |
+| Dimmed mint body | `var(--text-mint-dim)` = `rgba(158,217,207,0.65)` |
+
+#### Typography
+- **Headlines**: Cormorant Garamond, serif — weight 400–500, italic for poetic sub-lines only (`<em>`)
+- **All other text**: DM Sans, sans-serif — weight 300 (body), 400 (base), 500 (labels)
+- **Eyebrow**: 11–13px, weight 500, letter-spacing 0.18–0.22em, uppercase, with leading dash via `::before`
+- **Section headline** (`.sec-headline`): `clamp(40px, 5vw, 60px)`, weight 400
+- **Body copy**: 17–20px, weight 300, line-height 1.8–1.85
+
+#### Eyebrow Pattern
+```html
+<!-- On light backgrounds -->
+<div class="eyebrow dark">Short Label</div>
+
+<!-- On dark backgrounds -->
+<div class="eyebrow">Short Label</div>
+```
+The `.eyebrow` class handles colour and the leading dash automatically. Never add `color:` inline.
+
+#### Card Accent Border
+All cards (`.lineup-card`, `.proof-card`) have `border-top: 2px solid var(--copper)`. Do not remove or change this — it is the only structural use of copper.
+
+#### List Markers
+Use an en-dash (`–`) in teal, never filled circles. Pattern: `class="win-dot"` on the marker element. CSS: `.win-dot::before { content: '–'; color: var(--teal); }`.
+
+#### Spacing — Always Use CSS Variables
+```
+--pad-x: clamp(24px, 5vw, 72px)   ← horizontal page padding
+--pad-y: clamp(48px, 8vw, 96px)   ← vertical section padding
+```
+`class="section on-cream"` applies both automatically. Never hard-code pixel padding on a section element.
+
+#### Adding a New Section
+1. Decide which warm neutral continues the alternation (cream or sand after the previous)
+2. `<section class="section on-cream" id="your-id">` (or `on-sand`)
+3. Open with `<div class="eyebrow dark">Short Label</div>`
+4. Follow with `<h2 class="sec-headline dark-text">Headline</h2>`
+5. Body: use `.story-body` or `.feat-card-body` class patterns for copy
+6. Cards inside get `background: var(--white)` + `border-top: 2px solid var(--copper)`
+
+#### Hard Stops — Things That Break the System
+- `var(--dark)` or `var(--dark-3)` as a new content section background — no
+- `var(--mint)` for text on light backgrounds — too pale, dark-only
+- `var(--aqua)` for text — borders/dividers only
+- New `rgba()` text colours invented outside the table above — no
+- `style="color:..."` inline overrides — add a class instead
+- Two consecutive same-colour sections — breaks the alternation rhythm
+- White as a section background — cards only
+
+---
+
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
