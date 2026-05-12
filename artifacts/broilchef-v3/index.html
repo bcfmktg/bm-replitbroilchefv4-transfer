@@ -1317,10 +1317,6 @@
       /* FLAGSHIP — deliberate peek of next card, fade right edge */
       .flagship-item { width: 76vw; }
       .flagship-img { width: 100%; height: 76vw; }
-      .flagship-strip-outer {
-        -webkit-mask-image: linear-gradient(to right, black 82%, transparent 100%);
-        mask-image: linear-gradient(to right, black 82%, transparent 100%);
-      }
       .flagship-btn {
         display: flex;
         top: 50%; transform: translateY(-50%);
@@ -2083,6 +2079,18 @@
       var total = items.length;
       var current = 0;
       var scrollLocked = false;
+      var mobileBreak = window.matchMedia('(max-width: 768px)');
+
+      function updateCardOpacity() {
+        if (!mobileBreak.matches) {
+          items.forEach(function (c) { c.style.opacity = ''; c.style.transition = ''; });
+          return;
+        }
+        items.forEach(function (c, i) {
+          c.style.opacity = i === current ? '1' : '0.45';
+          c.style.transition = 'opacity 0.3s ease';
+        });
+      }
 
       function smoothScrollTo(targetLeft, duration) {
         var startLeft = strip.scrollLeft;
@@ -2106,6 +2114,7 @@
         smoothScrollTo(items[idx].offsetLeft, 700);
         prev.style.opacity = current === 0 ? '0.35' : '1';
         next.style.opacity = current === total - 1 ? '0.35' : '1';
+        updateCardOpacity();
       }
 
       prev.addEventListener('click', function () { goToSlide(current - 1); });
@@ -2134,6 +2143,7 @@
           current = closest;
           prev.style.opacity = current === 0 ? '0.35' : '1';
           next.style.opacity = current === total - 1 ? '0.35' : '1';
+          updateCardOpacity();
         }, 80);
       }, { passive: true });
 
