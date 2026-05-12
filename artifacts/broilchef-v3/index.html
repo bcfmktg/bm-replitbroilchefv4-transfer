@@ -1053,6 +1053,64 @@
 
     .spec-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
+    /* ── FLAGSHIP STRIP ── */
+    .flagship-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; gap: 24px;
+      margin-bottom: 36px; flex-wrap: wrap;
+    }
+    .flagship-header-left { flex: 1 1 auto; }
+    .flagship-subhead {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px; font-weight: 300;
+      color: var(--stone); margin-top: 14px; line-height: 1.55;
+    }
+    .flagship-strip-outer { position: relative; }
+    .flagship-strip {
+      display: flex; gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .flagship-strip::-webkit-scrollbar { display: none; }
+    .flagship-item {
+      flex-shrink: 0; width: 420px;
+      scroll-snap-align: start;
+    }
+    .flagship-img {
+      width: 420px; height: 520px;
+      background: var(--sand);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .flagship-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .flagship-placeholder {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px; font-weight: 400; font-style: italic;
+      color: var(--stone); text-align: center;
+      padding: 32px; line-height: 1.6;
+    }
+    .flagship-caption {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; font-weight: 300;
+      color: var(--stone); line-height: 1.55; margin-top: 12px;
+    }
+    .flagship-btn {
+      position: absolute; top: calc(520px / 2); transform: translateY(-50%);
+      background: rgba(186,229,230,0.55);
+      border: 1px solid rgba(186,229,230,0.7);
+      color: var(--dark);
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 10;
+      font-size: 22px; line-height: 1;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .flagship-btn:hover { background: rgba(186,229,230,0.9); border-color: var(--aqua); }
+    .flagship-prev { left: -22px; }
+    .flagship-next { right: -22px; }
+
     /* ── NAV: collapse to burger above tablet ── */
     @media (max-width: 1024px) {
       :root { --nav-h: 64px; }
@@ -1253,6 +1311,12 @@
       .footer-links { align-items: center; }
       .footer-bottom { flex-direction: column; align-items: center; gap: 10px; text-align: center; }
       .footer-bottom-links { justify-content: center; }
+
+      /* FLAGSHIP — narrow cards, hide arrows */
+      .flagship-item { width: min(86vw, 340px); }
+      .flagship-img { width: 100%; height: min(86vw, 340px); }
+      .flagship-btn { display: none; }
+      .flagship-header { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-width: 480px) {
@@ -1548,6 +1612,55 @@
       <button class="feat-dot"></button>
       <button class="feat-dot"></button>
     </div>
+  </section>
+
+  <!-- FLAGSHIP STRIP -->
+  <section class="section on-cream" id="flagship">
+    <div class="flagship-header">
+      <div class="flagship-header-left">
+        <div class="eyebrow dark">The Flagship</div>
+        <h2 class="sec-headline dark-text" style="margin-bottom:0;">BroilChef® BCP-600S</h2>
+        <p class="flagship-subhead">40" Premium Built-In Gas Grill. 5 cast stainless burners. 87,000 BTU total output.</p>
+      </div>
+      <a href="#" class="link-arrow" style="margin-bottom:6px; flex-shrink:0;">View full specs →</a>
+    </div>
+    <div class="flagship-strip-outer">
+      <div class="flagship-strip" id="flagshipStrip">
+
+        <div class="flagship-item">
+          <div class="flagship-img"><div class="flagship-placeholder">[PLACEHOLDER: BCP-600S front facing, lid closed]</div></div>
+          <p class="flagship-caption">BCP-600S. 40" Premium Built-In. 5 cast stainless burners. 87,000 BTU total output.</p>
+        </div>
+
+        <div class="flagship-item">
+          <div class="flagship-img"><div class="flagship-placeholder">[PLACEHOLDER: BCP-600S front facing, lid open]</div></div>
+          <p class="flagship-caption">Double-lined hood retains heat and prevents discoloration. Triangle searing rods for bold grill marks every time.</p>
+        </div>
+
+        <div class="flagship-item">
+          <div class="flagship-img"><div class="flagship-placeholder">[PLACEHOLDER: BCP-600S three-quarter angle]</div></div>
+          <p class="flagship-caption">304 stainless steel throughout. Precision-assembled with no weak weld points. Built to resist the harshest outdoor elements.</p>
+        </div>
+
+        <div class="flagship-item">
+          <div class="flagship-img"><div class="flagship-placeholder">[PLACEHOLDER: BCP-600S knob closeup]</div></div>
+          <p class="flagship-caption">Push-and-turn flame-thrower ignition. Blue LED backlit knobs. Halogen grill lights for night cooking.</p>
+        </div>
+
+        <div class="flagship-item">
+          <div class="flagship-img"><div class="flagship-placeholder">[PLACEHOLDER: BCP-600S top-down cooking surface]</div></div>
+          <p class="flagship-caption">Five 15,000 BTU cast stainless burners. Heat zone separators for chef-level multi-zone cooking.</p>
+        </div>
+
+        <div class="flagship-item">
+          <div class="flagship-img"><div class="flagship-placeholder">[PLACEHOLDER: BCP-600S infrared searing burner closeup]</div></div>
+          <p class="flagship-caption">15,000 BTU ceramic infrared searing burner. 1,800°F searing capability. Restaurant-quality results at home.</p>
+        </div>
+
+      </div><!-- /.flagship-strip -->
+      <button class="flagship-btn flagship-prev" id="flagshipPrev" aria-label="Previous">&#8249;</button>
+      <button class="flagship-btn flagship-next" id="flagshipNext" aria-label="Next">&#8250;</button>
+    </div><!-- /.flagship-strip-outer -->
   </section>
 
   <!-- BRAND STORY -->
@@ -1954,6 +2067,85 @@
       }, { passive: false });
 
       goTo(0);
+    })();
+
+    /* ── FLAGSHIP STRIP ── */
+    (function () {
+      var strip = document.getElementById('flagshipStrip');
+      var prev  = document.getElementById('flagshipPrev');
+      var next  = document.getElementById('flagshipNext');
+      if (!strip || !prev || !next) return;
+
+      var items = strip.querySelectorAll('.flagship-item');
+      var total = items.length;
+      var current = 0;
+      var scrollLocked = false;
+
+      function smoothScrollTo(targetLeft, duration) {
+        var startLeft = strip.scrollLeft;
+        var delta = targetLeft - startLeft;
+        var startTime = null;
+        function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+        function step(now) {
+          if (!startTime) startTime = now;
+          var t = Math.min((now - startTime) / duration, 1);
+          strip.scrollLeft = startLeft + delta * easeOutCubic(t);
+          if (t < 1) { requestAnimationFrame(step); }
+          else { scrollLocked = false; }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function goToSlide(idx) {
+        idx = Math.max(0, Math.min(total - 1, idx));
+        current = idx;
+        scrollLocked = true;
+        smoothScrollTo(items[idx].offsetLeft, 700);
+        prev.style.opacity = current === 0 ? '0.35' : '1';
+        next.style.opacity = current === total - 1 ? '0.35' : '1';
+      }
+
+      prev.addEventListener('click', function () { goToSlide(current - 1); });
+      next.addEventListener('click', function () { goToSlide(current + 1); });
+
+      /* Touch swipe */
+      var startX = 0;
+      strip.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+      strip.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) goToSlide(current + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      /* Mouse wheel */
+      var wheelLocked = false;
+      strip.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        if (wheelLocked) return;
+        wheelLocked = true;
+        goToSlide(current + (e.deltaY > 0 ? 1 : -1));
+        setTimeout(function () { wheelLocked = false; }, 750);
+      }, { passive: false });
+
+      /* Sync on native scroll / swipe */
+      var scrollTimer;
+      strip.addEventListener('scroll', function () {
+        if (scrollLocked) return;
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function () {
+          if (scrollLocked) return;
+          var closest = 0, minDist = Infinity;
+          items.forEach(function (item, i) {
+            var dist = Math.abs(item.offsetLeft - strip.scrollLeft);
+            if (dist < minDist) { minDist = dist; closest = i; }
+          });
+          current = closest;
+          prev.style.opacity = current === 0 ? '0.35' : '1';
+          next.style.opacity = current === total - 1 ? '0.35' : '1';
+        }, 80);
+      }, { passive: true });
+
+      goToSlide(0);
     })();
   </script>
 </body>

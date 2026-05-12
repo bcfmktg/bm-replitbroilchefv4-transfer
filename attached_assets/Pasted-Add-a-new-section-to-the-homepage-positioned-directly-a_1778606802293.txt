@@ -1,0 +1,36 @@
+Add a new section to the homepage positioned directly after the "Built Different" feature carousel and before the brand story section ("THE BROILCHEF STORY / Some things are worth doing right").
+Section background: warm cream (#F4F2EE)
+Section padding: generous top and bottom, consistent with other sections on the page.
+Section header:
+Label: THE FLAGSHIP (small caps, tracked, teal — same style as other section labels)
+Headline: BroilChef® BCP-600S (large serif, same style as other section headings)
+Subhead: 40" Premium Built-In Gas Grill. 5 cast stainless burners. 87,000 BTU total output. (same muted body style as other descriptors on the page)
+
+Layout:
+A horizontal scrolling image strip. Images are tall and square cropped — consistent proportions across all six. Below each image is a short caption in small body text, left-aligned under each image. The strip scrolls horizontally on both desktop and mobile. No cards, no borders, no shadows — clean and editorial. Images sit flush next to each other with a small consistent gap between them. Each image is approximately 420px wide and 520px tall.
+Navigation:
+Prev/next arrows on desktop. Swipe-native on mobile. No dot indicators needed — the strip format makes scrollability obvious.
+
+Images and captions — use placeholder images for all six, labelled as follows:
+Image 1:
+Placeholder label: [PLACEHOLDER: BCP-600S front facing, lid closed]
+Caption: BCP-600S. 40" Premium Built-In. 5 cast stainless burners. 87,000 BTU total output.
+Image 2:
+Placeholder label: [PLACEHOLDER: BCP-600S front facing, lid open]
+Caption: Double-lined hood retains heat and prevents discoloration. Triangle searing rods for bold grill marks every time.
+Image 3:
+Placeholder label: [PLACEHOLDER: BCP-600S three-quarter angle]
+Caption: 304 stainless steel throughout. Precision-assembled with no weak weld points. Built to resist the harshest outdoor elements.
+Image 4:
+Placeholder label: [PLACEHOLDER: BCP-600S knob closeup]
+Caption: Push-and-turn flame-thrower ignition. Blue LED backlit knobs. Halogen grill lights for night cooking.
+Image 5:
+Placeholder label: [PLACEHOLDER: BCP-600S top-down cooking surface]
+Caption: Five 15,000 BTU cast stainless burners. Heat zone separators for chef-level multi-zone cooking.
+Image 6:
+Placeholder label: [PLACEHOLDER: BCP-600S infrared searing burner closeup]
+Caption: 15,000 BTU ceramic infrared searing burner. 1,800°F searing capability. Restaurant-quality results at home.
+
+Above the image strip, right-aligned on desktop, include a small text CTA:
+View full specs → (teal, same link style as other CTAs on the site)
+Do not change any existing sections, styling, fonts, or colours outside of this new section. Keep all existing hover states and interactions intact.
