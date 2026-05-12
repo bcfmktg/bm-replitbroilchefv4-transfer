@@ -8,7 +8,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ### BroilChef (`artifacts/broilchef`)
 Premium outdoor grill brand website. Single-page luxury landing page with:
-- Deep teal near-black (#002b2b) dominant color scheme with mint (#9ed9cf) accents
+- Deep teal near-black (#0e2a2b) dominant color scheme with mint (#9ed9cf) accents
 - Typography: Cormorant Garamond (serif headlines) + DM Sans (body/UI)
 - Sections: Hero, credential bar, product collection, spec comparison table, heritage story, testimonials, dealer enquiry form, footer
 - No backend — purely frontend presentation site
@@ -39,7 +39,7 @@ Premium outdoor grill brand website. Single-page luxury landing page with:
 
 ### BroilChef V2 (`artifacts/broilchef-v2`)
 Primary deliverable — pure HTML/CSS single-file site (`index.html`). No framework.
-- Same brand tokens as V1 (teal `#002b2b`, mint `#9ed9cf`, Cormorant Garamond + DM Sans)
+- Same brand tokens as V1 (teal `#0e2a2b`, mint `#9ed9cf`, Cormorant Garamond + DM Sans)
 - Hero carousel (vanilla JS, touch swipe, dot nav, slide counter)
 - Full semantic text color token system (8 CSS vars, hard rule: nothing below 0.4 opacity)
 - Viewport fit: nav (76px) + hero + cred-bar = exactly 100vh via CSS calc + JS measurement
