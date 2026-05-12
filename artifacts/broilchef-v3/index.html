@@ -1102,16 +1102,26 @@
         margin-left: calc(-1 * var(--pad-x));
         margin-right: calc(-1 * var(--pad-x));
       }
-      .feat-track { padding-left: var(--pad-x); padding-right: var(--pad-x); }
-      /* Cards sit at ~84vw — leaves ~10vw of next card visible on the right */
+      /* Left padding retained — card starts indented; scroll-padding keeps snap in sync */
+      .feat-track {
+        padding-left: var(--pad-x);
+        padding-right: var(--pad-x);
+        scroll-padding-left: var(--pad-x);
+      }
+      /* Cards at 86vw — ~8vw of next card peeks in on the right */
       .feat-card {
         grid-template-columns: 1fr;
         min-height: unset;
-        width: 84vw;
+        width: 86vw;
       }
-      /* Hide the right-edge fade — the peek does the job on mobile */
-      .feat-track-clip::after { display: none; }
-      .feat-card-img { min-height: 220px; }
+      /* Right-edge fade dims the peeking card to signal scroll */
+      .feat-track-clip::after {
+        display: block;
+        width: 72px;
+        background: linear-gradient(to right, transparent, var(--sand) 80%);
+      }
+      /* Taller video — closer to square on mobile */
+      .feat-card-img { min-height: 300px; }
       .feat-card-copy { border-left: none; border-top: 1px solid rgba(192,181,168,0.3); padding: 28px 24px 32px; }
 
       /* CRED BAR — 2×2 */
