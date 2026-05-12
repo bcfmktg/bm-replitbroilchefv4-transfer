@@ -1097,11 +1097,20 @@
 
       /* FEATURE CAROUSEL — mobile */
       .feat-btn { display: none; }
+      /* Bleed track to full viewport width so next card can peek in */
+      .feat-outer {
+        margin-left: calc(-1 * var(--pad-x));
+        margin-right: calc(-1 * var(--pad-x));
+      }
+      .feat-track { padding-left: var(--pad-x); padding-right: var(--pad-x); }
+      /* Cards sit at ~84vw — leaves ~10vw of next card visible on the right */
       .feat-card {
         grid-template-columns: 1fr;
         min-height: unset;
-        width: min(88vw, 480px);
+        width: 84vw;
       }
+      /* Hide the right-edge fade — the peek does the job on mobile */
+      .feat-track-clip::after { display: none; }
       .feat-card-img { min-height: 220px; }
       .feat-card-copy { border-left: none; border-top: 1px solid rgba(192,181,168,0.3); padding: 28px 24px 32px; }
 
