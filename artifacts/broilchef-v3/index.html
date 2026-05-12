@@ -583,7 +583,9 @@
       pointer-events: none;
       background: linear-gradient(to right, transparent, var(--sand) 88%);
       z-index: 2;
+      transition: opacity 0.3s ease;
     }
+    .feat-track-clip.at-end::after { opacity: 0; pointer-events: none; }
     .feat-track {
       display: flex;
       gap: 20px;
@@ -1814,6 +1816,7 @@
     (function () {
       var section = document.getElementById('features');
       var track   = document.getElementById('featTrack');
+      var clip    = track.parentElement;
       var dots    = document.querySelectorAll('#featDots .feat-dot');
       var prev    = document.getElementById('featPrev');
       var next    = document.getElementById('featNext');
@@ -1821,6 +1824,10 @@
       var videos  = track.querySelectorAll('.feat-card-video video');
       var total   = cards.length;
       var current = 0;
+
+      function updateFade() {
+        clip.classList.toggle('at-end', current === total - 1);
+      }
       var sectionInView = false;
       var scrollLocked = false;
 
@@ -1864,6 +1871,7 @@
         dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
         prev.style.opacity = current === 0 ? '0.35' : '1';
         next.style.opacity = current === total - 1 ? '0.35' : '1';
+        updateFade();
         syncVideos(true);
         setTimeout(function () { scrollLocked = false; }, 700);
       }
@@ -1889,6 +1897,7 @@
             dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
             prev.style.opacity = current === 0 ? '0.35' : '1';
             next.style.opacity = current === total - 1 ? '0.35' : '1';
+            updateFade();
             syncVideos();
           }
         }, 80);
