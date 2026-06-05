@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/broilchef-v4/"
+title = "BroilChef V4"
+version = "1.0.0"
+id = "artifacts/broilchef-v4"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/broilchef-v4/" ]
+localPort = 23813
+
+[services.development]
+run = "pnpm --filter @workspace/broilchef-v4 run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/broilchef-v4", "run", "build" ]
+publicDir = "artifacts/broilchef-v4/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23813"
+BASE_PATH = "/broilchef-v4/"
