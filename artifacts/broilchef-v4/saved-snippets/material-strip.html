@@ -1,0 +1,74 @@
+<!--
+  SAVED SNIPPET: Material Strip — "Built to stand beside"
+  Removed from homepage. Drop back in before <!-- DEALER CALLOUT --> when needed.
+  Requires: marble-02.jpg in public/
+-->
+
+<!-- CSS — paste inside <style> -->
+<style>
+    .material-strip {
+      position: relative; overflow: hidden;
+      min-height: 340px; background: var(--aqua);
+      display: flex; align-items: center;
+    }
+    .material-strip-marble {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; opacity: 0.82;
+    }
+    .material-strip-fade {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(186,229,230,0.98) 0%, rgba(186,229,230,0.82) 38%, rgba(186,229,230,0.22) 58%, transparent 68%);
+    }
+    .material-strip-content {
+      position: relative; z-index: 2;
+      width: 38vw; padding: 64px 0;
+      margin-left: var(--pad-x);
+    }
+    .material-strip-rule { width: 36px; height: 2px; background: var(--teal); margin-bottom: 24px; }
+    .material-strip-eyebrow {
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--teal); margin: 0 0 18px;
+    }
+    .material-strip-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 3.4vw, 44px); font-weight: 400; font-style: italic;
+      color: var(--dark); line-height: 1.1; margin: 0 0 20px;
+    }
+    .material-strip-body {
+      font-size: 15px; color: rgba(14,42,43,0.70); line-height: 1.6;
+      margin: 0 0 32px;
+    }
+    .material-strip-link {
+      font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--teal); border-bottom: 1px solid rgba(0,128,128,0.4); padding-bottom: 3px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .material-strip-link:hover { color: var(--copper); border-color: var(--copper); }
+    .material-strip-credit {
+      position: absolute; right: var(--pad-x); bottom: 28px; z-index: 2;
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    /* Mobile overrides */
+    @media (max-width: 768px) {
+      .material-strip { min-height: 280px; }
+      .material-strip-content { padding: 48px 20px; width: 65vw; max-width: 65vw; }
+      .material-strip-fade { background: linear-gradient(to right, rgba(186,229,230,0.98) 0%, rgba(186,229,230,0.85) 45%, rgba(186,229,230,0.22) 62%, transparent 72%); }
+      .material-strip-headline { font-size: 28px; }
+      .material-strip-credit { display: none; }
+    }
+</style>
+
+<!-- HTML — paste between lineup/features and the dealer strip -->
+<div class="material-strip">
+    <img class="material-strip-marble" src="marble-02.jpg" alt="" />
+    <div class="material-strip-fade"></div>
+    <div class="material-strip-content">
+      <div class="material-strip-rule"></div>
+      <p class="material-strip-eyebrow">Designed for the spaces you love</p>
+      <h2 class="material-strip-headline">Built to stand beside<br><em>the best surfaces in your home.</em></h2>
+      <p class="material-strip-body">BroilChef grills are designed with your outdoor kitchen in mind — the proportions, finishes, and materials that complement marble, granite, and premium stone.</p>
+      <a href="#lineup" class="material-strip-link">Explore outdoor kitchen configurations →</a>
+    </div>
+</div>
