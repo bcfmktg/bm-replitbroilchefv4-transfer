@@ -871,6 +871,46 @@
     }
     .btn-outline:hover { border-color: var(--copper); color: var(--copper); }
 
+    /* ── TOP SELLERS ── */
+    .ts-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+      margin-top: 48px;
+      border-top: 1px solid rgba(192,181,168,0.5);
+    }
+    .ts-card {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 32px 16px 28px;
+      border-right: 1px solid rgba(192,181,168,0.5);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .ts-card:last-child { border-right: none; }
+    .ts-card:hover { background: rgba(192,181,168,0.12); }
+    .ts-img-wrap {
+      width: 100%; aspect-ratio: 1 / 1;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .ts-img-wrap img {
+      max-width: 90%; max-height: 90%;
+      width: auto; height: auto;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .ts-card:hover .ts-img-wrap img { transform: scale(1.04); }
+    .ts-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(15px, 1.3vw, 18px); font-weight: 500;
+      color: var(--dark); text-align: center; line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .ts-type {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--teal); text-align: center;
+    }
+
     /* ── DEALER SLIM CALLOUT ── */
     .dealer-slim {
       background: var(--aqua);
@@ -1179,6 +1219,12 @@
 
       /* SECTION HEADLINES */
       .sec-headline { font-size: clamp(30px, 8vw, 44px); margin-bottom: 28px; }
+
+      /* TOP SELLERS — 2 columns on mobile */
+      .ts-grid { grid-template-columns: repeat(2, 1fr); margin-top: 32px; }
+      .ts-card { padding: 24px 12px 20px; }
+      .ts-card:nth-child(2n) { border-right: none; }
+      .ts-card:nth-child(n+3) { border-top: 1px solid rgba(192,181,168,0.5); }
 
       /* LINEUP — single column */
       .lineup-grid { grid-template-columns: 1fr; gap: 20px; }
@@ -1529,8 +1575,58 @@
     </div>
   </section>
 
+  <!-- TOP SELLERS -->
+  <section class="section on-sand" id="top-sellers">
+    <div class="eyebrow dark">Top Sellers</div>
+    <h2 class="sec-headline dark-text">The models people choose most.</h2>
+    <div class="ts-grid">
+      <a href="#" class="ts-card">
+        <div class="ts-img-wrap">
+          <img src="prod-bcp600s.jpg" alt="BCP-600S Built-In" />
+        </div>
+        <div class="ts-name">BCP-600S</div>
+        <div class="ts-type">Built-In Grills</div>
+      </a>
+      <a href="#" class="ts-card">
+        <div class="ts-img-wrap">
+          <img src="prod-paramount-540.jpg" alt="Paramount 540" />
+        </div>
+        <div class="ts-name">Paramount 540</div>
+        <div class="ts-type">Gas Grills</div>
+      </a>
+      <a href="#" class="ts-card">
+        <div class="ts-img-wrap">
+          <img src="bcp-600s-front.jpg" alt="BCP-600S Front" />
+        </div>
+        <div class="ts-name">BCP-600S Pro</div>
+        <div class="ts-type">Built-In Grills</div>
+      </a>
+      <a href="#" class="ts-card">
+        <div class="ts-img-wrap">
+          <img src="bcp-600s-front-open.jpg" alt="BCP-600S Open" />
+        </div>
+        <div class="ts-name">BCP-600S Open</div>
+        <div class="ts-type">Built-In Grills</div>
+      </a>
+      <a href="#" class="ts-card">
+        <div class="ts-img-wrap">
+          <img src="prod-yosemite-black.jpg" alt="Yosemite Series" />
+        </div>
+        <div class="ts-name">Yosemite Series</div>
+        <div class="ts-type">Outdoor Kitchen</div>
+      </a>
+      <a href="#" class="ts-card">
+        <div class="ts-img-wrap">
+          <img src="bcp-600s-angle.jpg" alt="BCP-600S Angle" />
+        </div>
+        <div class="ts-name">BCP-600S Slim</div>
+        <div class="ts-type">Built-In Grills</div>
+      </a>
+    </div>
+  </section>
+
   <!-- FEATURE CAROUSEL -->
-  <section class="section on-sand feat-section" id="features">
+  <section class="section on-cream feat-section" id="features">
     <div class="eyebrow dark">Built Different</div>
     <h2 class="sec-headline dark-text">Everything you need to know about what's inside.</h2>
     <div class="feat-outer">
