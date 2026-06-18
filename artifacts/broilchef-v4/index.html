@@ -381,13 +381,38 @@
       will-change: transform;
     }
     .carousel-slide {
-      flex-shrink: 0; height: 100%; position: relative;
+      flex-shrink: 0; height: 100%; position: relative; overflow: hidden;
     }
     .carousel-slide img {
       width: 100%; height: 100%;
       object-fit: cover; object-position: center center;
       display: block;
+      transform-origin: center center;
+      will-change: transform;
     }
+
+    /* Ken Burns keyframes — four directions for variety */
+    @keyframes kb-0 {
+      from { transform: scale(1.00) translate(0%, 0%); }
+      to   { transform: scale(1.10) translate(-1.5%, -1%); }
+    }
+    @keyframes kb-1 {
+      from { transform: scale(1.10) translate(-1.5%, -1%); }
+      to   { transform: scale(1.00) translate(1%, 0.5%); }
+    }
+    @keyframes kb-2 {
+      from { transform: scale(1.00) translate(1%, 0.5%); }
+      to   { transform: scale(1.10) translate(-0.5%, 1%); }
+    }
+    @keyframes kb-3 {
+      from { transform: scale(1.08) translate(0.5%, 1%); }
+      to   { transform: scale(1.00) translate(-1%, -0.5%); }
+    }
+
+    .carousel-slide img.kb-active-0 { animation: kb-0 6s ease-in-out forwards; }
+    .carousel-slide img.kb-active-1 { animation: kb-1 6s ease-in-out forwards; }
+    .carousel-slide img.kb-active-2 { animation: kb-2 6s ease-in-out forwards; }
+    .carousel-slide img.kb-active-3 { animation: kb-3 6s ease-in-out forwards; }
 
     /* Gradient overlay — minimal vignette only, not for legibility */
     .hero-overlay {
@@ -403,7 +428,7 @@
       bottom: clamp(52px, 8vh, 100px);
       left: clamp(40px, 8vw, 120px);
       max-width: clamp(300px, 30vw, 420px);
-      background: rgba(244,242,238,0.52);
+      background: rgba(244,242,238,0.30);
       backdrop-filter: blur(12px) saturate(1.1);
       -webkit-backdrop-filter: blur(12px) saturate(1.1);
       border-radius: 4px;
@@ -425,10 +450,10 @@
       margin-bottom: 18px;
     }
     .hero-h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(16px, 1.6vw, 24px);
-      font-weight: 400;
-      line-height: 1.3; color: rgba(14,42,43,0.82);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(14px, 1.3vw, 18px);
+      font-weight: 300;
+      line-height: 1.6; color: rgba(14,42,43,0.82);
       margin-bottom: 36px;
     }
     .hero-ctas { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -1965,6 +1990,16 @@
         }
         dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
         counter.textContent = (current + 1) + ' / ' + total;
+        /* Ken Burns — reset then re-apply animation on the active slide's image */
+        slides.forEach(function (s, i) {
+          var img = s.querySelector('img');
+          img.classList.remove('kb-active-0','kb-active-1','kb-active-2','kb-active-3');
+        });
+        requestAnimationFrame(function () {
+          var activeImg = slides[current].querySelector('img');
+          void activeImg.offsetWidth; /* force reflow to restart animation */
+          activeImg.classList.add('kb-active-' + (current % 4));
+        });
       }
 
       function startTimer() {
