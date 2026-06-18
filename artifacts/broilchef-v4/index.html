@@ -389,24 +389,26 @@
       display: block;
       transform-origin: center center;
       will-change: transform;
+      /* Parked zoom — always covers container, no gap, matches KB start state */
+      transform: scale(1.05);
     }
 
-    /* Ken Burns keyframes — four directions for variety */
+    /* Ken Burns — all start from scale(1.05) so there's no jump on entry */
     @keyframes kb-0 {
-      from { transform: scale(1.00) translate(0%, 0%); }
-      to   { transform: scale(1.10) translate(-1.5%, -1%); }
+      from { transform: scale(1.05) translate(0%, 0%); }
+      to   { transform: scale(1.13) translate(-1.5%, -1%); }
     }
     @keyframes kb-1 {
-      from { transform: scale(1.10) translate(-1.5%, -1%); }
-      to   { transform: scale(1.00) translate(1%, 0.5%); }
+      from { transform: scale(1.05) translate(1%, 0.5%); }
+      to   { transform: scale(1.13) translate(-1%, -0.5%); }
     }
     @keyframes kb-2 {
-      from { transform: scale(1.00) translate(1%, 0.5%); }
-      to   { transform: scale(1.10) translate(-0.5%, 1%); }
+      from { transform: scale(1.05) translate(-0.5%, 0.5%); }
+      to   { transform: scale(1.13) translate(1%, -1%); }
     }
     @keyframes kb-3 {
-      from { transform: scale(1.08) translate(0.5%, 1%); }
-      to   { transform: scale(1.00) translate(-1%, -0.5%); }
+      from { transform: scale(1.05) translate(0.5%, -0.5%); }
+      to   { transform: scale(1.13) translate(-1%, 1%); }
     }
 
     .carousel-slide img.kb-active-0 { animation: kb-0 6s ease-in-out forwards; }
@@ -1990,16 +1992,21 @@
         }
         dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
         counter.textContent = (current + 1) + ' / ' + total;
-        /* Ken Burns — reset then re-apply animation on the active slide's image */
-        slides.forEach(function (s, i) {
-          var img = s.querySelector('img');
-          img.classList.remove('kb-active-0','kb-active-1','kb-active-2','kb-active-3');
-        });
-        requestAnimationFrame(function () {
-          var activeImg = slides[current].querySelector('img');
-          void activeImg.offsetWidth; /* force reflow to restart animation */
-          activeImg.classList.add('kb-active-' + (current % 4));
-        });
+        /* Ken Burns — start animation on incoming slide immediately */
+        var activeImg = slides[current].querySelector('img');
+        activeImg.classList.remove('kb-active-0','kb-active-1','kb-active-2','kb-active-3');
+        void activeImg.offsetWidth; /* force reflow so animation restarts cleanly */
+        activeImg.classList.add('kb-active-' + (current % 4));
+        /* Strip KB from off-screen slides AFTER the slide transition completes
+           so the outgoing slide doesn't snap-reset while still visible */
+        setTimeout(function () {
+          slides.forEach(function (s, i) {
+            if (i !== current) {
+              var img = s.querySelector('img');
+              img.classList.remove('kb-active-0','kb-active-1','kb-active-2','kb-active-3');
+            }
+          });
+        }, 900); /* slightly longer than EASING duration (850ms) */
       }
 
       function startTimer() {
