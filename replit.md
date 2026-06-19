@@ -210,6 +210,7 @@ Use an en-dash (`–`) in teal, never filled circles. Pattern: `class="win-dot"`
 - `style="color:..."` inline overrides — add a class instead
 - Two consecutive same-colour sections — breaks the alternation rhythm
 - White as a section background — cards only
+- **`var(--stone)` on `var(--sand)` — never.** Insufficient contrast. Use `rgba(14,42,43,0.62)` or darker for text on sand backgrounds.
 
 ---
 

@@ -182,16 +182,17 @@
     @media (max-width: 1024px) { .nav-links { display: none; } .nav-burger { display: flex; margin-left: auto; } }
 
     /* ─── BREADCRUMB ────────────────────────────────────────────── */
+    /* Rule: never use --stone on --sand — insufficient contrast. Use rgba(14,42,43,…) instead. */
     .breadcrumb {
       background: var(--sand);
       padding: 12px var(--pad-x);
-      font-size: 12px; font-weight: 400; letter-spacing: 0.04em;
-      color: var(--stone);
+      font-size: 14px; font-weight: 400; letter-spacing: 0.04em;
+      color: rgba(14,42,43,0.62);
       display: flex; align-items: center; gap: 8px;
     }
-    .breadcrumb a { color: var(--stone); transition: color 0.2s; }
+    .breadcrumb a { color: rgba(14,42,43,0.62); transition: color 0.2s; }
     .breadcrumb a:hover { color: var(--teal); }
-    .breadcrumb-sep { opacity: 0.5; }
+    .breadcrumb-sep { color: rgba(14,42,43,0.4); }
     .breadcrumb-current { color: var(--dark); font-weight: 400; }
 
     /* ─── SHARED SECTION ────────────────────────────────────────── */
