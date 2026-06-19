@@ -248,10 +248,12 @@
       transition: opacity 0.3s;
     }
     .pg-thumbs {
-      display: flex; gap: 8px; flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
     }
     .pg-thumb {
-      width: 72px; height: 72px;
+      aspect-ratio: 1/1;
       background: var(--white);
       border-radius: 2px;
       border: 2px solid transparent;
@@ -264,7 +266,7 @@
     .pg-thumb:hover { border-color: var(--copper); }
     .pg-thumb img {
       width: 100%; height: 100%;
-      object-fit: contain; padding: 4px;
+      object-fit: contain; padding: 3px;
     }
 
     /* Product info */
@@ -745,6 +747,18 @@
         <div class="pg-thumb" onclick="setImg(this, 'prod-temp-gauge.jpg')">
           <img src="prod-temp-gauge.jpg" alt="Stainless temperature gauge close-up" />
         </div>
+        <div class="pg-thumb" onclick="setImg(this, 'prod-flame-grids.jpg')">
+          <img src="prod-flame-grids.jpg" alt="Flame-stabilisation grids" />
+        </div>
+        <div class="pg-thumb" onclick="setImg(this, 'prod-flashtube.jpg')">
+          <img src="prod-flashtube.jpg" alt="FlashTube burner assembly" />
+        </div>
+        <div class="pg-thumb" onclick="setImg(this, 'prod-blue-flame-ir.jpg')">
+          <img src="prod-blue-flame-ir.jpg" alt="Blue flame and infrared burners" />
+        </div>
+        <div class="pg-thumb" onclick="setImg(this, 'prod-knobs-red.jpg')">
+          <img src="prod-knobs-red.jpg" alt="Burner knobs glowing red" />
+        </div>
       </div>
     </div>
 
@@ -807,21 +821,18 @@
     <div class="feat-grid">
 
       <div class="feat-card">
-        <div class="feat-card-img"><img src="prod-knobs-red.jpg" alt="BCP-500 burner knobs glowing red at sunset" /></div>
         <div class="feat-card-num">01</div>
         <div class="feat-card-title">Commercial-Grade 304 Stainless Construction</div>
         <p class="feat-card-body">Built entirely from commercial-grade 304 stainless steel, the same alloy trusted in professional kitchen environments. Exceptional corrosion resistance, lasting structural integrity, and a finish that stays pristine season after season.</p>
       </div>
 
       <div class="feat-card">
-        <div class="feat-card-img"><img src="prod-blue-flame-ir.jpg" alt="Blue flame burners and infrared rotisserie running simultaneously" /></div>
         <div class="feat-card-num">02</div>
         <div class="feat-card-title">Powerful 72,000 BTU Performance</div>
         <p class="feat-card-body">Four 15,000 BTU stainless tube burners plus a 12,000 BTU rear infrared rotisserie burner. Fast preheat, intense searing temperatures, and rotisserie heat that locks in flavour with every rotation.</p>
       </div>
 
       <div class="feat-card">
-        <div class="feat-card-img"><img src="prod-flame-grids.jpg" alt="Flame-stabilisation grids inside the BCP-500" /></div>
         <div class="feat-card-num">03</div>
         <div class="feat-card-title">Precision Multi-Zone Cooking System</div>
         <p class="feat-card-body">Thick 8mm searing rods, flame-stabilisation grids, and heat-zone separators work in concert for even heat distribution, reduced flare-ups, and true multi-zone cooking — sear on one side, slow-cook on the other.</p>
@@ -834,7 +845,6 @@
       </div>
 
       <div class="feat-card">
-        <div class="feat-card-img"><img src="prod-flashtube.jpg" alt="FlashTube burner assembly detail" /></div>
         <div class="feat-card-num">05</div>
         <div class="feat-card-title">FlashTube Cross-Lighting Ignition</div>
         <p class="feat-card-body">Push-and-turn ignition backed by FlashTube technology and crossover channels. Every burner lights instantly and reliably — in high winds, cold mornings, and every condition in between.</p>
