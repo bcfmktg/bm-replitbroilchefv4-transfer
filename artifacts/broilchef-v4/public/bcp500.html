@@ -425,6 +425,29 @@
       font-size: 14px; font-weight: 400;
       color: var(--dark); text-align: right;
     }
+    /* ─── CERTIFICATION STRIP ───────────────────────────────────── */
+    .cert-strip {
+      background: var(--sand);
+      padding: 32px var(--pad-x);
+      display: flex; align-items: center; justify-content: center; gap: 40px;
+      flex-wrap: wrap;
+    }
+    .cert-strip-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(14,42,43,0.38);
+      white-space: nowrap;
+    }
+    .cert-logos {
+      display: flex; align-items: center; justify-content: center;
+      gap: 32px; flex-wrap: wrap;
+    }
+    .cert-logo {
+      height: 36px; width: auto;
+      filter: grayscale(1) brightness(0.28) contrast(1.1);
+      opacity: 0.72;
+      object-fit: contain;
+    }
+
     .spec-note {
       font-size: 11px; color: rgba(14,42,43,0.48);
       margin-top: 20px; line-height: 1.6;
@@ -931,6 +954,14 @@
 
     </div>
   </section>
+
+  <!-- CERTIFICATION STRIP -->
+  <div class="cert-strip">
+    <span class="cert-strip-label">Certified &amp; Tested</span>
+    <div class="cert-logos">
+      <img class="cert-logo" src="cert-logos.png" alt="CSA, SGS, ISO 9001, CE certified" />
+    </div>
+  </div>
 
   <!-- RELATED PRODUCTS -->
   <section class="section on-sand">
