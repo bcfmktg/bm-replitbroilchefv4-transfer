@@ -266,7 +266,9 @@
     .pg-thumb img {
       width: 100%; height: 100%;
       object-fit: cover;
+      transition: transform 0.35s ease;
     }
+    .pg-thumb:hover img { transform: scale(1.07); }
 
     /* Product info */
     .pg-info { padding-top: 4px; }
