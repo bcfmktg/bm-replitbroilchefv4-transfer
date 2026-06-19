@@ -396,6 +396,17 @@
       font-size: 14px; font-weight: 300; line-height: 1.75;
       color: rgba(14,42,43,0.70);
     }
+    .feat-card-img {
+      width: calc(100% + clamp(48px, 6vw, 72px));
+      margin: 0 calc(-1 * clamp(24px, 3vw, 36px)) clamp(20px, 2.5vw, 28px);
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .feat-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     /* ─── SPECS ─────────────────────────────────────────────────── */
     .specs-wrap {
@@ -709,27 +720,30 @@
     <div class="pg-gallery">
       <div class="pg-main">
         <img id="pgMainImg"
-          src="https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/BCP%20500%2045.png"
-          alt="BroilChef BCP-500 32-inch Premium Built-In Gas Grill" />
+          src="prod-front-straight.jpg"
+          alt="BroilChef BCP-500 32-inch Premium Built-In Gas Grill — front view" />
       </div>
       <div class="pg-thumbs">
-        <div class="pg-thumb active" onclick="setImg(this, 'https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/BCP%20500%2045.png')">
-          <img src="https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/BCP%20500%2045.png" alt="" />
+        <div class="pg-thumb active" onclick="setImg(this, 'prod-front-straight.jpg')">
+          <img src="prod-front-straight.jpg" alt="Front straight view" />
         </div>
-        <div class="pg-thumb" onclick="setImg(this, 'https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/BCP-500%20Front.png')">
-          <img src="https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/BCP-500%20Front.png" alt="" />
+        <div class="pg-thumb" onclick="setImg(this, 'prod-34-closed-glow.jpg')">
+          <img src="prod-34-closed-glow.jpg" alt="Three-quarter view, closed, blue LED glow" />
         </div>
-        <div class="pg-thumb" onclick="setImg(this, 'https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/BCP500-3.png')">
-          <img src="https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/BCP500-3.png" alt="" />
+        <div class="pg-thumb" onclick="setImg(this, 'prod-front-open.jpg')">
+          <img src="prod-front-open.jpg" alt="Front view, hood open, infrared burner lit" />
         </div>
-        <div class="pg-thumb" onclick="setImg(this, 'https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/Gemini_Generated_Image_eajwg8eajwg8eajw.png')">
-          <img src="https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/Gemini_Generated_Image_eajwg8eajwg8eajw.png" alt="" />
+        <div class="pg-thumb" onclick="setImg(this, 'prod-34-open.jpg')">
+          <img src="prod-34-open.jpg" alt="Three-quarter view, hood open" />
         </div>
-        <div class="pg-thumb" onclick="setImg(this, 'https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/S__9412706.jpg')">
-          <img src="https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/S__9412706.jpg" alt="" />
+        <div class="pg-thumb" onclick="setImg(this, 'prod-front-open-parts.jpg')">
+          <img src="prod-front-open-parts.jpg" alt="Internal components exposed" />
         </div>
-        <div class="pg-thumb" onclick="setImg(this, 'https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/broilChef-Warranty.png')">
-          <img src="https://img1.wsimg.com/isteam/ip/66e93b34-ef58-4b44-93a5-6461046f5f64/broilChef-Warranty.png" alt="" />
+        <div class="pg-thumb" onclick="setImg(this, 'prod-dimensions.jpg')">
+          <img src="prod-dimensions.jpg" alt="Installation cut-out dimensions diagram" />
+        </div>
+        <div class="pg-thumb" onclick="setImg(this, 'prod-temp-gauge.jpg')">
+          <img src="prod-temp-gauge.jpg" alt="Stainless temperature gauge close-up" />
         </div>
       </div>
     </div>
@@ -793,18 +807,21 @@
     <div class="feat-grid">
 
       <div class="feat-card">
+        <div class="feat-card-img"><img src="prod-knobs-red.jpg" alt="BCP-500 burner knobs glowing red at sunset" /></div>
         <div class="feat-card-num">01</div>
         <div class="feat-card-title">Commercial-Grade 304 Stainless Construction</div>
         <p class="feat-card-body">Built entirely from commercial-grade 304 stainless steel, the same alloy trusted in professional kitchen environments. Exceptional corrosion resistance, lasting structural integrity, and a finish that stays pristine season after season.</p>
       </div>
 
       <div class="feat-card">
+        <div class="feat-card-img"><img src="prod-blue-flame-ir.jpg" alt="Blue flame burners and infrared rotisserie running simultaneously" /></div>
         <div class="feat-card-num">02</div>
         <div class="feat-card-title">Powerful 72,000 BTU Performance</div>
         <p class="feat-card-body">Four 15,000 BTU stainless tube burners plus a 12,000 BTU rear infrared rotisserie burner. Fast preheat, intense searing temperatures, and rotisserie heat that locks in flavour with every rotation.</p>
       </div>
 
       <div class="feat-card">
+        <div class="feat-card-img"><img src="prod-flame-grids.jpg" alt="Flame-stabilisation grids inside the BCP-500" /></div>
         <div class="feat-card-num">03</div>
         <div class="feat-card-title">Precision Multi-Zone Cooking System</div>
         <p class="feat-card-body">Thick 8mm searing rods, flame-stabilisation grids, and heat-zone separators work in concert for even heat distribution, reduced flare-ups, and true multi-zone cooking — sear on one side, slow-cook on the other.</p>
@@ -817,6 +834,7 @@
       </div>
 
       <div class="feat-card">
+        <div class="feat-card-img"><img src="prod-flashtube.jpg" alt="FlashTube burner assembly detail" /></div>
         <div class="feat-card-num">05</div>
         <div class="feat-card-title">FlashTube Cross-Lighting Ignition</div>
         <p class="feat-card-body">Push-and-turn ignition backed by FlashTube technology and crossover channels. Every burner lights instantly and reliably — in high winds, cold mornings, and every condition in between.</p>
@@ -833,7 +851,7 @@
 
   <!-- LIFESTYLE STRIP -->
   <div class="lifestyle-strip">
-    <img src="lifestyle-bcp500.jpg"
+    <img src="prod-lifestyle.jpg"
          alt="BroilChef BCP-500 installed in a luxury outdoor kitchen" />
     <div class="lifestyle-strip-overlay">
       <div class="lifestyle-strip-text">
