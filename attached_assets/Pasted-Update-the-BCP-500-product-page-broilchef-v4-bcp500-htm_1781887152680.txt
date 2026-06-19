@@ -1,0 +1,31 @@
+Update the BCP-500 product page (broilchef-v4/bcp500.html) with the following copy changes. Do not change any layout, structure, styling, or other content on the page.
+
+1. Hero intro paragraph
+Find: "Built from full 304 stainless steel, the BroilChef BCP-500 delivers professional-level performance for home chefs who value both precision and connection. Four stainless tube burners and a rear infrared rotisserie burner provide even, responsive heat across heavy-duty 8mm cooking grids — while a double-lined hood improves heat retention and keeps the exterior pristine over years of use."
+Replace with: "Built from commercial-grade 304 stainless steel, the BroilChef BCP-500 delivers professional-level performance for the moments that matter most. Four burners, a rear infrared rotisserie, and heavy-duty 8mm cooking grates, engineered to perform, built to gather around."
+
+2. Warranty blurb
+Find: "Every BroilChef built-in grill is backed by our comprehensive warranty programme. Natural gas configuration. Requires standard 110V power."
+Replace with: "Every BroilChef built-in grill is backed by our comprehensive warranty programme."
+
+3. Feature card 01 — title
+Find: "Premium Marine-Grade 304 Construction"
+Replace with: "Commercial-Grade 304 Stainless Construction"
+
+4. Feature card 01 — body
+Find: "Built entirely from 304 stainless steel — the same alloy used in marine and commercial kitchen environments. Exceptional corrosion resistance, lasting structural integrity, and a finish that stays pristine season after season."
+Replace with: "Built entirely from commercial-grade 304 stainless steel, the same alloy trusted in professional kitchen environments. Exceptional corrosion resistance, lasting structural integrity, and a finish that stays pristine season after season."
+
+5. Feature card 02 — body, first sentence only
+Find: "Four 15,000 BTU cast stainless tube burners plus a 12,000 BTU rear infrared rotisserie burner."
+Replace with: "Four 15,000 BTU stainless tube burners plus a 12,000 BTU rear infrared rotisserie burner."
+
+6. Feature card 04 — body, last sentence
+Find: "resists the discolouration that plagues lesser grills over time."
+Replace with: "resists the discolouration that compromises lesser builds over time."
+
+7. Feature card 05 — body, first sentence
+Find: "Push-and-turn flame-thrower ignition backed by FlashTube technology and crossover channels."
+Replace with: "Push-and-turn ignition backed by FlashTube technology and crossover channels."
+
+Make only these seven text changes. Confirm each one was applied.
