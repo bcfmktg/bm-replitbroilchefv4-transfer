@@ -1,0 +1,90 @@
+Create a new page at broilchef-v4/our-story.html. Study the existing homepage and product pages carefully before writing a single line of code. Use whatever CSS variables, font classes, colour tokens, and component patterns are already defined in the shared stylesheet. Do not introduce any new colours, fonts, or type sizes. Every element on this page should look like it belongs to the same design system already in use.
+Build the page with the following sections in order:
+
+SECTION 1 — HERO
+Full-width dark section. Use the same dark background treatment used on dark hero sections elsewhere on the site. Eyebrow in small caps above the headline. Large serif headline, two lines. First line roman, second line italic. Subhead in sans-serif below, light weight, medium width, centred or left-aligned consistent with other hero sections.
+Eyebrow: NORTH AMERICAN OWNED AND OPERATED
+Headline line 1 (roman): Built with precision.
+
+Headline line 2 (italic): Built for people.
+Subhead: Forty years of manufacturing mastery. European-inspired design. A single belief that the best things in life happen around a fire.
+
+SECTION 2 — THE ORIGIN
+Light background section. Two-column layout: text left, image right. Use the same two-column editorial pattern used on product pages. Right column is a placeholder image (grey rectangle, 16:10 ratio, label it "Factory / manufacturing image placeholder").
+Eyebrow: WHERE IT STARTS
+Headline: Four decades in the making.
+Body:
+
+BroilChef wasn't born in a boardroom. It was built on a factory floor, across forty years of manufacturing premium gas grills for some of the world's most recognized outdoor brands. We know what goes into a grill that lasts, because we have spent four decades building them.
+Today, BroilChef builds under its own name. North American owned and operated, factory-direct, with no middlemen and no shortcuts on the materials that matter. Every grill we produce is the result of in-house engineering, commercial-grade 304 stainless steel construction, and a manufacturing standard that the premium outdoor grill market rarely sees at this price point.
+If you are looking for a premium built-in gas grill or a freestanding outdoor grill built to a professional standard, this is where that standard comes from.
+
+SECTION 3 — THE DESIGN
+Dark background section. Split layout, image right, text left. The image file is called broilchef-design-sketch.png and sits in the same images or assets folder as other product images. Place it as-is. Add a small accent rule or border detail near the eyebrow using the copper or warm accent colour already defined in the stylesheet.
+Eyebrow: DESIGNED WITH INTENTION
+Headline line 1 (roman): Every BroilChef
+
+Headline line 2 (italic): starts as a drawing.
+Body:
+
+We don't style grills. We engineer them. Inspired by European industrial design principles, every line, every curve, and every weld on a BroilChef has a reason. Commercial-grade 304 stainless steel where it matters most. Double-lined hoods for superior heat retention. Precision-machined components built to outlast years of outdoor use.
+The result is a premium outdoor gas grill that belongs in the space you have worked hard to build. Not just functional. Considered. Designed to be admired as much as it is used. This is what European-inspired grill design looks like when it is backed by forty years of manufacturing mastery.
+
+SECTION 4 — THE GATHERING
+Light background section. Centred editorial layout, generous padding, no columns. Use the largest available serif headline size at italic. Body copy centred, sans-serif, comfortable reading width, generous line height.
+Eyebrow: THE REASON WE BUILD
+Headline (large, italic, centred): The fire is why they stay.
+Body:
+
+Every BroilChef is engineered to perform. But performance was never the point. The point is what happens after you light it. The neighbours who pull up a chair. The conversations that run past midnight. The kids who put their phones down for three hours.
+BroilChef exists at the intersection of craftsmanship and human connection. We build premium outdoor gas grills because the people who matter most to you deserve a reason to stay outside a little longer. The product is precision-engineered. The purpose is people.
+Pull up a chair. Stay a while.
+
+SECTION 5 — CREDENTIAL STRIP
+Dark background. Four stats in a horizontal row. Use the exact same credential or stat strip component already used on the homepage or product pages. Same font sizes, same spacing, same colour treatment for numbers vs labels. Do not restyle it.
+Stat 1: 40+ / Years of manufacturing expertise
+
+Stat 2: 304 / Stainless steel on all cooking surfaces
+
+Stat 3: 25 / Year limited warranty on the grill body
+
+Stat 4: CSA & CE / Certified across North America and Europe
+
+SECTION 6 — FAQ
+Light background. Accordion-style expandable FAQ. If an accordion component already exists in the codebase, use it. If not, build one that matches the existing typography, spacing, and colour conventions exactly. Small caps eyebrow above, serif headline, sans-serif body inside each item. All items collapsed by default, expand on click.
+Eyebrow: COMMON QUESTIONS
+Headline: What sets BroilChef apart?
+Q: What is BroilChef and where are the grills made?
+
+A: BroilChef is a North American owned and operated premium outdoor grill brand with over 40 years of manufacturing expertise. Our grills are factory-direct products built to a commercial standard, featuring commercial-grade 304 stainless steel construction on all built-in and modular models. BroilChef is CSA and CE certified across North American and European markets.
+Q: What makes BroilChef grills different from Napoleon or Weber?
+
+A: BroilChef grills are designed with European-inspired aesthetics and built to a commercial-grade 304 stainless steel standard that most residential grill brands don't match. Our built-in and modular models use 304 stainless steel throughout the entire body, not just on cooking surfaces. We also offer up to 25 years of warranty coverage on the grill body, factory-direct pricing, and a design-led approach that treats the grill as part of the outdoor living space, not just a cooking appliance.
+Q: Are BroilChef grills made from 304 stainless steel?
+
+A: Yes. All BroilChef built-in grills and modular outdoor kitchen models use commercial-grade 304 stainless steel throughout the body and cooking surfaces. Our freestanding models use cast aluminum fireboxes with 304 stainless steel on all cooking surfaces. 304 stainless is the same alloy trusted in commercial kitchen environments for its corrosion resistance and long-term structural integrity.
+Q: What warranty does BroilChef offer?
+
+A: BroilChef offers up to 25 years of warranty coverage on the grill body, with component-level coverage varying by part. All BroilChef grills are backed by our comprehensive warranty programme. Full warranty terms are available on the warranty page.
+Q: Where can I buy a BroilChef premium gas grill?
+
+A: BroilChef grills are available through our authorized dealer network across North America. Use the Find a Dealer tool to locate a dealer near you, or contact us directly for purchasing options.
+Q: What is the difference between BroilChef built-in grills and freestanding grills?
+
+A: BroilChef built-in grills are designed to be recessed into an outdoor counter or island, with a trimless fit and full 304 stainless steel body construction. Freestanding models like the Paramount Series are self-contained with cast aluminum fireboxes and 304 stainless steel cooking surfaces, available in brushed stainless or black stainless finishes. Both lines are available in multiple burner configurations.
+
+SECTION 7 — CTA
+Full-width dark section. Centred. Use the exact same CTA section component used at the bottom of the homepage. Same layout, same button styles, same spacing. Do not restyle it.
+Headline line 1 (roman): Built for a lifetime
+
+Headline line 2 (italic): of gatherings.
+Primary button: SEE ALL GRILLS
+
+Secondary button (outlined): FIND A DEALER
+
+Page meta:
+Title tag: About BroilChef | North American Premium Gas Grill Manufacturer | 40+ Years
+Meta description: BroilChef is a North American owned and operated premium outdoor gas grill brand with over 40 years of manufacturing expertise. Commercial-grade 304 stainless steel. European-inspired design. CSA and CE certified. Factory-direct.
+
+Add "Our Story" to the main site navigation, linking to this page. Match the existing nav link style exactly.
+Do not modify any existing pages. Confirm when complete and provide the preview URL.

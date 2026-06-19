@@ -50,315 +50,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
   <style>
-    /*
-    ╔══════════════════════════════════════════════════════════════════════╗
-    ║          BROILCHEF V3 — DESIGN SYSTEM & EDITING GUARDRAILS          ║
-    ║   Read this section before editing anything. These rules exist to    ║
-    ║   keep the site premium as content grows. Don't improvise colour.    ║
-    ╚══════════════════════════════════════════════════════════════════════╝
+    /* ── HOMEPAGE: page-specific CSS only ─── shared styles in site.css ── */
 
-    ── COLOUR ROLES ─────────────────────────────────────────────────────────
-    Section backgrounds (content):  cream → sand → cream (alternating)
-    Nav bar + CTA bars:             --aqua (#bae5e6)
-    Occasional section "pop":       white (card interiors + rare section use)
-    Gradients / overlays:           sand preferred; aqua occasionally
-    Primary text pop:               --teal (#008080)  — eyebrows, labels, links
-    Secondary text pop / hover:     --copper (#a0674a)
-    Headings:                       --dark (#0e2a2b)
-    Never a section background:     --dark
-
-    on-cream  →  class="section on-cream"   background: #f4f2ee
-    on-sand   →  class="section on-sand"    background: #e2dbd3
-
-    Current page order (do not skip the alternation):
-      Lineup        → on-cream
-      Features      → on-sand
-      Brand Story   → on-cream (story-split layout, no section class)
-      Testimonials  → on-cream
-      material-strip → aqua (CTA/accent bar)
-      dealer-slim   → aqua (CTA bar)
-      Footer        → sand
-
-    ── TEXT COLOUR — ON LIGHT BACKGROUNDS (cream / sand / aqua / white cards) ─
-    Use only the named tokens below. Never invent new rgba() values for text.
-
-      Headings (h1–h4)       → color: var(--dark)              #0e2a2b
-      Body copy              → color: var(--text-on-light-body) #222222
-      Eyebrow labels         → class="eyebrow dark"            colour: var(--teal)
-      Series / card labels   → color: var(--teal)              #008080
-      Stat figures (cred bar)→ color: var(--copper)            #a0674a
-      Stat subtitles         → color: var(--teal)
-      Captions / metadata    → color: var(--text-on-light-label) / var(--stone) #c0b5a8
-      Star ratings           → color: var(--teal)
-      Inline links           → color: var(--teal), hover → var(--copper)
-      Footer tagline         → color: var(--teal)  (italic Cormorant Garamond)
-      Footer nav titles      → color: var(--dark)
-      Footer nav links       → color: rgba(14,42,43,0.78), hover → var(--copper)
-      Footer fine print      → color: rgba(14,42,43,0.58)
-      Table note / footnote  → color: rgba(14,42,43,0.52)
-
-    ── TYPOGRAPHY ───────────────────────────────────────────────────────────
-      Headlines              → font-family: 'Cormorant Garamond', serif
-                               font-weight: 400 or 500
-                               Italic used for poetic sub-lines only (<em>)
-      All other text         → font-family: 'DM Sans', sans-serif
-      Body copy weight       → font-weight: 300
-      Label / eyebrow weight → font-weight: 500
-      Eyebrow size           → 11–13px, letter-spacing: 0.18–0.22em, uppercase
-      Section headline size  → clamp(40px, 5vw, 60px) — use .sec-headline
-      Body copy size         → 17–20px, line-height: 1.8–1.85
-
-    ── EYEBROW PATTERN ─────────────────────────────────────────────────────
-      On dark bg:   <div class="eyebrow">Label</div>
-                    → mint colour + mint leading dash
-      On light bg:  <div class="eyebrow dark">Label</div>
-                    → teal colour + teal leading dash
-      Never add colour manually — the class handles it.
-
-    ── CARD ACCENT BORDER ──────────────────────────────────────────────────
-      All cards (.lineup-card, .proof-card) have:
-        border-top: 2px solid var(--copper)
-      This is the only use of copper as a structural element. Keep it.
-
-    ── LIST MARKERS ────────────────────────────────────────────────────────
-      Use en-dash (–) in teal, not filled dots.
-      Pattern: class="win-dot" on the marker element.
-      CSS: .win-dot::before { content: '–'; color: var(--teal); }
-
-    ── SPACING — ALWAYS USE CSS VARIABLES ──────────────────────────────────
-      Horizontal padding:  var(--pad-x)  = clamp(24px, 5vw, 72px)
-      Vertical padding:    var(--pad-y)  = clamp(48px, 8vw, 96px)
-      Full section:        class="section on-cream" (or on-sand)
-                           adds padding: var(--pad-y) var(--pad-x) automatically.
-      Never hard-code pixel padding on a section element.
-
-    ── WHAT NOT TO DO ──────────────────────────────────────────────────────
-      ✗ Don't use var(--dark) as a content section background
-      ✗ Don't use var(--mint) for text on light backgrounds — too pale, only works on dark
-      ✗ Don't use var(--aqua) for text — borders and dividers only
-      ✗ Don't invent new rgba() text colours — use the named tokens above
-      ✗ Don't add inline style="color:..." overrides — add a class instead
-      ✗ Don't use white as a section background — cards only
-      ✗ Don't break the cream / sand alternation with two same-colour sections in a row
-      ✗ Don't add a new dark section except as a full-bleed structural separator
-
-    ── ADDING A NEW SECTION ─────────────────────────────────────────────────
-    1. Decide which warm neutral continues the alternation (cream or sand).
-    2. Use: <section class="section on-cream" id="your-id">
-    3. Start with: <div class="eyebrow dark">Short Label</div>
-    4. Follow with: <h2 class="sec-headline dark-text">Headline text</h2>
-    5. Body copy: <p style inside a div, using var(--text-on-light-body))>
-       or reuse .story-body / .feat-card-body class patterns.
-    6. If the section has cards, give them white backgrounds and
-       border-top: 2px solid var(--copper).
-    ══════════════════════════════════════════════════════════════════════ */
-
-    /* ── RESET & BASE ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 16px; scroll-behavior: smooth; }
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--cream);
-      color: var(--white);
-      -webkit-font-smoothing: antialiased;
-    }
-    a { text-decoration: none; }
+    /* Full-bleed image default — hero carousel and cover images rely on this */
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-    /* ── TOKENS ── */
-    :root {
-      --nav-h:    88px;
-
-      /* Dark background — single dark teal only */
-      --dark:     #0e2a2b;   /* Deep Teal — the one and only dark teal in the system */
-
-      /* Brand accents */
-      --teal:     #008080;   /* Primary action — buttons, links, hover */
-      --mint:     #9ed9cf;   /* Hero accent — headlines on dark, bullets */
-      --aqua:     #bae5e6;   /* Structural UI only — borders, dividers, focus rings */
-      --copper:   #a0674a;   /* Patina Copper — CTA hover, border accents, stat highlights */
-
-      /* Warm neutrals */
-      --white:    #ffffff;
-      --cream:    #f4f2ee;
-      --sand:     #e2dbd3;   /* Warm greige — depth strip between cream sections */
-      --stone:    #c0b5a8;
-
-      /* ── TEXT SYSTEM ── */
-      /* dark backgrounds */
-      --text-primary:        #ffffff;
-      --text-secondary:      rgba(255,255,255,0.75);
-      --text-tertiary:       rgba(255,255,255,0.45);
-      --text-mint:           #9ed9cf;
-      --text-mint-dim:       rgba(158,217,207,0.65);
-      /* light backgrounds */
-      --text-on-light:       #0e2a2b;    /* headings on light */
-      --text-on-light-body:  #222222;    /* body copy on light */
-      --text-on-light-label: #c0b5a8;   /* Stone — captions, metadata */
-
-      --pad-x:    clamp(24px, 5vw, 72px);
-      --pad-y:    clamp(48px, 8vw, 96px);
-    }
-
-    /* ── TYPOGRAPHY HELPERS ── */
     .serif { font-family: 'Cormorant Garamond', serif; }
-    .eyebrow {
-      font-size: 9px; font-weight: 500;
-      letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--mint);
-      display: flex; align-items: center; gap: 10px;
-      margin-bottom: 16px;
-    }
-    .eyebrow::before {
-      content: ''; display: block;
-      width: 24px; height: 1px;
-      background: var(--mint); opacity: 0.5;
-    }
-    .eyebrow.dark { color: var(--teal); }
-    .eyebrow.dark::before { background: var(--teal); }
-
-    /* ── NAV ── */
-    .nav {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--dark);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 var(--pad-x); height: 88px;
-      border-bottom: 1px solid rgba(158,217,207,0.12);
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-                  opacity  0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .nav--hidden {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .nav-logo-img {
-      display: flex; align-items: center;
-      flex-shrink: 0;
-    }
-    .nav-logo-img img {
-      height: 48px; width: auto;
-      display: block; object-fit: contain;
-    }
-    .nav-links {
-      margin-left: auto;
-      display: flex; align-items: center; justify-content: flex-end;
-      gap: clamp(24px, 2.5vw, 44px);
-      list-style: none;
-    }
-    .nav-links a {
-      font-size: 13px; font-weight: 400;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: rgba(158,217,207,0.65);
-      transition: color 0.2s;
-    }
-    .nav-links a:hover,
-    .nav-links a.active { color: var(--mint); }
-    .btn-mint {
-      font-size: 13px !important; font-weight: 500 !important;
-      letter-spacing: 0.1em !important; text-transform: uppercase;
-      background: var(--mint); color: var(--dark) !important;
-      padding: 7px 16px; border-radius: 2px;
-      transition: background 0.2s, color 0.2s;
-    }
-    .btn-mint:hover { background: var(--white); color: var(--dark) !important; }
-
-    /* ── MEGA NAV ── */
-    .has-mega > a {
-      display: flex; align-items: center; gap: 5px;
-    }
-    .has-mega > a::after {
-      content: '';
-      display: inline-block;
-      width: 5px; height: 5px;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: rotate(45deg) translateY(-1px);
-      opacity: 0.55;
-      transition: transform 0.2s, opacity 0.2s;
-    }
-    .has-mega.open > a::after {
-      transform: rotate(-135deg) translateY(-2px);
-      opacity: 0.9;
-    }
-    .mega-nav {
-      position: absolute;
-      top: 88px; left: 0; right: 0;
-      background: var(--cream);
-      border-bottom: 2px solid rgba(192,181,168,0.5);
-      box-shadow: 0 12px 32px rgba(14,42,43,0.08);
-      padding: 28px var(--pad-x) 32px;
-      display: flex; flex-direction: column; gap: 0;
-      opacity: 0; visibility: hidden; pointer-events: none;
-      transform: translateY(-8px);
-      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s 0.22s;
-      z-index: 99;
-    }
-    .mega-nav.open {
-      opacity: 1; visibility: visible; pointer-events: auto;
-      transform: translateY(0);
-      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s 0s;
-    }
-    .mega-nav-header {
-      font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(192,181,168,0.35);
-    }
-    .mega-cards {
-      display: flex; gap: 16px;
-    }
-    .mega-card {
-      flex: 1;
-      display: flex; flex-direction: column;
-      border: 1px solid transparent;
-      border-radius: 2px; overflow: hidden;
-      text-decoration: none; color: var(--dark);
-      background: transparent;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .mega-card:hover {
-      border-color: rgba(192,181,168,0.5);
-      box-shadow: 0 4px 16px rgba(14,42,43,0.06);
-    }
-    .mega-img {
-      height: 148px;
-      background: transparent;
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px; overflow: hidden;
-    }
-    .mega-img img {
-      width: 100%; height: 100%;
-      object-fit: contain;
-      transition: transform 0.32s cubic-bezier(0.25, 0.1, 0.25, 1);
-    }
-    .mega-card:hover .mega-img img { transform: scale(1.05); }
-    .mega-card-foot {
-      padding: 12px 14px 14px;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      border-top: 1px solid rgba(192,181,168,0.3);
-      text-align: center;
-    }
-    .mega-card-label {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--dark);
-      transition: color 0.2s;
-    }
-    .mega-card:hover .mega-card-label { color: var(--copper); }
-    .mega-card-arrow {
-      font-size: 13px; color: var(--stone);
-      transition: color 0.2s, transform 0.2s;
-    }
-    .mega-card:hover .mega-card-arrow {
-      color: var(--copper); transform: translateX(4px);
-    }
-    @media (max-width: 1024px) {
-      .mega-nav { display: none; }
-      .has-mega > a::after { display: none; }
-    }
 
     /* ── HERO — FULL-WIDTH CINEMATIC ── */
     .hero {
@@ -461,14 +160,6 @@
       margin-bottom: 36px;
     }
     .hero-ctas { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .cta-primary {
-      font-size: 13px; font-weight: 500;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      background: var(--mint); color: var(--dark);
-      padding: 14px 32px; border-radius: 2px;
-      transition: background 0.2s, color 0.2s;
-    }
-    .cta-primary:hover { background: var(--copper); color: var(--white); }
     .cta-secondary {
       font-size: 13px; font-weight: 400;
       letter-spacing: 0.14em; text-transform: uppercase;
@@ -587,13 +278,6 @@
       letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--teal);
     }
-
-    /* ── SECTION BASE ── */
-    .section { padding: var(--pad-y) var(--pad-x); }
-    .section.on-dark { background: var(--dark); }
-    /* .on-darker does not exist — there is only one dark teal: var(--dark) */
-    .section.on-cream { background: var(--cream); }
-    .section.on-sand  { background: var(--sand); }
 
     /* ── FEATURE CAROUSEL ── */
     .feat-outer {
@@ -814,9 +498,6 @@
     }
     .spec-table td.bc-col { background: rgba(158,217,207,0.14); color: var(--dark); }
     .win { color: var(--dark); display: flex; align-items: center; gap: 8px; }
-    .win-dot { width: auto; height: auto; background: none; border-radius: 0; flex-shrink: 0; color: var(--teal); }
-    .win-dot::before { content: '–'; }
-
     /* ── TABLE NOTE ── */
     .table-note {
       font-size: 12px; font-weight: 400;
@@ -861,13 +542,6 @@
       font-size: 20px; font-weight: 300; line-height: 1.85;
       color: var(--text-on-light-body); margin-bottom: 32px;
     }
-    .link-arrow {
-      font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--teal); border-bottom: 1px solid rgba(192,181,168,0.5);
-      padding-bottom: 2px; display: inline-block;
-      transition: color 0.2s;
-    }
-    .link-arrow:hover { color: var(--copper); }
 
     .section.on-cream { position: relative; }
 
@@ -892,14 +566,6 @@
       font-size: 16px; font-weight: 500; letter-spacing: 0.1em;
       text-transform: uppercase; color: var(--text-on-light-label);
     }
-
-    .btn-outline {
-      font-size: 15px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
-      border: 1px solid rgba(14,42,43,0.35); color: var(--dark);
-      padding: 12px 24px; border-radius: 2px; flex-shrink: 0;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .btn-outline:hover { border-color: var(--copper); color: var(--copper); }
 
     /* ── TOP SELLERS ── */
     .ts-grid {
@@ -961,141 +627,7 @@
       font-size: 15px; font-weight: 300; color: rgba(14,42,43,0.65); margin-top: 4px;
     }
 
-    /* ── FOOTER ── */
-    footer {
-      background: var(--sand);
-      padding: 56px var(--pad-x) 32px;
-      border-top: 1px solid rgba(14,42,43,0.18);
-    }
-    .footer-grid {
-      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: clamp(24px, 4vw, 48px);
-      padding-bottom: 40px;
-      border-bottom: 1px solid var(--copper);
-      margin-bottom: 24px;
-    }
-    .footer-logo {
-      margin-bottom: 14px;
-    }
-    .footer-logo img {
-      height: 36px; width: auto; display: block; object-fit: contain;
-    }
-    .footer-tagline {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px; font-style: italic; font-weight: 400;
-      color: var(--teal); line-height: 1.3;
-    }
-    .footer-col-title {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--dark); margin-bottom: 16px;
-    }
-    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer-links a {
-      font-size: 15px; font-weight: 300;
-      color: rgba(14,42,43,0.78);
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--copper); }
-    .footer-bottom {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      font-size: 13px; color: rgba(14,42,43,0.58);
-    }
-    .footer-bottom a { color: rgba(14,42,43,0.58); transition: color 0.2s; }
-    .footer-bottom a:hover { color: var(--copper); }
-    .footer-bottom-links { display: flex; gap: 20px; }
-
-    /* ════════════════════════════════════════
-       MOBILE RESPONSIVE
-    ════════════════════════════════════════ */
-    .nav-burger {
-      display: none;
-      flex-direction: column; justify-content: center; gap: 5px;
-      width: 36px; height: 36px;
-      background: none; border: none; cursor: pointer; padding: 4px;
-    }
-    .nav-burger span {
-      display: block; width: 22px; height: 1.5px;
-      background: var(--mint); border-radius: 2px;
-      transition: transform 0.28s ease, opacity 0.28s ease;
-    }
-    .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-    .nav-burger.open span:nth-child(2) { opacity: 0; }
-    .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-    .nav-overlay {
-      display: none;
-      position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
-      z-index: 98;
-      background: var(--cream);
-      flex-direction: column;
-      padding: 0 0 40px;
-      overflow-y: auto;
-    }
-    .nav-overlay.open { display: flex; }
-    /* hide marble + gradient — not needed on cream */
-    .marble-tex.m-nav-overlay { display: none; }
-    .nav-overlay-gradient { display: none; }
-
-    /* ── Grill category header ── */
-    .nav-overlay-section-label {
-      display: block;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 11px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--teal);
-      padding: 20px 24px 10px;
-      border-bottom: 1px solid rgba(192,181,168,0.3);
-    }
-
-    /* ── Grill sub-row: thumbnail + label + arrow ── */
-    .nav-overlay-sub {
-      display: flex; align-items: center; gap: 14px;
-      padding: 10px 20px 10px 24px;
-      border-bottom: 1px solid rgba(192,181,168,0.25);
-      text-decoration: none;
-      transition: background 0.18s;
-    }
-    .nav-overlay-sub:hover { background: rgba(192,181,168,0.08); }
-    .mob-sub-img {
-      width: 52px; height: 52px; flex-shrink: 0;
-      background: rgba(192,181,168,0.15); border-radius: 2px;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden;
-    }
-    .mob-sub-img img { width: 100%; height: 100%; object-fit: contain; }
-    .mob-sub-label {
-      flex: 1;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--dark);
-      transition: color 0.18s;
-    }
-    .nav-overlay-sub:hover .mob-sub-label { color: var(--copper); }
-    .mob-sub-arrow {
-      font-size: 14px; color: var(--stone);
-      transition: color 0.18s, transform 0.18s;
-    }
-    .nav-overlay-sub:hover .mob-sub-arrow { color: var(--copper); transform: translateX(3px); }
-
-    /* ── Main nav links (Our Story, Dealers, Contact) ── */
-    .nav-overlay-divider {
-      height: 1px; background: rgba(192,181,168,0.35);
-      margin: 4px 0;
-    }
-    .nav-overlay a.mob-main {
-      display: block;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--text-on-light-body);
-      padding: 16px 24px;
-      border-bottom: 1px solid rgba(192,181,168,0.25);
-      transition: color 0.18s;
-    }
-    .nav-overlay a.mob-main:hover { color: var(--copper); }
-    .nav-overlay .btn-mint {
-      margin: 20px 24px 0;
-      display: block; text-align: center;
-      padding: 14px 24px; border-radius: 2px;
-    }
+    /* ── RESPONSIVE ── */
 
     .spec-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
@@ -1158,16 +690,6 @@
     .flagship-btn:hover { background: rgba(186,229,230,0.9); border-color: var(--aqua); }
     .flagship-prev { left: -22px; }
     .flagship-next { right: -22px; }
-
-    /* ── NAV: collapse to burger above tablet ── */
-    @media (max-width: 1024px) {
-      :root { --nav-h: 64px; }
-      .nav { height: 64px; padding: 0 20px; }
-      .nav-logo-img img { height: 36px; }
-      .nav-links { display: none; }
-      .nav-right { display: none; }
-      .nav-burger { display: flex; margin-left: auto; }
-    }
 
     @media (max-width: 768px) {
 
