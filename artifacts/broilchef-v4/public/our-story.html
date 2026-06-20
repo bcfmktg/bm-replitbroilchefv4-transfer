@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About BroilChef | North American Premium Gas Grill Manufacturer | 40+ Years</title>
+  <meta name="description" content="BroilChef is a North American owned and operated premium outdoor gas grill brand with over 40 years of manufacturing expertise. Commercial-grade 304 stainless steel. European-inspired design. CSA and CE certified. Factory-direct." />
+  <meta property="og:title" content="About BroilChef | North American Premium Gas Grill Manufacturer | 40+ Years" />
+  <meta property="og:description" content="BroilChef is a North American owned and operated premium outdoor gas grill brand with over 40 years of manufacturing expertise. Commercial-grade 304 stainless steel. European-inspired design. CSA and CE certified. Factory-direct." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    /* ── OUR STORY PAGE: page-specific CSS only ─── shared styles in site.css ── */
+    img { display: block; max-width: 100%; }
+
+    /* Section headline — dark text on light sections, white on dark sections */
+    .sec-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 400; line-height: 1.05;
+      color: var(--dark); margin-bottom: 24px;
+    }
+    .sec-headline em { font-style: italic; }
+    .section.on-dark .sec-headline { color: var(--white); }
+    .section.on-dark .sec-headline em { color: var(--text-mint-dim); }
+
+    /* Body text */
+    .os-body {
+      font-size: 18px; font-weight: 300; line-height: 1.85;
+      color: var(--text-on-light-body); margin-bottom: 18px;
+    }
+    .os-dark-body {
+      font-size: 18px; font-weight: 300; line-height: 1.85;
+      color: var(--text-secondary); margin-bottom: 18px;
+    }
+
+    /* ── HERO ─────────────────────────────────────────────────────── */
+    .os-hero {
+      min-height: 420px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .os-hero-inner { max-width: 780px; width: 100%; }
+    .os-hero .eyebrow { justify-content: center; }
+    .os-hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 400; line-height: 0.97;
+      color: var(--white); margin-bottom: 28px;
+    }
+    .os-hero-h1 em { font-style: italic; color: var(--text-mint-dim); }
+    .os-hero-sub {
+      font-size: 18px; font-weight: 300; line-height: 1.85;
+      color: var(--text-secondary); max-width: 520px; margin: 0 auto;
+    }
+
+    /* ── TWO-COLUMN EDITORIAL ─────────────────────────────────────── */
+    .os-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(48px, 7vw, 96px);
+      align-items: center;
+      margin-top: 48px;
+    }
+    .os-img-placeholder {
+      background: rgba(14,42,43,0.06);
+      aspect-ratio: 16/10;
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 32px;
+    }
+    .os-img-placeholder span {
+      font-size: 12px; font-weight: 400; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--stone); line-height: 1.8;
+    }
+    .os-sketch-img {
+      width: 100%; height: auto; display: block; border-radius: 2px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.32);
+    }
+
+    /* ── COPPER ACCENT RULE ───────────────────────────────────────── */
+    .os-copper-rule {
+      width: 40px; height: 2px;
+      background: var(--copper); margin-bottom: 20px;
+    }
+
+    /* ── GATHERING (centred editorial) ───────────────────────────── */
+    .os-gathering-inner {
+      max-width: 680px; margin: 0 auto; text-align: center;
+    }
+    .os-gathering-inner .eyebrow { justify-content: center; }
+    .os-gathering-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 6vw, 72px);
+      font-style: italic; font-weight: 400;
+      color: var(--dark); line-height: 1.0;
+      margin-bottom: 32px;
+    }
+    .os-gathering-body {
+      font-size: 18px; font-weight: 300; line-height: 1.9;
+      color: var(--text-on-light-body); margin-bottom: 18px;
+    }
+
+    /* ── CRED BAR ─────────────────────────────────────────────────── */
+    .cred-bar {
+      background: var(--sand);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(14,42,43,0.08);
+      border-bottom: 1px solid rgba(14,42,43,0.08);
+    }
+    .cred-item {
+      padding: 40px 24px; text-align: center;
+      border-right: 1px solid rgba(192,181,168,0.2);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .cred-item:last-child { border-right: none; }
+    .cred-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px; font-weight: 500;
+      color: var(--copper); display: block;
+      line-height: 1; margin-bottom: 8px;
+    }
+    .cred-val.sm { font-size: 28px; letter-spacing: 0.02em; }
+    .cred-lbl {
+      font-size: 13px; font-weight: 400; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--teal);
+      max-width: 180px; line-height: 1.5;
+    }
+
+    /* ── FAQ ──────────────────────────────────────────────────────── */
+    .faq-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 400; line-height: 1.05;
+      color: var(--dark); margin-bottom: 40px;
+    }
+    .faq-list { margin-top: 8px; }
+    .faq-item { border-top: 1px solid rgba(14,42,43,0.10); }
+    .faq-item:last-child { border-bottom: 1px solid rgba(14,42,43,0.10); }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 22px 0; gap: 20px;
+      background: none; border: none; cursor: pointer; text-align: left;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 1.8vw, 22px); font-weight: 400;
+      color: var(--dark); line-height: 1.2; transition: color 0.2s;
+    }
+    .faq-q:hover { color: var(--teal); }
+    .faq-q-icon {
+      flex-shrink: 0; width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(14,42,43,0.18); border-radius: 50%;
+      font-size: 18px; font-weight: 300; color: var(--teal);
+      transition: transform 0.28s ease, border-color 0.2s, background 0.2s;
+      font-family: 'DM Sans', sans-serif; line-height: 1;
+    }
+    .faq-item.open .faq-q-icon {
+      transform: rotate(45deg); border-color: var(--teal);
+      background: rgba(0,128,128,0.07);
+    }
+    .faq-a-wrap {
+      overflow: hidden; max-height: 0;
+      transition: max-height 0.38s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .faq-item.open .faq-a-wrap { max-height: 600px; }
+    .faq-a {
+      font-size: 16px; font-weight: 300; line-height: 1.85;
+      color: rgba(14,42,43,0.70); padding-bottom: 24px;
+      max-width: 720px;
+    }
+
+    /* ── CTA ──────────────────────────────────────────────────────── */
+    .os-cta { text-align: center; }
+    .os-cta-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 6vw, 72px);
+      font-weight: 400; line-height: 0.97;
+      color: var(--white); margin-bottom: 40px;
+    }
+    .os-cta-h2 em { font-style: italic; color: var(--text-mint-dim); }
+    .os-cta-btns {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .os-cta .btn-outline {
+      border-color: rgba(158,217,207,0.35);
+      color: var(--mint);
+    }
+    .os-cta .btn-outline:hover { border-color: var(--copper); color: var(--copper); }
+
+    /* ── RESPONSIVE ───────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .os-two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .cred-bar { grid-template-columns: repeat(2, 1fr); }
+      .cred-item {
+        border-bottom: 1px solid rgba(192,181,168,0.2);
+        padding: 28px 16px;
+      }
+    }
+    @media (max-width: 480px) {
+      .os-cta-btns { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+
+    <div class="mega-nav" id="megaNav" role="region" aria-label="Grill categories">
+      <div class="mega-nav-header">Shop by Category</div>
+      <div class="mega-cards">
+
+        <a href="index.html#lineup" class="mega-card">
+          <div class="mega-img"><img src="nav-freestanding.png" alt="Freestanding Grills" /></div>
+          <div class="mega-card-foot">
+            <span class="mega-card-label">Freestanding</span>
+            <span class="mega-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="index.html#lineup" class="mega-card">
+          <div class="mega-img"><img src="nav-outdoor.png" alt="Outdoor Kitchens" /></div>
+          <div class="mega-card-foot">
+            <span class="mega-card-label">Outdoor Kitchens</span>
+            <span class="mega-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="bcp500.html" class="mega-card">
+          <div class="mega-img"><img src="nav-builtin.png" alt="Built-In Grills" /></div>
+          <div class="mega-card-foot">
+            <span class="mega-card-label">Built-In</span>
+            <span class="mega-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="index.html#lineup" class="mega-card">
+          <div class="mega-img"><img src="nav-cabinets.png" alt="Outdoor Cabinets" /></div>
+          <div class="mega-card-foot">
+            <span class="mega-card-label">Cabinets</span>
+            <span class="mega-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="index.html#lineup" class="mega-card">
+          <div class="mega-img"><img src="nav-starwars.png" alt="Star Wars Grill" /></div>
+          <div class="mega-card-foot">
+            <span class="mega-card-label">Star Wars Grill</span>
+            <span class="mega-card-arrow">→</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <a href="index.html" class="nav-logo-img">
+      <img src="bc-logo-new.png" alt="BroilChef" />
+    </a>
+    <ul class="nav-links">
+      <li class="has-mega" id="megaTrigger"><a href="index.html#lineup">Grills</a></li>
+      <li><a href="our-story.html" class="active">Our Story</a></li>
+      <li><a href="#">Connect</a></li>
+      <li><a href="#" class="btn-mint">Find a Dealer</a></li>
+    </ul>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE NAV OVERLAY -->
+  <div class="nav-overlay" id="navOverlay">
+    <div class="marble-tex m-nav-overlay"><img src="marble-03.jpg" alt="" /></div>
+    <div class="nav-overlay-gradient"></div>
+    <span class="nav-overlay-section-label">Shop by Category</span>
+    <a href="index.html#lineup" class="nav-overlay-sub" onclick="closeNav()">
+      <div class="mob-sub-img"><img src="nav-freestanding.png" alt="Freestanding" /></div>
+      <span class="mob-sub-label">Freestanding</span>
+      <span class="mob-sub-arrow">→</span>
+    </a>
+    <a href="index.html#lineup" class="nav-overlay-sub" onclick="closeNav()">
+      <div class="mob-sub-img"><img src="nav-outdoor.png" alt="Outdoor Kitchens" /></div>
+      <span class="mob-sub-label">Outdoor Kitchens</span>
+      <span class="mob-sub-arrow">→</span>
+    </a>
+    <a href="bcp500.html" class="nav-overlay-sub" onclick="closeNav()">
+      <div class="mob-sub-img"><img src="nav-builtin.png" alt="Built-In" /></div>
+      <span class="mob-sub-label">Built-In</span>
+      <span class="mob-sub-arrow">→</span>
+    </a>
+    <a href="index.html#lineup" class="nav-overlay-sub" onclick="closeNav()">
+      <div class="mob-sub-img"><img src="nav-cabinets.png" alt="Cabinets" /></div>
+      <span class="mob-sub-label">Cabinets</span>
+      <span class="mob-sub-arrow">→</span>
+    </a>
+    <a href="index.html#lineup" class="nav-overlay-sub" onclick="closeNav()">
+      <div class="mob-sub-img"><img src="nav-starwars.png" alt="Star Wars Grill" /></div>
+      <span class="mob-sub-label">Star Wars Grill</span>
+      <span class="mob-sub-arrow">→</span>
+    </a>
+    <div class="nav-overlay-divider"></div>
+    <a href="our-story.html" class="mob-main" onclick="closeNav()">Our Story</a>
+    <a href="#" class="mob-main" onclick="closeNav()">Connect</a>
+    <a href="#" class="btn-mint" onclick="closeNav()">Find a Dealer</a>
+  </div>
+
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <!-- SECTION 1 — HERO                                               -->
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <section class="section on-dark os-hero">
+    <div class="os-hero-inner">
+      <h1 class="eyebrow">North American Owned and Operated</h1>
+      <p class="os-hero-h1">Built with precision.<br><em>Built for people.</em></p>
+      <p class="os-hero-sub">Forty years of manufacturing mastery. European-inspired design. A single belief that the best things in life happen around a fire.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <!-- SECTION 2 — THE ORIGIN                                         -->
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <section class="section on-cream" id="origin">
+    <div class="eyebrow dark">Where It Starts</div>
+    <h2 class="sec-headline">Four decades in the making.</h2>
+    <div class="os-two-col">
+      <div class="os-col-text">
+        <p class="os-body">BroilChef wasn't born in a boardroom. It was built on a factory floor, across forty years of manufacturing premium gas grills for some of the world's most recognized outdoor brands. We know what goes into a grill that lasts, because we have spent four decades building them.</p>
+        <p class="os-body">Today, BroilChef builds under its own name. North American owned and operated, factory-direct, with no middlemen and no shortcuts on the materials that matter. Every grill we produce is the result of in-house engineering, commercial-grade 304 stainless steel construction, and a manufacturing standard that the premium outdoor grill market rarely sees at this price point.</p>
+        <p class="os-body">If you are looking for a premium built-in gas grill or a freestanding outdoor grill built to a professional standard, this is where that standard comes from.</p>
+      </div>
+      <div class="os-col-image">
+        <div class="os-img-placeholder">
+          <span>Factory / manufacturing<br>image placeholder</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <!-- SECTION 3 — THE DESIGN                                         -->
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <section class="section on-dark" id="design">
+    <div class="os-two-col">
+      <div class="os-col-text">
+        <div class="os-copper-rule"></div>
+        <div class="eyebrow">Designed with Intention</div>
+        <h2 class="sec-headline">Every BroilChef<br><em>starts as a drawing.</em></h2>
+        <p class="os-dark-body">We don't style grills. We engineer them. Inspired by European industrial design principles, every line, every curve, and every weld on a BroilChef has a reason. Commercial-grade 304 stainless steel where it matters most. Double-lined hoods for superior heat retention. Precision-machined components built to outlast years of outdoor use.</p>
+        <p class="os-dark-body">The result is a premium outdoor gas grill that belongs in the space you have worked hard to build. Not just functional. Considered. Designed to be admired as much as it is used. This is what European-inspired grill design looks like when it is backed by forty years of manufacturing mastery.</p>
+      </div>
+      <div class="os-col-image">
+        <img class="os-sketch-img" src="broilchef-design-sketch.jpg" alt="BroilChef engineering design sketches — grill development drawings showing multiple angles and components" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <!-- SECTION 4 — THE GATHERING                                      -->
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <section class="section on-sand" id="gathering">
+    <div class="os-gathering-inner">
+      <div class="eyebrow dark">The Reason We Build</div>
+      <h2 class="os-gathering-h2">The fire is why they stay.</h2>
+      <p class="os-gathering-body">Every BroilChef is engineered to perform. But performance was never the point. The point is what happens after you light it. The neighbours who pull up a chair. The conversations that run past midnight. The kids who put their phones down for three hours.</p>
+      <p class="os-gathering-body">BroilChef exists at the intersection of craftsmanship and human connection. We build premium outdoor gas grills because the people who matter most to you deserve a reason to stay outside a little longer. The product is precision-engineered. The purpose is people.</p>
+      <p class="os-gathering-body">Pull up a chair. Stay a while.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <!-- SECTION 5 — CREDENTIAL STRIP                                   -->
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <div class="cred-bar">
+    <div class="cred-item">
+      <span class="cred-val">40+</span>
+      <span class="cred-lbl">Years of manufacturing expertise</span>
+    </div>
+    <div class="cred-item">
+      <span class="cred-val">304</span>
+      <span class="cred-lbl">Stainless steel on all cooking surfaces</span>
+    </div>
+    <div class="cred-item">
+      <span class="cred-val">25</span>
+      <span class="cred-lbl">Year limited warranty on the grill body</span>
+    </div>
+    <div class="cred-item">
+      <span class="cred-val sm">CSA &amp; CE</span>
+      <span class="cred-lbl">Certified across North America and Europe</span>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <!-- SECTION 6 — FAQ                                                -->
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <section class="section on-cream" id="faq">
+    <div class="eyebrow dark">Common Questions</div>
+    <h2 class="faq-headline">What sets BroilChef apart?</h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>What is BroilChef and where are the grills made?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a-wrap" role="region">
+          <p class="faq-a">BroilChef is a North American owned and operated premium outdoor grill brand with over 40 years of manufacturing expertise. Our grills are factory-direct products built to a commercial standard, featuring commercial-grade 304 stainless steel construction on all built-in and modular models. BroilChef is CSA and CE certified across North American and European markets.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>What makes BroilChef grills different from Napoleon or Weber?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a-wrap" role="region">
+          <p class="faq-a">BroilChef grills are designed with European-inspired aesthetics and built to a commercial-grade 304 stainless steel standard that most residential grill brands don't match. Our built-in and modular models use 304 stainless steel throughout the entire body, not just on cooking surfaces. We also offer up to 25 years of warranty coverage on the grill body, factory-direct pricing, and a design-led approach that treats the grill as part of the outdoor living space, not just a cooking appliance.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>Are BroilChef grills made from 304 stainless steel?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a-wrap" role="region">
+          <p class="faq-a">Yes. All BroilChef built-in grills and modular outdoor kitchen models use commercial-grade 304 stainless steel throughout the body and cooking surfaces. Our freestanding models use cast aluminum fireboxes with 304 stainless steel on all cooking surfaces. 304 stainless is the same alloy trusted in commercial kitchen environments for its corrosion resistance and long-term structural integrity.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>What warranty does BroilChef offer?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a-wrap" role="region">
+          <p class="faq-a">BroilChef offers up to 25 years of warranty coverage on the grill body, with component-level coverage varying by part. All BroilChef grills are backed by our comprehensive warranty programme. Full warranty terms are available on the warranty page.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>Where can I buy a BroilChef premium gas grill?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a-wrap" role="region">
+          <p class="faq-a">BroilChef grills are available through our authorized dealer network across North America. Use the Find a Dealer tool to locate a dealer near you, or contact us directly for purchasing options.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>What is the difference between BroilChef built-in grills and freestanding grills?</span>
+          <span class="faq-q-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a-wrap" role="region">
+          <p class="faq-a">BroilChef built-in grills are designed to be recessed into an outdoor counter or island, with a trimless fit and full 304 stainless steel body construction. Freestanding models like the Paramount Series are self-contained with cast aluminum fireboxes and 304 stainless steel cooking surfaces, available in brushed stainless or black stainless finishes. Both lines are available in multiple burner configurations.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <!-- SECTION 7 — CTA                                                -->
+  <!-- ─────────────────────────────────────────────────────────────── -->
+  <section class="section on-dark os-cta">
+    <h2 class="os-cta-h2">Built for a lifetime<br><em>of gatherings.</em></h2>
+    <div class="os-cta-btns">
+      <a href="index.html#lineup" class="cta-primary">See All Grills</a>
+      <a href="#" class="btn-outline">Find a Dealer</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="bc-logo-new.png" alt="BroilChef" />
+        </div>
+        <div class="footer-tagline">Built for a lifetime<br>of gatherings.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Grills</div>
+        <ul class="footer-links">
+          <li><a href="#">Paramount 540</a></li>
+          <li><a href="#">Freestanding Series</a></li>
+          <li><a href="#">Built-In Series</a></li>
+          <li><a href="#">Modular Kitchens</a></li>
+          <li><a href="#">Star Wars Grill</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="#">Manufacturing</a></li>
+          <li><a href="#">Find a Dealer</a></li>
+          <li><a href="#">Dealer Portal</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">Product Catalogue</a></li>
+          <li><a href="#">International Dealers</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BroilChef Grills. All Rights Reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── MOBILE NAV BURGER ── */
+    (function () {
+      var burger  = document.getElementById('navBurger');
+      var overlay = document.getElementById('navOverlay');
+      function toggleNav() {
+        var open = overlay.classList.toggle('open');
+        burger.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      window.closeNav = function () {
+        overlay.classList.remove('open');
+        burger.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      burger.addEventListener('click', toggleNav);
+    })();
+
+    /* ── MEGA NAV — hover with safe delay ── */
+    (function () {
+      var trigger = document.getElementById('megaTrigger');
+      var panel   = document.getElementById('megaNav');
+      if (!trigger || !panel) return;
+      var closeTimer = null;
+
+      function open()  {
+        clearTimeout(closeTimer);
+        trigger.classList.add('open');
+        panel.classList.add('open');
+      }
+      function close() {
+        closeTimer = setTimeout(function () {
+          trigger.classList.remove('open');
+          panel.classList.remove('open');
+        }, 120);
+      }
+
+      trigger.addEventListener('mouseenter', open);
+      trigger.addEventListener('mouseleave', close);
+      panel.addEventListener('mouseenter', open);
+      panel.addEventListener('mouseleave', close);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          trigger.classList.remove('open');
+          panel.classList.remove('open');
+        }
+      });
+    })();
+
+    /* ── NAV HIDE ON SCROLL DOWN / SHOW ON SCROLL UP ── */
+    (function () {
+      var nav      = document.querySelector('.nav');
+      var overlay  = document.getElementById('navOverlay');
+      var lastY    = 0;
+      var ticking  = false;
+      var THRESHOLD = 60;
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          requestAnimationFrame(function () {
+            var y = window.scrollY;
+            if (!overlay.classList.contains('open') && y > THRESHOLD) {
+              nav.classList.toggle('nav--hidden', y > lastY);
+            } else {
+              nav.classList.remove('nav--hidden');
+            }
+            lastY = y;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    })();
+
+    /* ── FAQ ACCORDION ── */
+    (function () {
+      var items = document.querySelectorAll('.faq-item');
+      items.forEach(function (item) {
+        var btn = item.querySelector('.faq-q');
+        btn.addEventListener('click', function () {
+          var isOpen = item.classList.contains('open');
+          items.forEach(function (i) {
+            i.classList.remove('open');
+            i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
