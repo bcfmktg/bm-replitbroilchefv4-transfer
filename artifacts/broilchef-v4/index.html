@@ -546,15 +546,35 @@
     .section.on-cream { position: relative; }
 
     /* ── PROOF ── */
-    .proof-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      column-gap: 12px; row-gap: 2px; margin-top: 40px;
+    /* PROOF CAROUSEL */
+    .proof-outer { position: relative; margin-top: 40px; }
+    .proof-track-clip {
+      overflow: hidden; position: relative;
+      padding-bottom: 4px;
     }
+    .proof-track-clip::after {
+      content: ''; position: absolute; top: 0; right: 0;
+      width: clamp(60px, 10vw, 100px); height: 100%;
+      background: linear-gradient(to right, transparent, var(--cream));
+      pointer-events: none; z-index: 2; transition: opacity 0.3s;
+    }
+    .proof-track-clip.at-end::after { opacity: 0; }
+    .proof-track {
+      display: flex; gap: 12px;
+      overflow-x: auto; scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .proof-track::-webkit-scrollbar { display: none; }
     .proof-card {
+      flex: 0 0 calc(100% - 60px); scroll-snap-align: start;
       background: var(--white);
       border: 1px solid rgba(192,181,168,0.4);
       border-top: 2px solid var(--copper);
       padding: 36px;
+    }
+    .proof-title {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--copper); margin-bottom: 14px;
     }
     .proof-stars { font-size: 18px; color: var(--teal); letter-spacing: 3px; margin-bottom: 16px; }
     .proof-quote {
@@ -566,6 +586,26 @@
       font-size: 16px; font-weight: 500; letter-spacing: 0.1em;
       text-transform: uppercase; color: var(--text-on-light-label);
     }
+    /* Nav */
+    .proof-nav {
+      display: flex; align-items: center; gap: 12px; margin-top: 20px;
+    }
+    .proof-arrow {
+      background: none; border: 1px solid rgba(192,181,168,0.6);
+      width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+      font-size: 20px; color: var(--teal); display: flex;
+      align-items: center; justify-content: center;
+      transition: opacity 0.2s, border-color 0.2s; line-height: 1;
+      padding: 0;
+    }
+    .proof-arrow:hover { border-color: var(--teal); }
+    .proof-dots { display: flex; gap: 8px; align-items: center; }
+    .proof-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(0,128,128,0.25); border: none; padding: 0;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .proof-dot.active { background: var(--teal); }
 
     /* ── TOP SELLERS ── */
     .ts-grid {
@@ -860,10 +900,16 @@
       .story-copy { padding: 36px 20px; }
       .story-body { font-size: 17px; }
 
-      /* PROOF — single column */
-      .proof-grid { grid-template-columns: 1fr; }
-      .proof-card { padding: 28px 20px; }
+      /* PROOF — full-bleed track on mobile */
+      .proof-outer {
+        margin-left: calc(-1 * var(--pad-x));
+        width: 100vw;
+      }
+      .proof-track { padding-left: var(--pad-x); }
+      .proof-card { flex: 0 0 86vw; padding: 28px 20px; }
       .proof-quote { font-size: 22px; }
+      .proof-track-clip::after { display: none; }
+      .proof-nav { padding-left: var(--pad-x); }
 
       /* FOOTER — 3-col link grid, centred everything */
       footer { padding: 40px 20px 24px; }
@@ -1329,16 +1375,65 @@
     <h2 class="sec-headline dark-text" style="font-size:clamp(36px,4.5vw,52px); margin-bottom:0; line-height:1.1;">
       The grill your guests<br><em>will ask about.</em>
     </h2>
-    <div class="proof-grid">
-      <div class="proof-card">
-        <div class="proof-stars">★★★★★</div>
-        <p class="proof-quote">"Our backyard used to be where bikes went to be forgotten. Now the neighbours just end up here — every weekend, without anyone actually planning it. I think the grill has something to do with it."</p>
-        <div class="proof-byline">James R. · Vancouver, BC</div>
+    <div class="proof-outer">
+      <div class="proof-track-clip" id="proofClip">
+        <div class="proof-track" id="proofTrack">
+
+          <div class="proof-card">
+            <div class="proof-title">Exceptional Heat and Flavor</div>
+            <div class="proof-stars">★★★★★</div>
+            <p class="proof-quote">"The BroilChef 4+1+1-Burner grill has completely transformed my outdoor cooking. The 82,000 BTU output delivers amazing searing results, and the built-in rotisserie lets me try new recipes with perfect results each time."</p>
+            <div class="proof-byline">Tina W.</div>
+          </div>
+
+          <div class="proof-card">
+            <div class="proof-title">Built for Serious Grillers</div>
+            <div class="proof-stars">★★★★★</div>
+            <p class="proof-quote">"I love the solid stainless steel construction of the BroilChef 32-inch Built-In Grill. It heats up quickly, and the even distribution of 72,000 BTUs ensures my food is always perfectly cooked. Plus, the interior lighting is a great feature for night grilling. Worth every penny!"</p>
+            <div class="proof-byline">Guy E.</div>
+          </div>
+
+          <div class="proof-card">
+            <div class="proof-title">A Grill That Delivers</div>
+            <div class="proof-stars">★★★★★</div>
+            <p class="proof-quote">"I was impressed by the power and performance of my BroilChef. It's perfect for large parties, with ample cooking space and robust heat output. The push-button ignition makes it super easy to use."</p>
+            <div class="proof-byline">Tyson S.</div>
+          </div>
+
+          <div class="proof-card">
+            <div class="proof-title">Versatile Cooking Options</div>
+            <div class="proof-stars">★★★★★</div>
+            <p class="proof-quote">"With multiple burners and easy heat control, this BroilChef grill makes it simple to switch from slow-cooked roasts to quick-seared steaks. It's truly versatile, and the stainless steel grates are a breeze to clean."</p>
+            <div class="proof-byline">Aaron C.</div>
+          </div>
+
+          <div class="proof-card">
+            <div class="proof-title">Sturdy and Reliable</div>
+            <div class="proof-stars">★★★★★</div>
+            <p class="proof-quote">"I've had my BroilChef for over three years now, and it's held up extremely well. The burners produce consistent heat, and the design is built to last. Great grill for the price!"</p>
+            <div class="proof-byline">Lukas J.</div>
+          </div>
+
+          <div class="proof-card">
+            <div class="proof-title">Perfect for Family Gatherings</div>
+            <div class="proof-stars">★★★★★</div>
+            <p class="proof-quote">"This BroilChef grill has become the heart of our family BBQs. The spacious cooking surface allows me to prepare enough food for everyone in one go. The searing burner is a game-changer for steak lovers!"</p>
+            <div class="proof-byline">Heather B.</div>
+          </div>
+
+        </div>
       </div>
-      <div class="proof-card">
-        <div class="proof-stars">★★★★★</div>
-        <p class="proof-quote">"Honestly the first thing I noticed was how the grill looked. It made everything else in the backyard look cheap. I've had three people ask me what brand the grill is before they even tasted the food."</p>
-        <div class="proof-byline">Marcus T. · Austin, TX</div>
+      <div class="proof-nav">
+        <button class="proof-arrow" id="proofPrev" aria-label="Previous">&#8249;</button>
+        <button class="proof-arrow" id="proofNext" aria-label="Next">&#8250;</button>
+        <div class="proof-dots">
+          <button class="proof-dot active" aria-label="Review 1"></button>
+          <button class="proof-dot" aria-label="Review 2"></button>
+          <button class="proof-dot" aria-label="Review 3"></button>
+          <button class="proof-dot" aria-label="Review 4"></button>
+          <button class="proof-dot" aria-label="Review 5"></button>
+          <button class="proof-dot" aria-label="Review 6"></button>
+        </div>
       </div>
     </div>
   </section>
@@ -1787,6 +1882,90 @@
       }, { passive: true });
 
       goToSlide(0);
+    })();
+
+    /* ── PROOF CAROUSEL ── */
+    (function () {
+      var track = document.getElementById('proofTrack');
+      var clip  = document.getElementById('proofClip');
+      if (!track) return;
+      var cards   = Array.from(track.querySelectorAll('.proof-card'));
+      var dots    = Array.from(document.querySelectorAll('.proof-dot'));
+      var prevBtn = document.getElementById('proofPrev');
+      var nextBtn = document.getElementById('proofNext');
+      var total   = cards.length;
+      var current = 0;
+      var scrollLocked = false;
+      var scrollTimer;
+
+      function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+      function smoothScrollTo(targetLeft, duration) {
+        var startLeft = track.scrollLeft;
+        var delta     = targetLeft - startLeft;
+        var startTime = null;
+        track.style.scrollSnapType = 'none';
+        function step(now) {
+          if (!startTime) startTime = now;
+          var t = Math.min((now - startTime) / duration, 1);
+          track.scrollLeft = startLeft + delta * easeOutCubic(t);
+          if (t < 1) { requestAnimationFrame(step); }
+          else { track.style.scrollSnapType = ''; scrollLocked = false; updateEndFade(); }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function updateEndFade() {
+        var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+        clip.classList.toggle('at-end', atEnd);
+      }
+
+      function updateNav() {
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
+        prevBtn.style.opacity = current === 0 ? '0.35' : '1';
+        nextBtn.style.opacity = current === total - 1 ? '0.35' : '1';
+      }
+
+      function goTo(idx) {
+        idx = Math.max(0, Math.min(total - 1, idx));
+        current = idx;
+        scrollLocked = true;
+        clearTimeout(scrollTimer);
+        smoothScrollTo(cards[idx].offsetLeft, 700);
+        updateNav();
+      }
+
+      prevBtn.addEventListener('click', function () { goTo(current - 1); });
+      nextBtn.addEventListener('click', function () { goTo(current + 1); });
+      dots.forEach(function (d, i) { d.addEventListener('click', function () { goTo(i); }); });
+
+      /* Native scroll sync */
+      track.addEventListener('scroll', function () {
+        updateEndFade();
+        if (scrollLocked) return;
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function () {
+          if (scrollLocked) return;
+          var closest = 0, minDist = Infinity;
+          cards.forEach(function (c, i) {
+            var dist = Math.abs(c.offsetLeft - track.scrollLeft);
+            if (dist < minDist) { minDist = dist; closest = i; }
+          });
+          current = closest;
+          updateNav();
+        }, 80);
+      }, { passive: true });
+
+      /* Touch swipe */
+      var startX = 0;
+      track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      goTo(0);
+      updateEndFade();
     })();
   </script>
 </body>
