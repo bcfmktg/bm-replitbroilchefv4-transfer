@@ -393,7 +393,9 @@
     .related-card-img img {
       width: 100%; height: 100%;
       object-fit: contain; padding: 20px;
+      transition: transform 0.45s ease;
     }
+    .related-card:hover .related-card-img img { transform: scale(1.07); }
     .related-card-body { padding: 20px; }
     .related-card-series {
       font-size: 10px; font-weight: 500; letter-spacing: 0.14em;
